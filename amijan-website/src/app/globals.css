@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #fdfbf7;
+  --bg-cream: #f7f2eb;
+  --bg-card: #ffffff;
+  --pastel-lavender: #efeaf6;
+  --pastel-lilac: #8a6aa4;
+  --pastel-blush: #f7dce0;
+  --pastel-peach: #fce8dd;
+  --pastel-mint: #e3f2ec;
+  --pastel-sage: #dce9df;
+  --pastel-yellow: #fdf3d7;
+  --accent-coral: #eb6b73;
+  --accent-orange: #f2995a;
+  --accent-parrot: #6bb36b;
+  --text-dark: #2f2730;
+  --text-muted: #665b68;
+  --border-soft: #eae1d7;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, Cambria, "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-dark);
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-brand {
+  font-family: var(--font-cormorant), Georgia, Cambria, "Times New Roman", serif;
+}
+
+/* Minimal sewing-inspired divider */
+.stitch-divider {
+  border-top: 1.5px dashed #d6c8e4;
+}
+
+.stitch-box {
+  border: 1px dashed #d6c8e4;
+}
