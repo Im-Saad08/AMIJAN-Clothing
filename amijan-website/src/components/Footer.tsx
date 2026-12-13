@@ -64,6 +64,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/customize" className="hover:text-[#8A6AA4] transition-colors">
+                  Customize an Outfit
+                </Link>
+              </li>
+              <li>
                 <Link href="/size-guide" className="hover:text-[#8A6AA4] transition-colors">
                   Children’s Size Guide
                 </Link>

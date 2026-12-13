@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Gift, Sparkles, Scissors, Ruler } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
-import { COLLECTIONS, SITE_CONFIG } from "@/data/site-config";
+import { SITE_CONFIG } from "@/data/site-config";
 import { ProductCard } from "@/components/ProductCard";
 
 export default function HomePage() {
@@ -15,7 +15,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy */}
-            <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <div className="lg:col-span-6 space-y-6 text-center lg:text-left animate-fade-up">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#EAE1D7] text-xs font-medium text-[#8A6AA4] shadow-2xs">
                 <Sparkles className="w-3.5 h-3.5 text-[#EB6B73]" />
                 <span>{SITE_CONFIG.tagline}</span>
@@ -26,7 +26,7 @@ export default function HomePage() {
               </h1>
 
               <p className="text-base sm:text-lg text-[#665B68] max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                {SITE_CONFIG.heroSubheading} Explore our handmade, home-stitched Khaddar ethnic wear tailored for little girls in Pakistan.
+                {SITE_CONFIG.heroSubheading}
               </p>
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
@@ -39,25 +39,25 @@ export default function HomePage() {
                 </Link>
 
                 <Link
-                  href="/about"
+                  href="/customize"
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#4D424E] text-sm font-semibold border border-[#EAE1D7] hover:border-[#8A6AA4] hover:text-[#8A6AA4] transition-colors"
                 >
-                  <span>Discover AMIJAN</span>
+                  <span>Customize an Outfit</span>
                 </Link>
               </div>
 
-              {/* Trust / Craft Pills */}
-              <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-[#665B68]">
+              {/* Craft Pills */}
+              <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs text-[#665B68]">
                 <span className="px-3 py-1 rounded-full bg-[#E3F2EC] text-[#2F5E44] font-medium">
-                  100% Home-Stitched Khaddar
+                  Exclusively for Little Girls
                 </span>
                 <span className="px-3 py-1 rounded-full bg-[#FDF3D7] text-[#7D5E18] font-medium">
-                  Sizes 20 – 34 Available
+                  Stitched by Hand at Home
                 </span>
               </div>
             </div>
 
-            {/* Right Editorial Photo Collage (AMIJAN's Actual Outfits) */}
+            {/* Right Editorial Photo Collage (AMIJAN's Actual Girl-Model Outfits) */}
             <div className="lg:col-span-6">
               <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-lg mx-auto">
                 <div className="space-y-3 sm:space-y-4">
@@ -72,26 +72,26 @@ export default function HomePage() {
                     />
                   </Link>
                   <Link
-                    href="/products/mint-floral-frock-cropped-jacket"
+                    href="/products/marigold-midnight-floral-ruffle-frock"
                     className="block aspect-square rounded-2xl overflow-hidden border-4 border-white shadow-sm bg-[#F7F2EB]"
                   >
                     <img
-                      src="/images/30_1.jpeg"
-                      alt="Mint Floral Frock and Cropped Jacket"
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                      src="/images/22.jpeg"
+                      alt="Marigold and Midnight Floral Ruffle Frock"
+                      className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                     />
                   </Link>
                 </div>
 
                 <div className="space-y-3 sm:space-y-4 pt-6 sm:pt-10">
                   <Link
-                    href="/products/mustard-mirror-trim-frill-collar-set"
+                    href="/products/mint-floral-frock-cropped-jacket"
                     className="block aspect-square rounded-2xl overflow-hidden border-4 border-white shadow-sm bg-[#F7F2EB]"
                   >
                     <img
-                      src="/images/32_1.jpeg"
-                      alt="Mustard Mirror Trim Frill Collar Khaddar Dress"
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                      src="/images/WhatsApp Image 2026-11-24 at 19.23.49.2.jpeg"
+                      alt="Mint Floral Frock and Cropped Jacket"
+                      className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                     />
                   </Link>
                   <Link
@@ -111,12 +111,95 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Featured Outfits Grid */}
+      {/* 2. Three Main Pillars: Casual · Formal · Customize */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <p className="text-xs uppercase tracking-widest text-[#8A6AA4] font-semibold">
+            Explore AMIJAN
+          </p>
+          <h2 className="font-serif-brand text-3xl sm:text-4xl font-semibold text-[#2F2730]">
+            Casual, Formal & Custom Stitching
+          </h2>
+          <p className="text-sm text-[#665B68]">
+            Browse Summer & Winter styles in Printed (Home-Stitched) and Hand-Embroidered designs, or request a custom fit.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Link
+            href="/collections/casual"
+            className="group rounded-2xl overflow-hidden bg-white border border-[#EAE1D7] hover:shadow-md transition-all flex flex-col"
+          >
+            <div className="aspect-[4/3] bg-[#F7F2EB] overflow-hidden">
+              <img
+                src="/images/WhatsApp Image 2026-11-24 at 19.23.31_3.jpeg"
+                alt="Casual Little Girls Wear"
+                loading="lazy"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="p-6 bg-[#E3F2EC]/45 flex-1">
+              <h3 className="font-serif-brand text-2xl font-semibold text-[#2F2730] group-hover:text-[#2F5E44] transition-colors">
+                Casual Wear
+              </h3>
+              <p className="text-xs sm:text-sm text-[#665B68] mt-1">
+                Summer & Winter · Printed & Hand-Embroidered everyday comfort.
+              </p>
+            </div>
+          </Link>
+
+          <Link
+            href="/collections/formal"
+            className="group rounded-2xl overflow-hidden bg-white border border-[#EAE1D7] hover:shadow-md transition-all flex flex-col"
+          >
+            <div className="aspect-[4/3] bg-[#F7F2EB] overflow-hidden">
+              <img
+                src="/images/size 18.jpeg"
+                alt="Formal Little Girls Wear"
+                loading="lazy"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="p-6 bg-[#F7DCE0]/45 flex-1">
+              <h3 className="font-serif-brand text-2xl font-semibold text-[#2F2730] group-hover:text-[#9E3B44] transition-colors">
+                Formal Wear
+              </h3>
+              <p className="text-xs sm:text-sm text-[#665B68] mt-1">
+                Mirror-work, appliqué & layered frocks for special occasions.
+              </p>
+            </div>
+          </Link>
+
+          <Link
+            href="/customize"
+            className="group rounded-2xl overflow-hidden bg-white border border-[#EAE1D7] hover:shadow-md transition-all flex flex-col"
+          >
+            <div className="aspect-[4/3] bg-[#F7F2EB] overflow-hidden">
+              <img
+                src="/images/size 26.2.jpeg"
+                alt="Custom Home-Stitched Outfits"
+                loading="lazy"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="p-6 bg-[#EFEAF6]/55 flex-1">
+              <h3 className="font-serif-brand text-2xl font-semibold text-[#2F2730] group-hover:text-[#8A6AA4] transition-colors">
+                Customize an Outfit
+              </h3>
+              <p className="text-xs sm:text-sm text-[#665B68] mt-1">
+                Share your girl’s size, design notes, and inspiration photos.
+              </p>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* 3. Featured Outfits Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-dashed border-[#D6C8E4] pb-5">
           <div>
             <p className="text-xs uppercase tracking-widest text-[#8A6AA4] font-semibold">
-              Home-Stitched Khaddar
+              Home-Stitched Little Girls’ Wear
             </p>
             <h2 className="font-serif-brand text-3xl sm:text-4xl font-semibold text-[#2F2730] mt-1">
               Our Current Outfits
@@ -138,7 +221,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Tasteful Mystery Gift Highlight */}
+      {/* 4. Tasteful Mystery Gift Highlight */}
       {SITE_CONFIG.mysteryGift.enabled && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl bg-gradient-to-r from-[#EFEAF6] via-[#FDF3D7]/70 to-[#F7DCE0]/60 border border-[#EAE1D7] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
@@ -154,7 +237,7 @@ export default function HomePage() {
                   A Little Surprise with Every Order
                 </h2>
                 <p className="text-sm text-[#4D424E] leading-relaxed">
-                  Every AMIJAN parcel includes a complimentary mystery gift for your child—wrapped with warmth and kept a delightful surprise until unboxing.
+                  Every AMIJAN parcel includes a little surprise for your girl—such as cute hair bands, hair pins, or sweet treats—tucked inside with love.
                 </p>
               </div>
             </div>
@@ -168,58 +251,6 @@ export default function HomePage() {
           </div>
         </section>
       )}
-
-      {/* 4. Available Collections */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <p className="text-xs uppercase tracking-widest text-[#8A6AA4] font-semibold">
-            Curated by Fabric & Occasion
-          </p>
-          <h2 className="font-serif-brand text-3xl sm:text-4xl font-semibold text-[#2F2730]">
-            Available Collections
-          </h2>
-          <p className="text-sm text-[#665B68]">
-            Explore our current home-stitched Khaddar stock organized by style and season.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {COLLECTIONS.slice(0, 3).map((col) => (
-            <Link
-              key={col.slug}
-              href={`/collections/${col.slug}`}
-              className="group rounded-2xl overflow-hidden bg-white border border-[#EAE1D7] hover:shadow-md transition-all flex flex-col"
-            >
-              <div className="aspect-[4/3] bg-[#F7F2EB] overflow-hidden">
-                <img
-                  src={col.coverImage}
-                  alt={col.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className={`p-5 flex-1 ${col.accentBg}/45`}>
-                <h3 className="font-serif-brand text-2xl font-semibold text-[#2F2730] group-hover:text-[#8A6AA4] transition-colors">
-                  {col.name}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#665B68] mt-1">
-                  {col.description}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        <div className="text-center">
-          <Link
-            href="/collections"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#EAE1D7] bg-white text-sm font-medium text-[#4D424E] hover:border-[#8A6AA4] hover:text-[#8A6AA4] transition-colors"
-          >
-            <span>See All Collections</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
 
       {/* 5. Craftsmanship & Size Guide Split */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -251,7 +282,7 @@ export default function HomePage() {
                 <Ruler className="w-5 h-5" />
               </div>
               <h2 className="font-serif-brand text-2xl sm:text-3xl font-semibold text-[#2F2730]">
-                Find the Right Fit (Sizes 20–34)
+                Find the Right Fit (Sizes 18–34)
               </h2>
               <p className="text-sm text-[#4D424E] leading-relaxed">
                 Check exact trouser length, chest, shoulder, arm-hole, and sleeve measurements in inches before ordering.

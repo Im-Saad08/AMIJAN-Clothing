@@ -10,9 +10,10 @@ import {
   Gift,
   Ruler,
   CheckCircle2,
+  Sparkles,
 } from "lucide-react";
 import { Product, formatPkr, buildWhatsAppUrl } from "@/data/products";
-import { SITE_CONFIG } from "@/data/site-config";
+import { ALL_STANDARD_SIZES, SITE_CONFIG } from "@/data/site-config";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/ProductCard";
 import { SizeGuideTable } from "@/components/SizeGuideTable";
@@ -26,9 +27,11 @@ export function ProductDetailClient({
   product,
   relatedProducts,
 }: ProductDetailClientProps) {
+  // Ordered: Model image(s) -> Carpet/Hanger image(s) -> Size Chart reference
   const galleryImages = [...product.images, "/images/size chart.jpeg"];
 
   const { addToCart, toggleWishlist, isWishlisted } = useStore();
+  // Default to the carpet/flat-lay view if available or model view with instant thumbnail switching
   const [activeImage, setActiveImage] = useState(galleryImages[0]);
   const [selectedSize, setSelectedSize] = useState(
     product.availableSizes[0] || "Standard"
@@ -39,7 +42,9 @@ export function ProductDetailClient({
 
   const whatsappUrl = buildWhatsAppUrl(
     SITE_CONFIG.whatsappNumber,
-    `Assalam-o-Alaikum AMIJAN! I would like to order:\n• Outfit: ${product.name}\n• Size: ${selectedSize}\n• Listed Price: ${formatPkr(product.pricePkr)}\n• Fabric: ${product.fabric}`
+    product.inStock
+      ? `Assalam-o-Alaikum AMIJAN! I would like to order:\n• Outfit: ${product.name}\n• Size: ${selectedSize}\n• Listed Price: ${formatPkr(product.pricePkr)}\n• Fabric: ${product.fabric}`
+      : `Assalam-o-Alaikum AMIJAN! I saw "${product.name}" (marked Sold Out) and would like to inquire about custom-stitching a similar outfit.`
   );
 
   return (
@@ -51,30 +56,42 @@ export function ProductDetailClient({
           <span>Back to Shop</span>
         </Link>
         <span>/</span>
+        <span className="capitalize">{product.occasion}</span>
+        <span>/</span>
         <span className="text-[#2F2730] font-medium truncate">{product.name}</span>
       </div>
 
       {/* Main Product Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Left Gallery */}
+        {/* Left Gallery: Model + Carpet/Hanger + Size Chart */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="aspect-[3/4] rounded-2xl overflow-hidden bg-[#F7F2EB] border border-[#EAE1D7]">
+          <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#F7F2EB] border border-[#EAE1D7]">
             <img
               src={activeImage}
               alt={product.name}
               className="w-full h-full object-contain sm:object-cover object-top bg-white"
             />
+            {!product.inStock && (
+              <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7DCE0] text-[#9E3B44] border border-[#EB6B73]/30">
+                Sold Out
+              </span>
+            )}
           </div>
 
           <div className="flex gap-3 overflow-x-auto pb-1">
             {galleryImages.map((img, idx) => {
               const isSizeChart = img.includes("size chart");
+              const label = isSizeChart
+                ? "Size Chart"
+                : idx === 0
+                ? "Model View"
+                : "Carpet View";
               return (
                 <button
                   key={`${img}-${idx}`}
                   type="button"
                   onClick={() => setActiveImage(img)}
-                  className={`relative w-20 h-24 rounded-xl overflow-hidden border-2 shrink-0 bg-white transition-all ${
+                  className={`relative w-22 h-26 rounded-xl overflow-hidden border-2 shrink-0 bg-white transition-all ${
                     activeImage === img
                       ? "border-[#8A6AA4] shadow-xs"
                       : "border-[#EAE1D7] opacity-80 hover:opacity-100"
@@ -82,14 +99,12 @@ export function ProductDetailClient({
                 >
                   <img
                     src={img}
-                    alt={isSizeChart ? "Size Chart Reference" : `${product.name} view ${idx + 1}`}
+                    alt={`${product.name} - ${label}`}
                     className="w-full h-full object-cover object-top"
                   />
-                  {isSizeChart && (
-                    <span className="absolute bottom-0 inset-x-0 bg-[#2F2730]/75 text-white text-[9px] text-center py-0.5">
-                      Size Chart
-                    </span>
-                  )}
+                  <span className="absolute bottom-0 inset-x-0 bg-[#2F2730]/75 text-white text-[9px] text-center py-0.5">
+                    {label}
+                  </span>
                 </button>
               );
             })}
@@ -100,11 +115,13 @@ export function ProductDetailClient({
         <div className="lg:col-span-6 space-y-6">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#EFEAF6] text-[#6E508A]">
-                {product.fabric}
+              <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#EFEAF6] text-[#6E508A] capitalize">
+                {product.occasion} · {product.season}
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#E3F2EC] text-[#2F5E44]">
-                {product.stitchingType}
+              <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#E3F2EC] text-[#2F5E44] capitalize">
+                {product.craft === "hand-embroidered"
+                  ? "Hand-Embroidered"
+                  : "Printed (Home-Stitched)"}
               </span>
             </div>
 
@@ -135,8 +152,10 @@ export function ProductDetailClient({
               <span className="font-medium text-[#2F2730] text-right">{product.pieces}</span>
             </div>
             <div className="flex justify-between gap-4 py-1 border-b border-dashed border-[#EAE1D7]">
-              <span className="text-[#665B68]">Fabric</span>
-              <span className="font-medium text-[#2F2730] text-right">{product.fabric}</span>
+              <span className="text-[#665B68]">Fabric & Craft</span>
+              <span className="font-medium text-[#2F2730] text-right">
+                {product.fabric} · {product.stitchingType}
+              </span>
             </div>
             <div className="flex justify-between gap-4 py-1">
               <span className="text-[#665B68]">Colour & Detail</span>
@@ -144,11 +163,11 @@ export function ProductDetailClient({
             </div>
           </div>
 
-          {/* Size Selector */}
+          {/* Size Selector with crossed-out unavailable sizes (per client 15_audio.ogg) */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold text-[#2F2730]">
-                Available Size{product.isPlaceholderSize ? " (Confirm with store)" : ""}
+                Ready Stock Size{product.isPlaceholderSize ? " (Confirm with store)" : ""}
               </span>
               <button
                 type="button"
@@ -161,35 +180,60 @@ export function ProductDetailClient({
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {product.availableSizes.map((sz) => (
-                <button
-                  key={sz}
-                  type="button"
-                  onClick={() => setSelectedSize(sz)}
-                  className={`px-5 py-2 rounded-full text-sm font-medium border transition-colors ${
-                    selectedSize === sz
-                      ? "bg-[#8A6AA4] text-white border-[#8A6AA4]"
-                      : "bg-white text-[#4D424E] border-[#EAE1D7] hover:border-[#8A6AA4]"
-                  }`}
-                >
-                  Size {sz}
-                </button>
-              ))}
+              {ALL_STANDARD_SIZES.map((sz) => {
+                const isAvailable = product.inStock && product.availableSizes.includes(sz);
+                const isSelected = isAvailable && selectedSize === sz;
+                return (
+                  <button
+                    key={sz}
+                    type="button"
+                    disabled={!isAvailable}
+                    onClick={() => isAvailable && setSelectedSize(sz)}
+                    title={isAvailable ? `Size ${sz} available` : `Size ${sz} not in ready stock`}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                      isSelected
+                        ? "bg-[#8A6AA4] text-white border-[#8A6AA4]"
+                        : isAvailable
+                        ? "bg-white text-[#2F2730] border-[#8A6AA4]/50 hover:border-[#8A6AA4]"
+                        : "bg-[#F7F2EB]/60 text-[#9B8F9D] border-[#EAE1D7] line-through opacity-55 cursor-not-allowed"
+                    }`}
+                  >
+                    {sz}
+                  </button>
+                );
+              })}
             </div>
+
+            <Link
+              href="/customize"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8A6AA4] hover:underline pt-1"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#EB6B73]" />
+              <span>Need a different size or custom design? Request Custom Stitching →</span>
+            </Link>
           </div>
 
           {/* Action Buttons */}
           <div className="space-y-3 pt-2">
             <div className="flex flex-col sm:flex-row gap-3">
-              <button
-                type="button"
-                disabled={!product.inStock}
-                onClick={() => addToCart(product.id, selectedSize, 1)}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#8A6AA4] text-white text-sm font-semibold hover:bg-[#775890] disabled:opacity-50 transition-colors"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Add to Shopping Bag</span>
-              </button>
+              {product.inStock ? (
+                <button
+                  type="button"
+                  onClick={() => addToCart(product.id, selectedSize, 1)}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#8A6AA4] text-white text-sm font-semibold hover:bg-[#775890] transition-colors"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>Add to Shopping Bag</span>
+                </button>
+              ) : (
+                <Link
+                  href="/customize"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#FCE8DD] text-[#8A4D2A] text-sm font-semibold hover:bg-[#fadbc9] transition-colors"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>Sold Out · Request Custom Stitch</span>
+                </Link>
+              )}
 
               <a
                 href={whatsappUrl}
@@ -198,7 +242,7 @@ export function ProductDetailClient({
                 className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#6BB36B] text-white text-sm font-semibold hover:bg-[#599d59] transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>Order on WhatsApp</span>
+                <span>{product.inStock ? "Order on WhatsApp" : "Inquire on WhatsApp"}</span>
               </a>
 
               <button
@@ -226,10 +270,10 @@ export function ProductDetailClient({
               <Gift className="w-5 h-5 text-[#EB6B73] shrink-0 mt-0.5" />
               <div className="text-xs sm:text-sm text-[#4D424E]">
                 <p className="font-semibold text-[#2F2730]">
-                  Every Order Comes with a Mystery Gift
+                  A Little Surprise with Every Order
                 </p>
                 <p className="mt-0.5">
-                  A thoughtful little surprise for your child is tucked inside every AMIJAN parcel at no extra charge.
+                  Cute hair bands, hair pins, or sweet treats are tucked inside every parcel for your little girl at no extra charge.
                 </p>
               </div>
             </div>
@@ -237,17 +281,29 @@ export function ProductDetailClient({
 
           <div className="flex items-center gap-2 text-xs text-[#2F5E44] bg-[#E3F2EC]/60 px-3.5 py-2.5 rounded-xl">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
-            <span>Home-stitched in Pakistan with attention to comfort and neat seam finishes.</span>
+            <span>Home-stitched in Pakistan exclusively for little girls.</span>
           </div>
         </div>
       </div>
 
-      {/* Expandable Size Guide */}
-      {showSizeGuide && (
-        <div className="pt-2">
-          <SizeGuideTable />
+      {/* Always-accessible Size Guide section */}
+      <div className="pt-2 space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="font-serif-brand text-2xl font-semibold text-[#2F2730]">
+            Size Chart for This Outfit
+          </h2>
+          {!showSizeGuide && (
+            <button
+              type="button"
+              onClick={() => setShowSizeGuide(true)}
+              className="text-xs font-medium text-[#8A6AA4] underline"
+            >
+              Expand Full Chart
+            </button>
+          )}
         </div>
-      )}
+        <SizeGuideTable />
+      </div>
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (

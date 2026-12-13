@@ -1,12 +1,18 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { COLLECTIONS } from "@/data/site-config";
-import { PRODUCTS, type CollectionSlug } from "@/data/products";
+import { PRODUCTS, type Product } from "@/data/products";
+
+function countMatching(slug: string, products: Product[]): number {
+  return products.filter(
+    (p) => p.occasion === slug || p.season === slug || p.craft === slug
+  ).length;
+}
 
 export default function CollectionsPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
       <div className="text-center max-w-2xl mx-auto space-y-2">
         <p className="text-xs uppercase tracking-widest text-[#8A6AA4] font-semibold">
           AMIJAN Categories
@@ -15,15 +21,13 @@ export default function CollectionsPage() {
           Available Collections
         </h1>
         <p className="text-sm text-[#665B68]">
-          Showing only collections backed by our current home-stitched Khaddar stock.
+          Casual & Formal · Summer & Winter · Hand-Embroidered & Printed (Home-Stitched) — exclusively for little girls.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {COLLECTIONS.map((col) => {
-          const count = PRODUCTS.filter((p) =>
-            p.collections.includes(col.slug as CollectionSlug)
-          ).length;
+          const count = countMatching(col.slug, PRODUCTS);
 
           return (
             <Link
@@ -39,7 +43,7 @@ export default function CollectionsPage() {
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-medium bg-white/95 text-[#2F2730] border border-[#EAE1D7]">
-                  {count} {count === 1 ? "Outfit" : "Outfits"}
+                  {count > 0 ? `${count} ${count === 1 ? "Outfit" : "Outfits"}` : "Coming Soon"}
                 </span>
               </div>
 
@@ -54,13 +58,36 @@ export default function CollectionsPage() {
                 </div>
 
                 <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#8A6AA4]">
-                  <span>Explore Collection</span>
+                  <span>Explore {col.name}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               </div>
             </Link>
           );
         })}
+      </div>
+
+      {/* Custom Stitching Banner */}
+      <div className="rounded-3xl bg-[#EFEAF6]/70 border border-[#EAE1D7] p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="space-y-2 max-w-2xl">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8A6AA4]">
+            <Sparkles className="w-4 h-4 text-[#EB6B73]" />
+            <span>Made to Order</span>
+          </div>
+          <h2 className="font-serif-brand text-3xl font-semibold text-[#2F2730]">
+            Want a Custom Size, Colour, or Design?
+          </h2>
+          <p className="text-sm text-[#4D424E]">
+            Request a custom home-stitched outfit for Casual or Formal wear in Summer or Winter fabrics, and attach your reference inspiration photos.
+          </p>
+        </div>
+
+        <Link
+          href="/customize"
+          className="px-7 py-3.5 rounded-full bg-[#8A6AA4] text-white text-sm font-semibold hover:bg-[#775890] transition-colors shrink-0"
+        >
+          Customize an Outfit
+        </Link>
       </div>
     </div>
   );

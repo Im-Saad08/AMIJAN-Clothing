@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search, Heart, ShoppingBag, Menu, X, Gift } from "lucide-react";
+import { Search, Heart, ShoppingBag, Menu, X, Sparkles } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { SITE_CONFIG } from "@/data/site-config";
 
@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/shop", label: "Shop" },
   { href: "/collections", label: "Collections" },
+  { href: "/customize", label: "Customize" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ];
@@ -22,15 +23,25 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FDFBF7]/95 backdrop-blur-md border-b border-[#EAE1D7]">
-      {/* Subtle Mystery Gift Announcement Strip */}
-      {SITE_CONFIG.mysteryGift.enabled && (
-        <div className="bg-gradient-to-r from-[#EFEAF6] via-[#FCE8DD] to-[#E3F2EC] text-[#2F2730] text-xs sm:text-sm py-2 px-4 text-center border-b border-[#EAE1D7]">
-          <span className="inline-flex items-center gap-2 font-medium">
-            <Gift className="w-3.5 h-3.5 text-[#EB6B73] shrink-0" />
-            <span>{SITE_CONFIG.mysteryGift.bannerText}</span>
-          </span>
+      {/* Right-to-Left Scrolling Boutique Feature Rail */}
+      <div className="bg-gradient-to-r from-[#EFEAF6] via-[#FCE8DD] to-[#E3F2EC] text-[#2F2730] text-xs sm:text-sm py-2 overflow-hidden border-b border-[#EAE1D7]">
+        <div className="animate-marquee-rtl items-center">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-8 px-4 shrink-0">
+              {SITE_CONFIG.marqueeItems.map((text, idx) => (
+                <Link
+                  key={`${dup}-${idx}`}
+                  href={idx === 0 ? "/customize" : "/shop"}
+                  className="inline-flex items-center gap-2 font-medium hover:text-[#8A6AA4] transition-colors whitespace-nowrap"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#EB6B73] shrink-0" />
+                  <span>{text}</span>
+                </Link>
+              ))}
+            </div>
+          ))}
         </div>
-      )}
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
@@ -54,7 +65,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
+          <nav className="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Main navigation">
             {NAV_LINKS.map((link) => {
               const active =
                 link.href === "/"

@@ -1,9 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Sparkles } from "lucide-react";
 import { COLLECTIONS } from "@/data/site-config";
-import { PRODUCTS, type CollectionSlug } from "@/data/products";
+import { PRODUCTS } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 
 export function generateStaticParams() {
@@ -19,8 +19,8 @@ export default async function CollectionDetailPage({
   const collection = COLLECTIONS.find((c) => c.slug === slug);
   if (!collection) notFound();
 
-  const items = PRODUCTS.filter((p) =>
-    p.collections.includes(slug as CollectionSlug)
+  const items = PRODUCTS.filter(
+    (p) => p.occasion === slug || p.season === slug || p.craft === slug
   );
 
   return (
@@ -44,11 +44,29 @@ export default async function CollectionDetailPage({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {items.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      {items.length === 0 ? (
+        <div className="text-center py-16 bg-white rounded-2xl border border-[#EAE1D7] px-6 space-y-4">
+          <p className="font-serif-brand text-2xl text-[#2F2730]">
+            {collection.name} Stock Coming Soon
+          </p>
+          <p className="text-sm text-[#665B68] max-w-md mx-auto">
+            We are preparing new home-stitched pieces for this collection. In the meantime, you can request a custom outfit tailored to your preference!
+          </p>
+          <Link
+            href="/customize"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#8A6AA4] text-white text-sm font-semibold hover:bg-[#775890] transition-colors"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>Request Custom Stitch</span>
+          </Link>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {items.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

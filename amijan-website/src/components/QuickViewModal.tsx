@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { X, ShoppingBag, MessageCircle, Gift, ArrowRight } from "lucide-react";
+import { X, ShoppingBag, MessageCircle, Gift, ArrowRight, Sparkles } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { formatPkr, buildWhatsAppUrl } from "@/data/products";
 import { SITE_CONFIG } from "@/data/site-config";
@@ -21,7 +21,9 @@ export function QuickViewModal() {
 
   const whatsappUrl = buildWhatsAppUrl(
     SITE_CONFIG.whatsappNumber,
-    `Assalam-o-Alaikum AMIJAN! I would like to order:\n• Outfit: ${quickViewProduct.name}\n• Size: ${selectedSize}\n• Listed Price: ${formatPkr(quickViewProduct.pricePkr)}`
+    quickViewProduct.inStock
+      ? `Assalam-o-Alaikum AMIJAN! I would like to order:\n• Outfit: ${quickViewProduct.name}\n• Size: ${selectedSize}\n• Listed Price: ${formatPkr(quickViewProduct.pricePkr)}`
+      : `Assalam-o-Alaikum AMIJAN! I saw "${quickViewProduct.name}" (Sold Out) and would like to inquire about custom-stitching it.`
   );
 
   return (
@@ -41,18 +43,23 @@ export function QuickViewModal() {
           <X className="w-5 h-5" />
         </button>
 
-        <div className="bg-[#F7F2EB] aspect-[3/4] md:aspect-auto md:h-full overflow-hidden">
+        <div className="bg-[#F7F2EB] aspect-[3/4] md:aspect-auto md:h-full overflow-hidden relative">
           <img
             src={quickViewProduct.images[0]}
             alt={quickViewProduct.name}
             className="w-full h-full object-cover object-top"
           />
+          {!quickViewProduct.inStock && (
+            <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#F7DCE0] text-[#9E3B44]">
+              Sold Out
+            </span>
+          )}
         </div>
 
         <div className="p-6 overflow-y-auto flex flex-col justify-between space-y-5">
           <div className="space-y-3">
-            <span className="inline-block px-2.5 py-1 rounded-full text-xs font-medium bg-[#EFEAF6] text-[#6E508A]">
-              {quickViewProduct.fabric} · {quickViewProduct.stitchingType}
+            <span className="inline-block px-2.5 py-1 rounded-full text-xs font-medium bg-[#EFEAF6] text-[#6E508A] capitalize">
+              {quickViewProduct.occasion} · {quickViewProduct.season} · {quickViewProduct.fabric}
             </span>
 
             <h2 className="font-serif-brand text-2xl sm:text-3xl font-semibold text-[#2F2730]">
@@ -116,17 +123,28 @@ export function QuickViewModal() {
 
           <div className="space-y-2.5 pt-3 border-t border-dashed border-[#EAE1D7]">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  addToCart(quickViewProduct.id, selectedSize, 1);
-                  setQuickViewProduct(null);
-                }}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#8A6AA4] text-white text-sm font-medium hover:bg-[#775890] transition-colors"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Add to Bag</span>
-              </button>
+              {quickViewProduct.inStock ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    addToCart(quickViewProduct.id, selectedSize, 1);
+                    setQuickViewProduct(null);
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#8A6AA4] text-white text-sm font-medium hover:bg-[#775890] transition-colors"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>Add to Bag</span>
+                </button>
+              ) : (
+                <Link
+                  href="/customize"
+                  onClick={() => setQuickViewProduct(null)}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#FCE8DD] text-[#8A4D2A] text-sm font-medium hover:bg-[#fadbc9] transition-colors"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>Custom Stitch</span>
+                </Link>
+              )}
 
               <a
                 href={whatsappUrl}
@@ -135,7 +153,7 @@ export function QuickViewModal() {
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#6BB36B] text-white text-sm font-medium hover:bg-[#599d59] transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp Order</span>
+                <span>WhatsApp</span>
               </a>
             </div>
 
@@ -144,7 +162,7 @@ export function QuickViewModal() {
               onClick={() => setQuickViewProduct(null)}
               className="w-full inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-[#8A6AA4] hover:underline"
             >
-              <span>View Full Outfit Details</span>
+              <span>View Carpet Photo & Size Chart</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

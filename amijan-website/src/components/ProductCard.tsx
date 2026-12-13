@@ -19,33 +19,38 @@ export function ProductCard({ product }: ProductCardProps) {
 
   const whatsappUrl = buildWhatsAppUrl(
     SITE_CONFIG.whatsappNumber,
-    `Assalam-o-Alaikum AMIJAN! I would like to order:\n• Outfit: ${product.name}\n• Size: ${defaultSize}\n• Listed Price: ${formatPkr(product.pricePkr)}`
+    product.inStock
+      ? `Assalam-o-Alaikum AMIJAN! I would like to order:\n• Outfit: ${product.name}\n• Size: ${defaultSize}\n• Listed Price: ${formatPkr(product.pricePkr)}`
+      : `Assalam-o-Alaikum AMIJAN! I saw "${product.name}" (marked Sold Out) and would like to inquire about custom-stitching a similar outfit.`
   );
 
   return (
     <article className="group bg-white rounded-2xl border border-[#EAE1D7] overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col">
-      {/* Image Container */}
+      {/* Image Container — Girl wearing the outfit first */}
       <div className="relative aspect-[3/4] bg-[#F7F2EB] overflow-hidden">
         <Link href={`/products/${product.slug}`} className="block w-full h-full">
           <img
             src={product.images[0]}
             alt={product.name}
             loading="lazy"
-            className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+            className={`w-full h-full object-cover object-top transition-transform duration-500 ${
+              product.inStock ? "group-hover:scale-[1.03]" : "opacity-80 grayscale-[15%]"
+            }`}
           />
         </Link>
 
         {/* Top Badges */}
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          {product.badge && (
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#FDFBF7]/95 text-[#8A6AA4] border border-[#EAE1D7] shadow-2xs">
-              {product.badge}
-            </span>
-          )}
-          {!product.inStock && (
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#F7DCE0] text-[#9E3B44]">
+          {!product.inStock ? (
+            <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F7DCE0] text-[#9E3B44] border border-[#EB6B73]/30 shadow-2xs">
               Sold Out
             </span>
+          ) : (
+            product.badge && (
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#FDFBF7]/95 text-[#8A6AA4] border border-[#EAE1D7] shadow-2xs">
+                {product.badge}
+              </span>
+            )
           )}
         </div>
 
@@ -79,9 +84,11 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="p-4 flex flex-col flex-1 justify-between gap-3">
         <div>
           <div className="flex items-center justify-between gap-2 text-xs text-[#665B68] mb-1">
-            <span>{product.fabric} · 2-Piece</span>
-            <span className="px-2 py-0.5 rounded-full bg-[#EFEAF6] text-[#6E508A] font-medium">
-              Size {defaultSize}
+            <span className="capitalize">
+              {product.occasion} · {product.season} · {product.fabric}
+            </span>
+            <span className="px-2 py-0.5 rounded-full bg-[#EFEAF6] text-[#6E508A] font-medium shrink-0">
+              Size {product.availableSizes.join("/")}
               {product.isPlaceholderSize ? "*" : ""}
             </span>
           </div>
@@ -109,27 +116,35 @@ export function ProductCard({ product }: ProductCardProps) {
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              disabled={!product.inStock}
-              onClick={() => addToCart(product.id, defaultSize, 1)}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#EFEAF6] text-[#5F4578] hover:bg-[#e3daf0] disabled:opacity-50 transition-colors"
-            >
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Add to Bag</span>
-            </button>
+          {product.inStock ? (
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => addToCart(product.id, defaultSize, 1)}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#EFEAF6] text-[#5F4578] hover:bg-[#e3daf0] transition-colors"
+              >
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>Add to Bag</span>
+              </button>
 
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#E3F2EC] text-[#2F5E44] hover:bg-[#d2ebdf] transition-colors"
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#E3F2EC] text-[#2F5E44] hover:bg-[#d2ebdf] transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          ) : (
+            <Link
+              href="/customize"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#FCE8DD] text-[#8A4D2A] hover:bg-[#fadbc9] transition-colors"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
+              <span>Sold Out · Request Custom Stitch</span>
+            </Link>
+          )}
         </div>
       </div>
     </article>

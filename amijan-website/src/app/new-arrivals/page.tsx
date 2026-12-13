@@ -3,7 +3,7 @@ import { PRODUCTS } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 
 export default function NewArrivalsPage() {
-  const newArrivals = PRODUCTS.filter((p) => p.collections.includes("new-arrivals"));
+  const newArrivals = PRODUCTS.filter((p) => p.isNew);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
@@ -15,7 +15,7 @@ export default function NewArrivalsPage() {
           New Arrivals
         </h1>
         <p className="text-sm text-[#665B68]">
-          Our newest Khaddar outfits for little girls, crafted with thoughtful comfort and detail.
+          Our newest home-stitched outfits for little girls, crafted with thoughtful comfort and detail.
         </p>
       </div>
 

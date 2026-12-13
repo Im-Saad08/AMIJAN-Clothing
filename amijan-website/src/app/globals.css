@@ -36,14 +36,45 @@ body {
 }
 
 .font-serif-brand {
-  font-family: var(--font-cormorant), Georgia, Cambria, "Times New Roman", serif;
+  font-family: "Cormorant Garamond", var(--font-cormorant), Georgia, Cambria, "Times New Roman", serif;
 }
 
-/* Minimal sewing-inspired divider */
 .stitch-divider {
   border-top: 1.5px dashed #d6c8e4;
 }
 
-.stitch-box {
-  border: 1px dashed #d6c8e4;
+/* Right-to-left smooth boutique announcement rail */
+@keyframes amijan-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: amijan-marquee 34s linear infinite;
+}
+
+.animate-marquee-rtl:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle, refined fade-up for sections */
+@keyframes amijan-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: amijan-fade-up 0.55s ease-out both;
 }

@@ -20,9 +20,7 @@ export default async function ProductDetailPage({
   }
 
   const relatedProducts = PRODUCTS.filter(
-    (p) =>
-      p.id !== product.id &&
-      p.collections.some((c) => product.collections.includes(c))
+    (p) => p.id !== product.id && p.occasion === product.occasion
   ).slice(0, 4);
 
   return (
