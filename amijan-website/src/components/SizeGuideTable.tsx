@@ -23,6 +23,7 @@ export function SizeGuideTable() {
           <thead>
             <tr className="bg-[#EFEAF6]/70 text-[#2F2730] border-b border-[#EAE1D7]">
               <th className="py-3.5 px-4 font-semibold">Trouser Length</th>
+              <th className="py-3.5 px-4 font-semibold">Approx. Age (Draft)</th>
               <th className="py-3.5 px-4 font-semibold">Shirt Length</th>
               <th className="py-3.5 px-4 font-semibold text-center">Chest</th>
               <th className="py-3.5 px-4 font-semibold text-center">Shoulder</th>
@@ -38,6 +39,9 @@ export function SizeGuideTable() {
               >
                 <td className="py-3 px-4 font-semibold text-[#8A6AA4]">
                   {row.trouserLength}&quot;
+                </td>
+                <td className="py-3 px-4 text-xs text-[#665B68] whitespace-nowrap">
+                  {row.approxAgeDraft}
                 </td>
                 <td className="py-3 px-4 text-xs sm:text-sm text-[#665B68]">
                   {row.shirtLength}

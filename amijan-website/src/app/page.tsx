@@ -252,7 +252,57 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 5. Craftsmanship & Size Guide Split */}
+      {/* 5. From Ammi's Sewing Table — 3-Step Storytelling & How to Order */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <p className="text-xs uppercase tracking-widest text-[#8A6AA4] font-semibold">
+            Handmade & Home-Stitched
+          </p>
+          <h2 className="font-serif-brand text-3xl sm:text-4xl font-semibold text-[#2F2730]">
+            From Ammi’s Sewing Table to Your Home
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="rounded-2xl bg-white border border-[#EAE1D7] p-6 space-y-2">
+            <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EFEAF6] text-[#6E508A]">
+              Step 1
+            </span>
+            <h3 className="font-serif-brand text-2xl font-semibold text-[#2F2730]">
+              Handpicked Fabrics
+            </h3>
+            <p className="text-sm text-[#665B68] leading-relaxed">
+              Soft, breathable Khaddar and seasonal prints chosen specifically for little girls’ comfort.
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white border border-[#EAE1D7] p-6 space-y-2">
+            <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E3F2EC] text-[#2F5E44]">
+              Step 2
+            </span>
+            <h3 className="font-serif-brand text-2xl font-semibold text-[#2F2730]">
+              Stitched by a Mother’s Hands
+            </h3>
+            <p className="text-sm text-[#665B68] leading-relaxed">
+              Cut and sewn at home with neat inner seams, delicate lace trims, and thoughtful detailing.
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white border border-[#EAE1D7] p-6 space-y-2">
+            <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FCE8DD] text-[#8A4D2A]">
+              Step 3
+            </span>
+            <h3 className="font-serif-brand text-2xl font-semibold text-[#2F2730]">
+              Packed with a Surprise
+            </h3>
+            <p className="text-sm text-[#665B68] leading-relaxed">
+              Ordered easily via Shopping Bag or WhatsApp, and delivered with a little surprise gift inside.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Craftsmanship & Size Guide Split */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="rounded-2xl bg-[#E3F2EC]/55 border border-[#EAE1D7] p-7 sm:p-9 flex flex-col justify-between space-y-5">

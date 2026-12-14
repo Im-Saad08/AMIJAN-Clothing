@@ -48,7 +48,7 @@ export function ProductDetailClient({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 pb-24 md:pb-12 space-y-16">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-xs text-[#665B68]">
         <Link href="/shop" className="inline-flex items-center gap-1 hover:text-[#8A6AA4]">
@@ -318,6 +318,42 @@ export function ProductDetailClient({
           </div>
         </section>
       )}
+
+      {/* Sticky Mobile Action Bar */}
+      <div className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-[#FDFBF7]/95 backdrop-blur-md border-t border-[#EAE1D7] px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold text-[#2F2730] truncate">{product.name}</p>
+          <p className="text-xs text-[#8A6AA4] font-semibold">
+            {formatPkr(product.pricePkr)} · Size {selectedSize}
+          </p>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          {product.inStock ? (
+            <button
+              type="button"
+              onClick={() => addToCart(product.id, selectedSize, 1)}
+              className="px-4 py-2 rounded-full bg-[#8A6AA4] text-white text-xs font-semibold"
+            >
+              Add to Bag
+            </button>
+          ) : (
+            <Link
+              href="/customize"
+              className="px-4 py-2 rounded-full bg-[#FCE8DD] text-[#8A4D2A] text-xs font-semibold"
+            >
+              Custom Stitch
+            </Link>
+          )}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 rounded-full bg-[#6BB36B] text-white text-xs font-semibold"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

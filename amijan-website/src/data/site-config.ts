@@ -54,6 +54,7 @@ export const SITE_CONFIG = {
 
 export interface SizeRow {
   trouserLength: number;
+  approxAgeDraft: string;
   shirtLength: string;
   chest: number;
   shoulder: number;
@@ -62,15 +63,16 @@ export interface SizeRow {
 }
 
 // Recreated directly from client's size chart.jpeg (all measurements in inches)
+// approxAgeDraft is an editable draft reference for parents until finalised by the store owner
 export const SIZE_CHART: SizeRow[] = [
-  { trouserLength: 20, shirtLength: "Depends on the style of the dress", chest: 12, shoulder: 10, armhole: 5, sleeves: 11 },
-  { trouserLength: 22, shirtLength: "Depends on the style of the dress", chest: 12, shoulder: 10, armhole: 5, sleeves: 12 },
-  { trouserLength: 24, shirtLength: "Depends on the style of the dress", chest: 14, shoulder: 11, armhole: 6, sleeves: 13 },
-  { trouserLength: 26, shirtLength: "Depends on the style of the dress", chest: 14, shoulder: 11, armhole: 6, sleeves: 14 },
-  { trouserLength: 28, shirtLength: "Depends on the style of the dress", chest: 16, shoulder: 12, armhole: 7, sleeves: 15 },
-  { trouserLength: 30, shirtLength: "Depends on the style of the dress", chest: 16, shoulder: 12, armhole: 7, sleeves: 16 },
-  { trouserLength: 32, shirtLength: "Depends on the style of the dress", chest: 18, shoulder: 13, armhole: 8, sleeves: 17 },
-  { trouserLength: 34, shirtLength: "Depends on the style of the dress", chest: 18, shoulder: 13, armhole: 8, sleeves: 18 },
+  { trouserLength: 20, approxAgeDraft: "~2–3 yrs", shirtLength: "Depends on the style of the dress", chest: 12, shoulder: 10, armhole: 5, sleeves: 11 },
+  { trouserLength: 22, approxAgeDraft: "~3–4 yrs", shirtLength: "Depends on the style of the dress", chest: 12, shoulder: 10, armhole: 5, sleeves: 12 },
+  { trouserLength: 24, approxAgeDraft: "~4–5 yrs", shirtLength: "Depends on the style of the dress", chest: 14, shoulder: 11, armhole: 6, sleeves: 13 },
+  { trouserLength: 26, approxAgeDraft: "~5–6 yrs", shirtLength: "Depends on the style of the dress", chest: 14, shoulder: 11, armhole: 6, sleeves: 14 },
+  { trouserLength: 28, approxAgeDraft: "~7–8 yrs", shirtLength: "Depends on the style of the dress", chest: 16, shoulder: 12, armhole: 7, sleeves: 15 },
+  { trouserLength: 30, approxAgeDraft: "~8–9 yrs", shirtLength: "Depends on the style of the dress", chest: 16, shoulder: 12, armhole: 7, sleeves: 16 },
+  { trouserLength: 32, approxAgeDraft: "~10–11 yrs", shirtLength: "Depends on the style of the dress", chest: 18, shoulder: 13, armhole: 8, sleeves: 17 },
+  { trouserLength: 34, approxAgeDraft: "~11–12 yrs", shirtLength: "Depends on the style of the dress", chest: 18, shoulder: 13, armhole: 8, sleeves: 18 },
 ];
 
 export const ALL_STANDARD_SIZES = ["18", "20", "22", "24", "26", "28", "30", "32", "34"];
