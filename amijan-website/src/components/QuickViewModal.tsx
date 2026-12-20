@@ -5,7 +5,8 @@ import Link from "next/link";
 import { X, ShoppingBag, MessageCircle, Gift, ArrowRight, Sparkles } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { formatPkr, buildWhatsAppUrl } from "@/data/products";
-import { SITE_CONFIG } from "@/data/site-config";
+import { ALL_STANDARD_SIZES, SITE_CONFIG } from "@/data/site-config";
+import { ItemMeasurementsCard } from "@/components/ItemMeasurementsCard";
 
 export function QuickViewModal() {
   const { quickViewProduct, setQuickViewProduct, addToCart } = useStore();
@@ -81,9 +82,9 @@ export function QuickViewModal() {
               {quickViewProduct.description}
             </p>
 
-            {/* Size Selection */}
-            <div className="pt-2">
-              <div className="flex items-center justify-between text-xs mb-2">
+            {/* Size Selection (with crossed-out unavailable sizes) */}
+            <div className="pt-1 space-y-2.5">
+              <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-[#2F2730]">
                   Available Size{quickViewProduct.isPlaceholderSize ? " (Draft)" : ""}
                 </span>
@@ -92,25 +93,41 @@ export function QuickViewModal() {
                   onClick={() => setQuickViewProduct(null)}
                   className="text-[#8A6AA4] underline"
                 >
-                  Size Guide
+                  Full Size Guide
                 </Link>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {quickViewProduct.availableSizes.map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    onClick={() => setSelectedSize(sz)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-                      selectedSize === sz
-                        ? "bg-[#8A6AA4] text-white border-[#8A6AA4]"
-                        : "bg-white text-[#4D424E] border-[#EAE1D7] hover:border-[#8A6AA4]"
-                    }`}
-                  >
-                    Size {sz}
-                  </button>
-                ))}
+              <div className="flex flex-wrap gap-1.5">
+                {ALL_STANDARD_SIZES.map((sz) => {
+                  const isAvailable =
+                    quickViewProduct.inStock &&
+                    quickViewProduct.availableSizes.includes(sz);
+                  const isSelected = isAvailable && selectedSize === sz;
+                  return (
+                    <button
+                      key={sz}
+                      type="button"
+                      disabled={!isAvailable}
+                      onClick={() => isAvailable && setSelectedSize(sz)}
+                      className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+                        isSelected
+                          ? "bg-[#8A6AA4] text-white border-[#8A6AA4]"
+                          : isAvailable
+                          ? "bg-white text-[#2F2730] border-[#8A6AA4]/50 hover:border-[#8A6AA4]"
+                          : "bg-[#F7F2EB]/60 text-[#8B7E8D] border-[#EAE1D7] line-through opacity-60 cursor-not-allowed"
+                      }`}
+                    >
+                      {sz}
+                    </button>
+                  );
+                })}
               </div>
+
+              <ItemMeasurementsCard
+                productName={quickViewProduct.name}
+                measurements={quickViewProduct.measurements}
+                selectedSize={selectedSize}
+                compact
+              />
             </div>
 
             {SITE_CONFIG.mysteryGift.enabled && (
@@ -162,7 +179,7 @@ export function QuickViewModal() {
               onClick={() => setQuickViewProduct(null)}
               className="w-full inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-[#8A6AA4] hover:underline"
             >
-              <span>View Carpet Photo & Size Chart</span>
+              <span>View All Photos & Exact Measurements</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

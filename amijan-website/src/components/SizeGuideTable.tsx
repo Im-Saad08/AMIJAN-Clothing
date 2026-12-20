@@ -56,8 +56,13 @@ export function SizeGuideTable() {
         </table>
       </div>
 
-      <div className="px-6 py-3 bg-[#F7F2EB]/60 border-t border-dashed border-[#D6C8E4] text-xs text-[#665B68]">
-        Note: Shirt length depends on the style of the dress (peplum, A-line kurta, or kalidar frock).
+      <div className="px-6 py-3 bg-[#F7F2EB]/60 border-t border-dashed border-[#D6C8E4] text-xs text-[#665B68] space-y-1">
+        <p>
+          Note: Shirt length depends on the style of the dress (peplum, A-line kurta, or kalidar frock).
+        </p>
+        <p>
+          Size 18 measurements are pending confirmation from the store owner and are shown directly on Size 18 product pages once finalised.
+        </p>
       </div>
     </div>
   );

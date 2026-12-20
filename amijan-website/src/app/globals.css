@@ -43,26 +43,6 @@ body {
   border-top: 1.5px dashed #d6c8e4;
 }
 
-/* Right-to-left smooth boutique announcement rail */
-@keyframes amijan-marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee-rtl {
-  display: flex;
-  width: max-content;
-  animation: amijan-marquee 34s linear infinite;
-}
-
-.animate-marquee-rtl:hover {
-  animation-play-state: paused;
-}
-
 /* Gentle, refined fade-up for sections */
 @keyframes amijan-fade-up {
   from {

@@ -25,6 +25,27 @@ export const metadata: Metadata = {
   title: "AMIJAN | Little Girls’ Home-Stitched Ethnic Wear",
   description:
     "Home stitched, with a mother’s love. Premium home-stitched Khaddar ethnic wear for little girls in Pakistan.",
+  openGraph: {
+    title: "AMIJAN | Little Girls’ Home-Stitched Ethnic Wear",
+    description:
+      "Home stitched, with a mother’s love. Handmade ethnic wear for little girls in Pakistan — with a little surprise gift in every parcel.",
+    type: "website",
+    locale: "en_PK",
+    siteName: "AMIJAN",
+    images: [
+      {
+        url: "/images/logo_inspo.jpeg",
+        alt: "AMIJAN Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AMIJAN | Little Girls’ Home-Stitched Ethnic Wear",
+    description:
+      "Home stitched, with a mother’s love. Handmade ethnic wear for little girls in Pakistan.",
+    images: ["/images/logo_inspo.jpeg"],
+  },
 };
 
 export default function RootLayout({

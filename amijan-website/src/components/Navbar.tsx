@@ -23,24 +23,15 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FDFBF7]/95 backdrop-blur-md border-b border-[#EAE1D7]">
-      {/* Right-to-Left Scrolling Boutique Feature Rail */}
-      <div className="bg-gradient-to-r from-[#EFEAF6] via-[#FCE8DD] to-[#E3F2EC] text-[#2F2730] text-xs sm:text-sm py-2 overflow-hidden border-b border-[#EAE1D7]">
-        <div className="animate-marquee-rtl items-center">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center gap-8 px-4 shrink-0">
-              {SITE_CONFIG.marqueeItems.map((text, idx) => (
-                <Link
-                  key={`${dup}-${idx}`}
-                  href={idx === 0 ? "/customize" : "/shop"}
-                  className="inline-flex items-center gap-2 font-medium hover:text-[#8A6AA4] transition-colors whitespace-nowrap"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#EB6B73] shrink-0" />
-                  <span>{text}</span>
-                </Link>
-              ))}
-            </div>
-          ))}
-        </div>
+      {/* Calm Boutique Announcement Strip */}
+      <div className="bg-gradient-to-r from-[#EFEAF6] via-[#FDF6EE] to-[#E3F2EC] text-[#2F2730] text-xs py-2 px-4 border-b border-[#EAE1D7] text-center">
+        <Link
+          href="/customize"
+          className="inline-flex items-center justify-center gap-1.5 font-medium hover:text-[#8A6AA4] transition-colors"
+        >
+          <Sparkles className="w-3.5 h-3.5 text-[#EB6B73] shrink-0" />
+          <span>{SITE_CONFIG.announcementText}</span>
+        </Link>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,7 +51,7 @@ export function Navbar() {
             <img
               src="/images/logo_inspo.jpeg"
               alt="AMIJAN Logo"
-              className="h-10 sm:h-12 w-auto object-contain mix-blend-multiply"
+              className="h-11 sm:h-14 w-auto object-contain mix-blend-multiply"
             />
           </Link>
 

@@ -19,13 +19,9 @@ export const SITE_CONFIG = {
     facebook: "",
   },
 
-  // Scrolling right-to-left boutique rail items
-  marqueeItems: [
-    "Custom Home-Stitched Outfits — Share Your Size & Design Inspiration",
-    "Little Surprise Gift in Every Parcel (Cute Hair Bands, Pins & Sweet Treats)",
-    "Casual & Formal · Summer & Winter · Hand-Embroidered & Printed",
-    "Stitched by Hand in Pakistan · Exclusively for Little Girls",
-  ],
+  // Calm boutique announcement strip (replaces fast scrolling marquee)
+  announcementText:
+    "Every order includes a little surprise gift · Custom home-stitched sizes available",
 
   // Mystery Gift feature (editable / toggleable)
   mysteryGift: {
@@ -91,7 +87,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     name: "Casual Wear",
     description:
       "Comfortable home-stitched outfits for little girls—available across Summer & Winter in Printed and Hand-Embroidered styles.",
-    coverImage: "/images/WhatsApp Image 2026-11-24 at 19.23.31_3.jpeg",
+    coverImage: "/images/30_2.jpeg",
     accentBg: "bg-[#E3F2EC]",
   },
   {
@@ -99,7 +95,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     name: "Formal Wear",
     description:
       "Mirror-work, appliqué, and lace-trimmed little girls’ ensembles for Eid, birthdays, and family gatherings.",
-    coverImage: "/images/24 (sold already but put in website and mark it sold).jpeg",
+    coverImage: "/images/size 18.jpeg",
     accentBg: "bg-[#F7DCE0]",
   },
   {
@@ -123,7 +119,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     name: "Printed (Home-Stitched)",
     description:
       "Thoughtfully cut and home-stitched printed outfits with neat lace, piping, and collar finishes.",
-    coverImage: "/images/WhatsApp Image 2026-11-24 at 19.23.31_2.jpeg",
+    coverImage: "/images/30_1.jpeg",
     accentBg: "bg-[#EFEAF6]",
   },
   {
@@ -131,7 +127,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     name: "Hand-Embroidered",
     description:
       "Delicate hand-embroidered and mirror-accented little girls’ dresses—expanding with new pieces soon.",
-    coverImage: "/images/size 18.jpeg",
+    coverImage: "/images/size 26.jpeg",
     accentBg: "bg-[#F7DCE0]",
   },
 ];

@@ -66,7 +66,7 @@ export default function HomePage() {
                     className="block aspect-[3/4] rounded-2xl overflow-hidden border-4 border-white shadow-md bg-[#F7F2EB]"
                   >
                     <img
-                      src="/images/WhatsApp Image 2026-11-24 at 19.23.31_2.jpeg"
+                      src="/images/30_1.jpeg"
                       alt="Emerald Geometric Peplum Khaddar Dress"
                       className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                     />
@@ -99,7 +99,7 @@ export default function HomePage() {
                     className="block aspect-[3/4] rounded-2xl overflow-hidden border-4 border-white shadow-md bg-[#F7F2EB]"
                   >
                     <img
-                      src="/images/WhatsApp Image 2026-11-24 at 19.23.31_3.jpeg"
+                      src="/images/30_2.jpeg"
                       alt="Crimson Ivory-Buti Kurta Set"
                       className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                     />
@@ -132,7 +132,7 @@ export default function HomePage() {
           >
             <div className="aspect-[4/3] bg-[#F7F2EB] overflow-hidden">
               <img
-                src="/images/WhatsApp Image 2026-11-24 at 19.23.31_3.jpeg"
+                src="/images/30_2.jpeg"
                 alt="Casual Little Girls Wear"
                 loading="lazy"
                 className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import type { Product } from "@/data/products";
+import { PRODUCTS, type Product } from "@/data/products";
 
 export interface CartItem {
   productId: string;
@@ -72,16 +72,23 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [wishlist, hydrated]);
 
   const addToCart = (productId: string, size: string, quantity = 1) => {
+    const product = PRODUCTS.find((p) => p.id === productId);
+    const maxQty = product ? Math.max(0, product.quantityInStock) : 1;
+    if (maxQty === 0) return;
+
     setCart((prev) => {
       const idx = prev.findIndex(
         (item) => item.productId === productId && item.size === size
       );
       if (idx > -1) {
         const next = [...prev];
-        next[idx] = { ...next[idx], quantity: next[idx].quantity + quantity };
+        next[idx] = {
+          ...next[idx],
+          quantity: Math.min(maxQty, next[idx].quantity + quantity),
+        };
         return next;
       }
-      return [...prev, { productId, size, quantity }];
+      return [...prev, { productId, size, quantity: Math.min(maxQty, quantity) }];
     });
     setIsCartOpen(true);
   };
@@ -91,10 +98,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       removeFromCart(productId, size);
       return;
     }
+    const product = PRODUCTS.find((p) => p.id === productId);
+    const maxQty = product ? Math.max(1, product.quantityInStock) : 1;
+    const clamped = Math.min(maxQty, quantity);
     setCart((prev) =>
       prev.map((item) =>
         item.productId === productId && item.size === size
-          ? { ...item, quantity }
+          ? { ...item, quantity: clamped }
           : item
       )
     );

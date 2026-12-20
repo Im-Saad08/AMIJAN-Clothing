@@ -84,12 +84,12 @@ export default function CraftsmanshipPage() {
 
         <div className="lg:col-span-6 grid grid-cols-2 gap-4">
           <img
-            src="/images/32_1.jpeg"
+            src="/images/WhatsApp Image 2026-11-24 at 19.23.31.jpeg"
             alt="Mirror trim and pleated detailing on AMIJAN mustard Khaddar outfit"
             className="rounded-2xl border-4 border-white shadow-sm aspect-[3/4] object-cover"
           />
           <img
-            src="/images/30_1.jpeg"
+            src="/images/WhatsApp Image 2026-11-24 at 19.23.30.jpeg"
             alt="Cropped jacket and lace border detailing on AMIJAN mint Khaddar outfit"
             className="rounded-2xl border-4 border-white shadow-sm aspect-[3/4] object-cover"
           />

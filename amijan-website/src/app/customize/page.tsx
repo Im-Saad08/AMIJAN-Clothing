@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Sparkles, Upload, X, MessageCircle, Ruler, CheckCircle2 } from "lucide-react";
 import { ALL_STANDARD_SIZES, SITE_CONFIG } from "@/data/site-config";
 import { buildWhatsAppUrl } from "@/data/products";
@@ -22,6 +22,17 @@ export default function CustomizePage() {
   const [sleevesLen, setSleevesLen] = useState("");
   const [notes, setNotes] = useState("");
   const [refImages, setRefImages] = useState<{ name: string; preview: string }[]>([]);
+  const refImagesRef = useRef(refImages);
+
+  useEffect(() => {
+    refImagesRef.current = refImages;
+  }, [refImages]);
+
+  useEffect(() => {
+    return () => {
+      refImagesRef.current.forEach((img) => URL.revokeObjectURL(img.preview));
+    };
+  }, []);
 
   const handleFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []).slice(0, 4 - refImages.length);
@@ -33,7 +44,11 @@ export default function CustomizePage() {
   };
 
   const removeImage = (idx: number) => {
-    setRefImages((prev) => prev.filter((_, i) => i !== idx));
+    setRefImages((prev) => {
+      const target = prev[idx];
+      if (target) URL.revokeObjectURL(target.preview);
+      return prev.filter((_, i) => i !== idx);
+    });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -279,9 +294,14 @@ export default function CustomizePage() {
           />
 
           <div className="space-y-3">
-            <label className="block text-xs font-semibold text-[#2F2730]">
-              Attach Reference Pictures (up to 4 photos — previewed here and shared in WhatsApp chat)
-            </label>
+            <div className="space-y-1">
+              <label className="block text-xs font-semibold text-[#2F2730]">
+                Attach Reference Pictures (up to 4 photos)
+              </label>
+              <p className="text-xs text-[#665B68]">
+                Note: WhatsApp links can’t upload photos automatically, so your selections are previewed here and listed by name—simply attach them when WhatsApp opens.
+              </p>
+            </div>
             <label className="flex flex-col items-center justify-center gap-2 p-6 rounded-2xl border-2 border-dashed border-[#D6C8E4] bg-[#FDFBF7] hover:bg-[#EFEAF6]/35 cursor-pointer transition-colors">
               <Upload className="w-5 h-5 text-[#8A6AA4]" />
               <span className="text-xs font-medium text-[#4D424E]">

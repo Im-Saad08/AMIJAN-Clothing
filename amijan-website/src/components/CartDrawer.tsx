@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { X, Plus, Minus, Trash2, Gift, MessageCircle, ShoppingBag } from "lucide-react";
+import { X, Plus, Minus, Trash2, Gift, MessageCircle, ShoppingBag, Banknote, CheckCircle2 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { PRODUCTS, formatPkr, buildWhatsAppUrl } from "@/data/products";
 import { SITE_CONFIG } from "@/data/site-config";
@@ -14,6 +14,7 @@ export function CartDrawer() {
   const [customerName, setCustomerName] = useState("");
   const [customerCity, setCustomerCity] = useState("");
   const [customerAddress, setCustomerAddress] = useState("");
+  const [orderSent, setOrderSent] = useState(false);
 
   if (!isCartOpen) return null;
 
@@ -55,6 +56,7 @@ export function CartDrawer() {
     `Shipping (Draft estimate): ${shippingCost === 0 ? "Free" : formatPkr(shippingCost)}`,
     `Estimated Total: ${formatPkr(total)}`,
     SITE_CONFIG.mysteryGift.enabled ? "Mystery Gift: Included (Complimentary)" : "",
+    SITE_CONFIG.shipping.codEnabled ? "Payment Method: Cash on Delivery (COD)" : "",
     customerName ? `Name: ${customerName}` : "",
     customerCity ? `City: ${customerCity}` : "",
     customerAddress ? `Address: ${customerAddress}` : "",
@@ -155,24 +157,35 @@ export function CartDrawer() {
                       </div>
 
                       <div className="flex items-center justify-between mt-2">
-                        <div className="inline-flex items-center border border-[#EAE1D7] rounded-lg bg-[#FDFBF7]">
-                          <button
-                            type="button"
-                            onClick={() => updateCartQty(product.id, size, quantity - 1)}
-                            aria-label="Decrease quantity"
-                            className="p-1.5 text-[#4D424E] hover:text-[#8A6AA4]"
-                          >
-                            <Minus className="w-3.5 h-3.5" />
-                          </button>
-                          <span className="px-2.5 text-xs font-medium">{quantity}</span>
-                          <button
-                            type="button"
-                            onClick={() => updateCartQty(product.id, size, quantity + 1)}
-                            aria-label="Increase quantity"
-                            className="p-1.5 text-[#4D424E] hover:text-[#8A6AA4]"
-                          >
-                            <Plus className="w-3.5 h-3.5" />
-                          </button>
+                        <div className="flex items-center gap-2">
+                          <div className="inline-flex items-center border border-[#EAE1D7] rounded-lg bg-[#FDFBF7]">
+                            <button
+                              type="button"
+                              onClick={() => updateCartQty(product.id, size, quantity - 1)}
+                              aria-label="Decrease quantity"
+                              className="p-1.5 text-[#4D424E] hover:text-[#8A6AA4]"
+                            >
+                              <Minus className="w-3.5 h-3.5" />
+                            </button>
+                            <span className="px-2.5 text-xs font-medium">{quantity}</span>
+                            <button
+                              type="button"
+                              disabled={quantity >= product.quantityInStock}
+                              onClick={() => updateCartQty(product.id, size, quantity + 1)}
+                              aria-label="Increase quantity"
+                              title={
+                                quantity >= product.quantityInStock
+                                  ? `Only ${product.quantityInStock} ready piece in stock`
+                                  : "Increase quantity"
+                              }
+                              className="p-1.5 text-[#4D424E] hover:text-[#8A6AA4] disabled:opacity-35 disabled:cursor-not-allowed"
+                            >
+                              <Plus className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                          {product.quantityInStock === 1 && (
+                            <span className="text-[11px] text-[#8A4D2A]">Only 1 piece</span>
+                          )}
                         </div>
 
                         <span className="text-sm font-semibold text-[#2F2730]">
@@ -240,6 +253,15 @@ export function CartDrawer() {
                 <span>Shipping (Draft estimate)</span>
                 <span>{shippingCost === 0 ? "Free" : formatPkr(shippingCost)}</span>
               </div>
+              {SITE_CONFIG.shipping.codEnabled && (
+                <div className="flex justify-between items-center text-xs text-[#2F5E44] bg-[#E3F2EC]/65 px-2.5 py-1.5 rounded-lg">
+                  <span className="inline-flex items-center gap-1.5 font-medium">
+                    <Banknote className="w-3.5 h-3.5" />
+                    <span>Cash on Delivery (COD) available</span>
+                  </span>
+                  <span>Pakistan-wide</span>
+                </div>
+              )}
               <div className="flex justify-between font-semibold text-base text-[#2F2730] pt-1.5 border-t border-dashed border-[#EAE1D7]">
                 <span>Estimated Total</span>
                 <span>{formatPkr(total)}</span>
@@ -250,17 +272,30 @@ export function CartDrawer() {
               href={whatsappOrderUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => setOrderSent(true)}
               className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#6BB36B] text-white text-sm font-semibold hover:bg-[#599d59] transition-colors shadow-xs"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Order via WhatsApp ({SITE_CONFIG.whatsappNumber})</span>
+              <span>Order via WhatsApp</span>
             </a>
 
-            <div className="flex items-center justify-between text-[11px] text-[#665B68]">
+            {orderSent && (
+              <div className="flex items-start gap-2 text-xs text-[#2F5E44] bg-[#E3F2EC]/70 px-3 py-2 rounded-lg">
+                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>
+                  WhatsApp is opening with your order summary — please tap <strong>Send</strong> in the chat to confirm with AMIJAN.
+                </span>
+              </div>
+            )}
+
+            <div className="flex items-center justify-between text-xs text-[#665B68]">
               <span>Prices & shipping are editable drafts.</span>
               <button
                 type="button"
-                onClick={clearCart}
+                onClick={() => {
+                  clearCart();
+                  setOrderSent(false);
+                }}
                 className="underline hover:text-[#EB6B73]"
               >
                 Clear bag

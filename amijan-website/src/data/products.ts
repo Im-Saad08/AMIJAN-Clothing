@@ -1,6 +1,21 @@
+import { SIZE_CHART } from "@/data/site-config";
+
 export type OccasionType = "casual" | "formal";
 export type SeasonType = "summer" | "winter";
 export type CraftType = "hand-embroidered" | "printed";
+
+export interface ItemMeasurement {
+  size: string;
+  approxAge?: string;
+  trouserLength: string;
+  shirtLength: string;
+  chest: string;
+  shoulder: string;
+  armhole: string;
+  sleeves: string;
+  isConfirmed: boolean;
+  note?: string;
+}
 
 export interface Product {
   id: string;
@@ -10,20 +25,70 @@ export interface Product {
   isPlaceholderPrice: boolean;
   availableSizes: string[];
   isPlaceholderSize: boolean;
+  /** Ready-stock units available per selected size (default 1 for single stitched pieces, 0 when sold out). */
+  quantityInStock: number;
+  /**
+   * Per-item size & measurement overrides.
+   * Pre-populated from the standard chart as drafts (`isConfirmed: false`).
+   * Once the client confirms exact measurements for an outfit, replace the entry
+   * below with confirmed inches (e.g. `shirtLength: '25"'`) and set `isConfirmed: true`.
+   */
+  measurements: ItemMeasurement[];
   fabric: string;
   stitchingType: string;
   pieces: string;
   colorDetails: string;
   tagline: string;
   description: string;
-  /** First image: Girl wearing the suit (Model). Subsequent images: Same suit on carpet / hanger. */
+  /** Verified images for this exact outfit only (Model first, then Flat-Lay / Hanger). */
   images: string[];
+  /** Human-readable label matching each image in `images`. */
+  imageLabels: string[];
   occasion: OccasionType;
   season: SeasonType;
   craft: CraftType;
   badge?: string;
   isNew?: boolean;
   inStock: boolean;
+}
+
+function draftMeasurements(
+  sizes: string[],
+  overrides?: Partial<Record<string, Partial<ItemMeasurement>>>
+): ItemMeasurement[] {
+  return sizes.map((size) => {
+    const row = SIZE_CHART.find((r) => String(r.trouserLength) === size);
+    const base: ItemMeasurement = row
+      ? {
+          size,
+          approxAge: row.approxAgeDraft,
+          trouserLength: `${row.trouserLength}"`,
+          shirtLength: "Pending exact measurement (varies by style)",
+          chest: `${row.chest}"`,
+          shoulder: `${row.shoulder}"`,
+          armhole: `${row.armhole}"`,
+          sleeves: `${row.sleeves}"`,
+          isConfirmed: false,
+          note: "Draft from AMIJAN standard chart — confirm exact shirt length and fit before shipping.",
+        }
+      : {
+          size,
+          approxAge: "Pending confirmation",
+          trouserLength: "Pending confirmation",
+          shirtLength: "Pending confirmation",
+          chest: "Pending confirmation",
+          shoulder: "Pending confirmation",
+          armhole: "Pending confirmation",
+          sleeves: "Pending confirmation",
+          isConfirmed: false,
+          note: `Size ${size} is not listed on the standard 20–34 chart — add confirmed measurements once provided by the store owner.`,
+        };
+
+    return {
+      ...base,
+      ...(overrides?.[size] ?? {}),
+    };
+  });
 }
 
 export const PRODUCTS: Product[] = [
@@ -35,6 +100,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["22"],
     isPlaceholderSize: false,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["22"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (Ruffle-Collar Frock + Solid Marigold Trouser)",
@@ -44,8 +111,9 @@ export const PRODUCTS: Product[] = [
       "Bright and cheerful home-stitched Khaddar dress pairing a vivid floral bodice and skirt with solid marigold sleeves, waistband, ruffled neckline, and matching trouser.",
     images: [
       "/images/22.jpeg",
-      "/images/30_2.jpeg",
+      "/images/WhatsApp Image 2026-11-24 at 19.23.30_1.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "formal",
     season: "winter",
     craft: "printed",
@@ -61,6 +129,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["22"],
     isPlaceholderSize: false,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["22"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (Gathered Yoke Frock + Printed Trouser)",
@@ -72,6 +142,7 @@ export const PRODUCTS: Product[] = [
       "/images/22-1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.33.2.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -87,6 +158,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["24"],
     isPlaceholderSize: false,
+    quantityInStock: 0,
+    measurements: draftMeasurements(["24"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (Mandarin Collar Kurta + Solid Black Trouser)",
@@ -95,9 +168,10 @@ export const PRODUCTS: Product[] = [
     description:
       "A smart everyday Khaddar two-piece featuring a soft sage geometric print balanced with solid black collar, wide cuff bands, side-slit lace, and straight black trousers.",
     images: [
-      "/images/24 (also this, sold already but put in website and mark it sold).jpeg",
+      "/images/24 (sold already but put in website and mark it sold).jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.35.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -112,6 +186,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["24"],
     isPlaceholderSize: false,
+    quantityInStock: 0,
+    measurements: draftMeasurements(["24"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (Box-Pleated Kurta + Straight Trouser)",
@@ -120,9 +196,10 @@ export const PRODUCTS: Product[] = [
     description:
       "A festive mustard Khaddar two-piece featuring a gathered frill neckline, neat chest pleats, and double-row mirror-trim detailing along the hemline and sleeve cuffs.",
     images: [
-      "/images/24 (sold already but put in website and mark it sold).jpeg",
-      "/images/32_1.jpeg",
+      "/images/24 (also this, sold already but put in website and mark it sold).jpeg",
+      "/images/WhatsApp Image 2026-11-24 at 19.23.31.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "formal",
     season: "winter",
     craft: "hand-embroidered",
@@ -137,6 +214,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["26"],
     isPlaceholderSize: false,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["26"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (Frill-Collar Kurta + Straight Trouser)",
@@ -148,6 +227,7 @@ export const PRODUCTS: Product[] = [
       "/images/26.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.34.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -163,6 +243,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["18", "26"],
     isPlaceholderSize: false,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["18", "26"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (Square-Neck Kurta + Straight Trouser)",
@@ -174,6 +256,7 @@ export const PRODUCTS: Product[] = [
       "/images/size 18.jpeg",
       "/images/size 26.jpeg",
     ],
+    imageLabels: ["Model View (Size 18)", "Hanger View (Size 26)"],
     occasion: "formal",
     season: "winter",
     craft: "hand-embroidered",
@@ -189,6 +272,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["26"],
     isPlaceholderSize: false,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["26"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "3-Piece Look (Olive Frock + Floral Teal Jacket + Trouser)",
@@ -201,10 +286,11 @@ export const PRODUCTS: Product[] = [
       "/images/size 26.2.0.jpeg",
       "/images/size 26.2.1.jpeg",
     ],
+    imageLabels: ["Model View", "Hanger View", "Flat-Lay View"],
     occasion: "formal",
     season: "winter",
     craft: "printed",
-    badge: "Size 26 · 3-View",
+    badge: "Size 26 · 3 Views",
     isNew: true,
     inStock: true,
   },
@@ -216,6 +302,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["30"],
     isPlaceholderSize: false,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["30"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "3-Piece Look (Sleeveless Frock + Cropped Jacket + Trouser)",
@@ -225,8 +313,9 @@ export const PRODUCTS: Product[] = [
       "A layered Khaddar ensemble featuring a sleeveless pleated frock edged in dark lace, a collared cropped jacket with contrast buttons, and a matching patterned-hem trouser.",
     images: [
       "/images/WhatsApp Image 2026-11-24 at 19.23.49.2.jpeg",
-      "/images/30_1.jpeg",
+      "/images/WhatsApp Image 2026-11-24 at 19.23.30.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "formal",
     season: "winter",
     craft: "printed",
@@ -241,6 +330,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["30"],
     isPlaceholderSize: true,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["30"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (Peplum Shirt + Wide-Leg Trouser)",
@@ -249,9 +340,10 @@ export const PRODUCTS: Product[] = [
     description:
       "A graceful deep green Khaddar 2-piece featuring a neat front button placket framed in maroon lace, matching cuff trims, and a patterned border along the flared hem.",
     images: [
-      "/images/WhatsApp Image 2026-11-24 at 19.23.31_2.jpeg",
+      "/images/30_1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.33.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -265,6 +357,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["30"],
     isPlaceholderSize: true,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["30"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (A-Line Kurta + Straight Trouser)",
@@ -273,9 +367,10 @@ export const PRODUCTS: Product[] = [
     description:
       "Tailored in soft Khaddar for comfortable all-day wear, this crimson floral print kurta pairs gentle elasticated cuffs with coordinated trim detailing on the hem and trousers.",
     images: [
-      "/images/WhatsApp Image 2026-11-24 at 19.23.31_3.jpeg",
+      "/images/30_2.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.34.1.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -288,7 +383,9 @@ export const PRODUCTS: Product[] = [
     pricePkr: 3500,
     isPlaceholderPrice: true,
     availableSizes: ["30"],
-    isPlaceholderSize: true,
+    isPlaceholderSize: true, // Note: model photo filename is 32_1.jpeg — confirm whether Size 30 or 32
+    quantityInStock: 1,
+    measurements: draftMeasurements(["30"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (Gathered Yoke Kurta + Straight Trouser)",
@@ -297,9 +394,10 @@ export const PRODUCTS: Product[] = [
     description:
       "An understated botanical Khaddar outfit featuring a comfortable notch neckline, gentle front gathers for easy movement, and matching border finishing on cuffs and trousers.",
     images: [
-      "/images/WhatsApp Image 2026-11-24 at 19.23.32.jpeg",
+      "/images/32_1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.36.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -312,7 +410,9 @@ export const PRODUCTS: Product[] = [
     pricePkr: 3500,
     isPlaceholderPrice: true,
     availableSizes: ["30"],
-    isPlaceholderSize: true,
+    isPlaceholderSize: true, // Note: model photo filename is 32_2.jpeg — confirm whether Size 30 or 32
+    quantityInStock: 1,
+    measurements: draftMeasurements(["30"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (Yoke Kurta + Straight Trouser)",
@@ -321,9 +421,10 @@ export const PRODUCTS: Product[] = [
     description:
       "Stitched from breathable winter Khaddar, this classic two-piece combines a soft notch-neck yoke with delicate vine motifs and neat border accents.",
     images: [
-      "/images/WhatsApp Image 2026-11-24 at 19.23.32_1.jpeg",
+      "/images/32_2.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.35.1.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -337,6 +438,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["32"],
     isPlaceholderSize: false,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["32"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (Kalidar Collared Frock + Straight Trouser)",
@@ -346,8 +449,9 @@ export const PRODUCTS: Product[] = [
       "Cut for generous twirl and comfort, this warm camel Khaddar frock features a neat notch neckline, coordinated sage-mint waist band, and matching patterned trouser cuffs.",
     images: [
       "/images/WhatsApp Image 2026-11-24 at 19.23.49.jpeg",
-      "/images/32_2.jpeg",
+      "/images/WhatsApp Image 2026-11-24 at 19.23.31_2.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -362,6 +466,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["32"],
     isPlaceholderSize: true,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["32"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (Attached Koti-Style Frock + Straight Trouser)",
@@ -371,8 +477,9 @@ export const PRODUCTS: Product[] = [
       "A charming turquoise Khaddar frock crafted with a curved vest-style front overlay, crisp navy lace piping, and coordinated floral borders along the hem and sleeves.",
     images: [
       "/images/WhatsApp Image 2026-11-24 at 19.23.49.1.jpeg",
-      "/images/WhatsApp Image 2026-11-24 at 19.23.30.jpeg",
+      "/images/WhatsApp Image 2026-11-24 at 19.23.31_3.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -386,6 +493,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["32"],
     isPlaceholderSize: true,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["32"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (Paneled A-Line Kurta + Solid Plum Trouser)",
@@ -395,8 +504,9 @@ export const PRODUCTS: Product[] = [
       "Home-stitched in warm Khaddar, this plum outfit features graceful vertical lace-trimmed panels from yoke to hem, matched with scalloped sleeve and hem lace.",
     images: [
       "/images/WhatsApp Image 2026-11-24 at 19.23.48.jpeg",
-      "/images/WhatsApp Image 2026-11-24 at 19.23.30_1.jpeg",
+      "/images/WhatsApp Image 2026-11-24 at 19.23.32.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -410,6 +520,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["32"],
     isPlaceholderSize: true,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["32"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (A-Line Lace-Edge Kurta + Solid Cocoa Trouser)",
@@ -419,8 +531,9 @@ export const PRODUCTS: Product[] = [
       "An effortless everyday Khaddar two-piece featuring a gentle A-line cut, soft round neckline, and delicate teal crochet lace along the side chalks and bottom hem.",
     images: [
       "/images/WhatsApp Image 2026-11-24 at 19.23.48.1.jpeg",
-      "/images/WhatsApp Image 2026-11-24 at 19.23.31.jpeg",
+      "/images/WhatsApp Image 2026-11-24 at 19.23.32_1.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -434,6 +547,8 @@ export const PRODUCTS: Product[] = [
     isPlaceholderPrice: true,
     availableSizes: ["34"],
     isPlaceholderSize: false,
+    quantityInStock: 1,
+    measurements: draftMeasurements(["34"]),
     fabric: "Khaddar",
     stitchingType: "Handmade & Home-Stitched",
     pieces: "2-Piece (A-Line Long Kurta + Printed Trouser)",
@@ -445,6 +560,7 @@ export const PRODUCTS: Product[] = [
       "/images/34.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.33.1.jpeg",
     ],
+    imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
     craft: "printed",

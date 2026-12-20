@@ -25,8 +25,8 @@ export function ProductCard({ product }: ProductCardProps) {
   );
 
   return (
-    <article className="group bg-white rounded-2xl border border-[#EAE1D7] overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col">
-      {/* Image Container — Girl wearing the outfit first */}
+    <article className="group bg-white rounded-2xl border border-[#EAE1D7] overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col">
+      {/* Clean Image Container — Girl wearing the outfit first */}
       <div className="relative aspect-[3/4] bg-[#F7F2EB] overflow-hidden">
         <Link href={`/products/${product.slug}`} className="block w-full h-full">
           <img
@@ -39,20 +39,12 @@ export function ProductCard({ product }: ProductCardProps) {
           />
         </Link>
 
-        {/* Top Badges */}
-        <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          {!product.inStock ? (
-            <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F7DCE0] text-[#9E3B44] border border-[#EB6B73]/30 shadow-2xs">
-              Sold Out
-            </span>
-          ) : (
-            product.badge && (
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#FDFBF7]/95 text-[#8A6AA4] border border-[#EAE1D7] shadow-2xs">
-                {product.badge}
-              </span>
-            )
-          )}
-        </div>
+        {/* Minimal Status Badge */}
+        {!product.inStock && (
+          <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#F7DCE0] text-[#9E3B44] border border-[#EB6B73]/30 shadow-2xs">
+            Sold Out
+          </span>
+        )}
 
         {/* Wishlist & Quick View */}
         <div className="absolute top-3 right-3 flex flex-col gap-2">
@@ -80,72 +72,70 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
       </div>
 
-      {/* Product Info */}
+      {/* Calm, Scannable Product Info */}
       <div className="p-4 flex flex-col flex-1 justify-between gap-3">
-        <div>
-          <div className="flex items-center justify-between gap-2 text-xs text-[#665B68] mb-1">
-            <span className="capitalize">
-              {product.occasion} · {product.season} · {product.fabric}
+        <div className="space-y-1">
+          <div className="flex items-center justify-between gap-2 text-xs text-[#665B68]">
+            <span className="capitalize truncate">
+              {product.occasion} · {product.fabric}
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-[#EFEAF6] text-[#6E508A] font-medium shrink-0">
+            <span className="font-medium text-[#6E508A] shrink-0">
               Size {product.availableSizes.join("/")}
               {product.isPlaceholderSize ? "*" : ""}
             </span>
           </div>
 
-          <Link href={`/products/${product.slug}`}>
+          <Link href={`/products/${product.slug}`} className="block">
             <h3 className="font-serif-brand text-lg font-semibold text-[#2F2730] group-hover:text-[#8A6AA4] transition-colors line-clamp-1">
               {product.name}
             </h3>
           </Link>
 
-          <p className="text-xs text-[#665B68] mt-1 line-clamp-2 leading-relaxed">
-            {product.tagline}
-          </p>
-        </div>
-
-        <div className="pt-2 border-t border-dashed border-[#EAE1D7] space-y-2.5">
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex items-baseline gap-2 pt-0.5">
             <span className="text-base font-semibold text-[#2F2730]">
               {formatPkr(product.pricePkr)}
             </span>
             {product.isPlaceholderPrice && (
-              <span className="text-[10px] text-[#8A6AA4] bg-[#EFEAF6]/70 px-2 py-0.5 rounded-full">
-                Draft price
+              <span className="text-[11px] text-[#7D5E18]">
+                (Draft)
               </span>
             )}
           </div>
+        </div>
 
-          {product.inStock ? (
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => addToCart(product.id, defaultSize, 1)}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#EFEAF6] text-[#5F4578] hover:bg-[#e3daf0] transition-colors"
-              >
-                <ShoppingBag className="w-3.5 h-3.5" />
-                <span>Add to Bag</span>
-              </button>
+        {/* Single Clear Primary Action + Subtle WhatsApp Icon */}
+        {product.inStock ? (
+          <div className="flex items-center gap-2 pt-2 border-t border-[#F0EAE2]">
+            <button
+              type="button"
+              onClick={() => addToCart(product.id, defaultSize, 1)}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#8A6AA4] text-white hover:bg-[#775890] transition-colors"
+            >
+              <ShoppingBag className="w-3.5 h-3.5" />
+              <span>Add to Bag</span>
+            </button>
 
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#E3F2EC] text-[#2F5E44] hover:bg-[#d2ebdf] transition-colors"
-              >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>WhatsApp</span>
-              </a>
-            </div>
-          ) : (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Order ${product.name} on WhatsApp`}
+              title="Order on WhatsApp"
+              className="p-2.5 rounded-xl bg-[#E3F2EC] text-[#2F5E44] hover:bg-[#d2ebdf] transition-colors shrink-0"
+            >
+              <MessageCircle className="w-4 h-4" />
+            </a>
+          </div>
+        ) : (
+          <div className="pt-2 border-t border-[#F0EAE2]">
             <Link
               href="/customize"
-              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#FCE8DD] text-[#8A4D2A] hover:bg-[#fadbc9] transition-colors"
+              className="w-full inline-flex items-center justify-center px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#FCE8DD] text-[#8A4D2A] hover:bg-[#fadbc9] transition-colors"
             >
-              <span>Sold Out · Request Custom Stitch</span>
+              Request Custom Stitch
             </Link>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </article>
   );

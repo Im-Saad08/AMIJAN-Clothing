@@ -40,8 +40,19 @@ export default function CollectionsPage() {
                   src={col.coverImage}
                   alt={col.name}
                   loading="lazy"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  className={`w-full h-full object-cover object-top transition-transform duration-500 ${
+                    count === 0
+                      ? "opacity-55 grayscale-[35%] scale-[1.01]"
+                      : "group-hover:scale-105"
+                  }`}
                 />
+                {count === 0 && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-[#FDFBF7]/35 backdrop-blur-[1px]">
+                    <span className="px-4 py-1.5 rounded-full text-xs font-semibold bg-white/95 text-[#6E508A] border border-[#D6C8E4] shadow-xs">
+                      Coming Soon · Custom Orders Open
+                    </span>
+                  </div>
+                )}
                 <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-medium bg-white/95 text-[#2F2730] border border-[#EAE1D7]">
                   {count > 0 ? `${count} ${count === 1 ? "Outfit" : "Outfits"}` : "Coming Soon"}
                 </span>

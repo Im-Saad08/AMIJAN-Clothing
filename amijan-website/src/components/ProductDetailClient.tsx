@@ -11,12 +11,15 @@ import {
   Ruler,
   CheckCircle2,
   Sparkles,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { Product, formatPkr, buildWhatsAppUrl } from "@/data/products";
 import { ALL_STANDARD_SIZES, SITE_CONFIG } from "@/data/site-config";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/ProductCard";
 import { SizeGuideTable } from "@/components/SizeGuideTable";
+import { ItemMeasurementsCard } from "@/components/ItemMeasurementsCard";
 
 interface ProductDetailClientProps {
   product: Product;
@@ -27,18 +30,18 @@ export function ProductDetailClient({
   product,
   relatedProducts,
 }: ProductDetailClientProps) {
-  // Ordered: Model image(s) -> Carpet/Hanger image(s) -> Size Chart reference
-  const galleryImages = [...product.images, "/images/size chart.jpeg"];
-
   const { addToCart, toggleWishlist, isWishlisted } = useStore();
-  // Default to the carpet/flat-lay view if available or model view with instant thumbnail switching
-  const [activeImage, setActiveImage] = useState(galleryImages[0]);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [selectedSize, setSelectedSize] = useState(
     product.availableSizes[0] || "Standard"
   );
-  const [showSizeGuide, setShowSizeGuide] = useState(false);
+  const [showFullChart, setShowFullChart] = useState(false);
 
   const wishlisted = isWishlisted(product.id);
+  const activeImage = product.images[activeIndex] ?? product.images[0];
+  const activeMeasurement = product.measurements.find(
+    (m) => m.size === selectedSize
+  );
 
   const whatsappUrl = buildWhatsAppUrl(
     SITE_CONFIG.whatsappNumber,
@@ -47,8 +50,13 @@ export function ProductDetailClient({
       : `Assalam-o-Alaikum AMIJAN! I saw "${product.name}" (marked Sold Out) and would like to inquire about custom-stitching a similar outfit.`
   );
 
+  const scrollToMeasurements = () => {
+    const el = document.getElementById("item-measurements");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 pb-24 md:pb-12 space-y-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 pb-28 md:pb-12 space-y-14">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-xs text-[#665B68]">
         <Link href="/shop" className="inline-flex items-center gap-1 hover:text-[#8A6AA4]">
@@ -63,13 +71,13 @@ export function ProductDetailClient({
 
       {/* Main Product Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Left Gallery: Model + Carpet/Hanger + Size Chart */}
+        {/* Left Gallery: Only this exact outfit's photos with accurate labels */}
         <div className="lg:col-span-6 space-y-4">
           <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#F7F2EB] border border-[#EAE1D7]">
             <img
               src={activeImage}
-              alt={product.name}
-              className="w-full h-full object-contain sm:object-cover object-top bg-white"
+              alt={`${product.name} — ${product.imageLabels[activeIndex] ?? "Photo"}`}
+              className="w-full h-full object-cover object-top"
             />
             {!product.inStock && (
               <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7DCE0] text-[#9E3B44] border border-[#EB6B73]/30">
@@ -78,36 +86,43 @@ export function ProductDetailClient({
             )}
           </div>
 
-          <div className="flex gap-3 overflow-x-auto pb-1">
-            {galleryImages.map((img, idx) => {
-              const isSizeChart = img.includes("size chart");
-              const label = isSizeChart
-                ? "Size Chart"
-                : idx === 0
-                ? "Model View"
-                : "Carpet View";
+          <div className="flex flex-wrap gap-3">
+            {product.images.map((img, idx) => {
+              const label = product.imageLabels[idx] ?? `View ${idx + 1}`;
               return (
                 <button
                   key={`${img}-${idx}`}
                   type="button"
-                  onClick={() => setActiveImage(img)}
-                  className={`relative w-22 h-26 rounded-xl overflow-hidden border-2 shrink-0 bg-white transition-all ${
-                    activeImage === img
+                  onClick={() => setActiveIndex(idx)}
+                  className={`relative w-24 h-28 rounded-xl overflow-hidden border-2 shrink-0 bg-white transition-all ${
+                    activeIndex === idx
                       ? "border-[#8A6AA4] shadow-xs"
                       : "border-[#EAE1D7] opacity-80 hover:opacity-100"
                   }`}
                 >
                   <img
                     src={img}
-                    alt={`${product.name} - ${label}`}
+                    alt={`${product.name} — ${label}`}
                     className="w-full h-full object-cover object-top"
                   />
-                  <span className="absolute bottom-0 inset-x-0 bg-[#2F2730]/75 text-white text-[9px] text-center py-0.5">
+                  <span className="absolute bottom-0 inset-x-0 bg-[#2F2730]/80 text-white text-[10px] leading-tight text-center py-1 px-1 truncate">
                     {label}
                   </span>
                 </button>
               );
             })}
+
+            {/* Dedicated Item Size shortcut tile (instead of a cropped common chart JPEG) */}
+            <button
+              type="button"
+              onClick={scrollToMeasurements}
+              className="w-24 h-28 rounded-xl border-2 border-dashed border-[#D6C8E4] bg-[#EFEAF6]/55 hover:bg-[#EFEAF6] text-[#5F4578] flex flex-col items-center justify-center gap-1.5 px-2 text-center transition-colors shrink-0"
+            >
+              <Ruler className="w-5 h-5 text-[#8A6AA4]" />
+              <span className="text-[11px] font-semibold leading-tight">
+                Size {selectedSize} Details
+              </span>
+            </button>
           </div>
         </div>
 
@@ -123,6 +138,11 @@ export function ProductDetailClient({
                   ? "Hand-Embroidered"
                   : "Printed (Home-Stitched)"}
               </span>
+              {product.inStock && product.quantityInStock === 1 && (
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#FCE8DD] text-[#8A4D2A]">
+                  1 ready piece
+                </span>
+              )}
             </div>
 
             <h1 className="font-serif-brand text-3xl sm:text-4xl font-semibold text-[#2F2730]">
@@ -163,19 +183,19 @@ export function ProductDetailClient({
             </div>
           </div>
 
-          {/* Size Selector with crossed-out unavailable sizes (per client 15_audio.ogg) */}
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
+          {/* Size Selector with crossed-out unavailable sizes */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-semibold text-[#2F2730]">
                 Ready Stock Size{product.isPlaceholderSize ? " (Confirm with store)" : ""}
               </span>
               <button
                 type="button"
-                onClick={() => setShowSizeGuide(!showSizeGuide)}
+                onClick={scrollToMeasurements}
                 className="inline-flex items-center gap-1 text-xs font-medium text-[#8A6AA4] hover:underline"
               >
                 <Ruler className="w-3.5 h-3.5" />
-                <span>{showSizeGuide ? "Hide Size Guide" : "View Size Guide"}</span>
+                <span>View Exact Measurements</span>
               </button>
             </div>
 
@@ -189,13 +209,17 @@ export function ProductDetailClient({
                     type="button"
                     disabled={!isAvailable}
                     onClick={() => isAvailable && setSelectedSize(sz)}
-                    title={isAvailable ? `Size ${sz} available` : `Size ${sz} not in ready stock`}
+                    title={
+                      isAvailable
+                        ? `Size ${sz} available`
+                        : `Size ${sz} not in ready stock`
+                    }
                     className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                       isSelected
                         ? "bg-[#8A6AA4] text-white border-[#8A6AA4]"
                         : isAvailable
                         ? "bg-white text-[#2F2730] border-[#8A6AA4]/50 hover:border-[#8A6AA4]"
-                        : "bg-[#F7F2EB]/60 text-[#9B8F9D] border-[#EAE1D7] line-through opacity-55 cursor-not-allowed"
+                        : "bg-[#F7F2EB]/60 text-[#8B7E8D] border-[#EAE1D7] line-through opacity-60 cursor-not-allowed"
                     }`}
                   >
                     {sz}
@@ -204,9 +228,19 @@ export function ProductDetailClient({
               })}
             </div>
 
+            {/* Instant per-item measurement summary for selected size */}
+            {activeMeasurement && (
+              <ItemMeasurementsCard
+                productName={product.name}
+                measurements={product.measurements}
+                selectedSize={selectedSize}
+                compact
+              />
+            )}
+
             <Link
               href="/customize"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8A6AA4] hover:underline pt-1"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8A6AA4] hover:underline"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#EB6B73]" />
               <span>Need a different size or custom design? Request Custom Stitching →</span>
@@ -214,7 +248,7 @@ export function ProductDetailClient({
           </div>
 
           {/* Action Buttons */}
-          <div className="space-y-3 pt-2">
+          <div className="space-y-3 pt-1">
             <div className="flex flex-col sm:flex-row gap-3">
               {product.inStock ? (
                 <button
@@ -249,7 +283,7 @@ export function ProductDetailClient({
                 type="button"
                 onClick={() => toggleWishlist(product.id)}
                 aria-label="Toggle wishlist"
-                className={`p-3.5 rounded-full border transition-colors ${
+                className={`p-3.5 rounded-full border transition-colors self-center sm:self-auto ${
                   wishlisted
                     ? "bg-[#EB6B73] text-white border-[#EB6B73]"
                     : "bg-white text-[#4D424E] border-[#EAE1D7] hover:border-[#EB6B73]"
@@ -259,9 +293,11 @@ export function ProductDetailClient({
               </button>
             </div>
 
-            <p className="text-[11px] text-[#665B68]">
-              WhatsApp placeholder number: <span className="font-medium">{SITE_CONFIG.whatsappNumber}</span> (editable in site config).
-            </p>
+            {SITE_CONFIG.whatsappNumber === "123456789" && (
+              <p className="text-xs text-[#665B68]">
+                WhatsApp placeholder number: <span className="font-medium">{SITE_CONFIG.whatsappNumber}</span> (update in site config before launch).
+              </p>
+            )}
           </div>
 
           {/* Mystery Gift Callout */}
@@ -286,24 +322,44 @@ export function ProductDetailClient({
         </div>
       </div>
 
-      {/* Always-accessible Size Guide section */}
-      <div className="pt-2 space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="font-serif-brand text-2xl font-semibold text-[#2F2730]">
-            Size Chart for This Outfit
-          </h2>
-          {!showSizeGuide && (
-            <button
-              type="button"
-              onClick={() => setShowSizeGuide(true)}
-              className="text-xs font-medium text-[#8A6AA4] underline"
-            >
-              Expand Full Chart
-            </button>
-          )}
+      {/* Per-Item Exact Measurements Section (plus collapsible general chart) */}
+      <section id="item-measurements" className="space-y-4 scroll-mt-24">
+        <ItemMeasurementsCard
+          productName={product.name}
+          measurements={product.measurements}
+          selectedSize={selectedSize}
+          onSelectSize={setSelectedSize}
+        />
+
+        <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+          <button
+            type="button"
+            onClick={() => setShowFullChart((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#8A6AA4] hover:underline"
+          >
+            {showFullChart ? (
+              <>
+                <ChevronUp className="w-4 h-4" />
+                <span>Hide Full Standard Chart (Sizes 20–34)</span>
+              </>
+            ) : (
+              <>
+                <ChevronDown className="w-4 h-4" />
+                <span>Compare with Full Standard Chart (Sizes 20–34)</span>
+              </>
+            )}
+          </button>
+
+          <Link
+            href="/size-guide"
+            className="text-xs text-[#665B68] hover:text-[#8A6AA4] underline"
+          >
+            How to Measure Guide
+          </Link>
         </div>
-        <SizeGuideTable />
-      </div>
+
+        {showFullChart && <SizeGuideTable />}
+      </section>
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (

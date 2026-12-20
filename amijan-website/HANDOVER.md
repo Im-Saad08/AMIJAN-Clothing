@@ -1,23 +1,49 @@
 # AMIJAN Website — Handover & Pre-Launch Checklist
 
-This Next.js + React + Tailwind CSS website was built from the AMIJAN design brief and supplied brand assets.
+Next.js + React + Tailwind CSS storefront for **AMIJAN** (little girls' home-stitched ethnic wear in Pakistan).
 
 ## 1. Central Editable Files
-- **Brand, WhatsApp, Mystery Gift, Shipping, Collections & FAQs:** `src/data/site-config.ts`
-- **Product Catalogue (PKR Prices, Sizes, Photos, Stock Status):** `src/data/products.ts`
+- **Brand, Announcement Bar, WhatsApp, Socials, Mystery Gift, Shipping, Collections & FAQs:** `src/data/site-config.ts`
+- **Product Catalogue (PKR Prices, Sizes, Stock Count, Per-Item Measurements, Paired Photos):** `src/data/products.ts`
+- **Per-Item Measurement Card:** `src/components/ItemMeasurementsCard.tsx`
 - **Draft Policies:** `src/app/policies/shipping/page.tsx`, `src/app/policies/returns/page.tsx`, `src/app/policies/privacy/page.tsx`
 
-## 2. Items Requiring Store-Owner Confirmation Before Launch
-1. **WhatsApp Number:** Currently set to placeholder `123456789` in `src/data/site-config.ts`. Replace `whatsappNumber` (e.g. `92300xxxxxxx`) and `displayPhone` before going live.
-2. **Product PKR Prices:** All current prices are marked `isPlaceholderPrice: true` (Draft price). Update `pricePkr` and set `isPlaceholderPrice: false` once final prices are confirmed.
-3. **Product Sizes & Photo Pairing:**
-   - Sizes `30` and `32` were confirmed from filenames `30_1`, `30_2`, `32_1`, `32_2`.
-   - Other outfits have `isPlaceholderSize: true` — confirm exact available sizes.
-   - Currently each of the 11 supplied photos is listed as its own distinct outfit (never mixed across outfits). When matching model + flat-lay pairs are supplied for the same dress, add them to that outfit's `images` array.
-4. **Social Links & Email:** Add Instagram URL, Facebook URL, and business email in `src/data/site-config.ts`.
-5. **Policies & Mystery Gift:** Review and approve the Shipping, Returns & Exchange, Privacy Policy drafts, and Mystery Gift wording.
+## 2. How to Set Exact Measurements for a Specific Outfit
+Each product in `src/data/products.ts` now has its own `measurements` array (pre-filled as drafts from the standard 20–34 chart; Size 18 is marked `"Pending confirmation"`).
 
-## 3. Infrastructure Needed If Moving Beyond WhatsApp Ordering
-- **Custom Domain & Hosting:** Register `amijan.com` (or `iloveamijan.com` / `wearamijan.com`) and deploy to Vercel or Netlify.
-- **Database & Order Management (Future):** Needed only if you want automated online inventory tracking, admin dashboard login, or order history instead of WhatsApp ordering.
-- **Payment Gateway & Courier API (Future):** Needed only if you later enable online card/JazzCash/EasyPaisa payments or automated TCS/Leopards/Trax booking.
+To enter confirmed measurements for any outfit, pass overrides to `draftMeasurements(...)`:
+
+```ts
+measurements: draftMeasurements(["26"], {
+  "26": {
+    approxAge: "5–6 yrs",
+    trouserLength: '26"',
+    shirtLength: '24"',
+    chest: '14"',
+    shoulder: '11"',
+    armhole: '6"',
+    sleeves: '14"',
+    isConfirmed: true,
+    note: "Measured flat on the ready piece.",
+  },
+}),
+```
+
+## 3. Items Requiring Store-Owner Confirmation Before Launch
+1. **WhatsApp, Phone & Email:** Replace placeholder `whatsappNumber: "123456789"`, `displayPhone`, and `email` in `src/data/site-config.ts`.
+2. **Social Links:** Add `socials.instagram` and `socials.facebook` URLs in `src/data/site-config.ts` (Footer & Contact now activate automatically when filled).
+3. **Final PKR Prices (all 17 outfits):** Update `pricePkr` and set `isPlaceholderPrice: false` in `src/data/products.ts`.
+4. **Unconfirmed Sizes (7 outfits) & Exact Measurements (all 17 outfits):**
+   - Confirm sizes for `amj-009`–`amj-012` and `amj-014`–`amj-016` (`isPlaceholderSize: true`).
+   - Specifically double-check **`amj-011`** and **`amj-012`** — their model photos are named `32_1.jpeg` and `32_2.jpeg`, while they are currently listed as Size `30`.
+   - Provide **Size 18** measurements for **`amj-006`** (not on the original `size chart.jpeg`).
+   - Provide exact **shirt length** (and confirm all other inches) per outfit, then set `isConfirmed: true`.
+5. **Stock Quantities:** All in-stock outfits default to `quantityInStock: 1` (sold-out `amj-003` and `amj-004` are `0`). Update if you have multiple ready pieces in the same size (especially `amj-006`).
+6. **Fabric Care Instructions & Authenticity Photos:** Add wash/care notes, founder story (`src/app/about/page.tsx`), and real behind-the-scenes sewing/packaging photos (`src/app/craftsmanship/page.tsx`).
+7. **Shipping, COD, Mystery Gift & Policies:** Confirm shipping rate/free-shipping threshold, delivery window, Cash on Delivery terms, Mystery Gift wording, and approve the Shipping, Returns & Exchange, and Privacy policies.
+8. **Brand Assets & Domain:** Provide a transparent PNG/WebP logo + favicon mark, and confirm whether you want a Summer/Hand-Embroidered restock before launch.
+
+## 4. Production Infrastructure (If Moving Beyond WhatsApp)
+- **Domain, Hosting & Metadata:** Deploy to Vercel/Netlify with a custom domain and add `metadataBase` in `src/app/layout.tsx` for absolute Open Graph preview URLs.
+- **Newsletter Backend:** Currently the footer newsletter form is a local demo state — connect Formspree, Mailchimp, Resend, or remove before launch.
+- **Database, Payments & Courier (Optional Future):** Needed only for live multi-user inventory, online card/JazzCash/EasyPaisa payments, or automated TCS/Leopards/Trax booking.
