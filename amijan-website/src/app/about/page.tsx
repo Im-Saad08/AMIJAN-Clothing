@@ -1,92 +1,75 @@
-import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Heart, Sparkles, Gift, ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
+import { DraftNote } from "@/components/DraftNote";
+
+const PROMISES = [
+  {
+    title: "Motherly care",
+    text: "Soft seams, thoughtful necklines, and comfortable fits chosen with little girls in mind.",
+  },
+  {
+    title: "Quality Khaddar",
+    text: "Our current collection features pure, durable Khaddar suited for Pakistani weather and everyday warmth.",
+  },
+  {
+    title: "A thoughtful surprise",
+    text: "Every order arrives with a complimentary mystery gift to bring an extra smile to your child.",
+  },
+];
 
 export default function AboutPage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14">
-      {/* Header */}
-      <div className="text-center space-y-4">
-        <p className="text-xs uppercase tracking-widest text-[#8A6AA4] font-semibold">
-          Our Story & Promise
-        </p>
-        <h1 className="font-serif-brand text-4xl sm:text-5xl font-semibold text-[#2F2730]">
-          About AMIJAN
-        </h1>
-        <p className="font-serif-brand text-xl sm:text-2xl italic text-[#8A6AA4]">
-          “{SITE_CONFIG.tagline}”
-        </p>
-      </div>
-
-      {/* Main Story Card */}
-      <div className="rounded-3xl bg-white border border-[#EAE1D7] p-8 sm:p-12 shadow-2xs space-y-6">
-        <p className="text-base sm:text-lg text-[#2F2730] leading-relaxed">
-          {SITE_CONFIG.aboutIntro}
-        </p>
-        <p className="text-sm sm:text-base text-[#665B68] leading-relaxed">
-          Rooted in {SITE_CONFIG.location}, AMIJAN focuses on handmade, home-stitched Khaddar outfits designed specifically for little girls—combining breathable fabrics, neat lace and trim finishing, and comfortable silhouettes that let children move freely.
-        </p>
-
-        {/* Editable Founder Note Placeholder */}
-        <div className="p-5 rounded-2xl bg-[#FDFBF7] border border-dashed border-[#D6C8E4] text-xs sm:text-sm text-[#665B68]">
-          <p className="font-semibold text-[#8A6AA4] mb-1">
-            Editable Brand Story Section (Draft Placeholder)
-          </p>
-          <p>
-            Space reserved for the founder’s personal note or family sewing story once supplied and approved by the store owner.
-          </p>
+    <>
+      <section className="grid md:grid-cols-2">
+        <div className="relative aspect-[4/5] bg-plum-100 md:aspect-auto md:min-h-[40rem]">
+          <Image
+            src="/images/size 26.jpeg"
+            alt="A black AMIJAN outfit with gold appliqué, on its hanger"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            loading="eager"
+            fetchPriority="high"
+            className="object-cover"
+          />
         </div>
-      </div>
-
-      {/* 3 Pillars */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="rounded-2xl bg-[#EFEAF6]/60 border border-[#EAE1D7] p-6 space-y-2.5">
-          <Heart className="w-6 h-6 text-[#EB6B73]" />
-          <h2 className="font-serif-brand text-2xl font-semibold text-[#2F2730]">
-            Motherly Care
-          </h2>
-          <p className="text-sm text-[#4D424E] leading-relaxed">
-            Soft seams, thoughtful necklines, and comfortable fits chosen with little girls in mind.
+        <div className="flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-16 lg:py-20">
+          <h1 className="font-display text-4xl leading-[1.08] text-plum-800 sm:text-5xl lg:text-6xl">
+            About AMIJAN
+          </h1>
+          <p className="mt-6 max-w-[58ch] text-lg leading-relaxed">{SITE_CONFIG.aboutIntro}</p>
+          <p className="mt-4 max-w-[58ch] leading-relaxed text-muted">
+            Rooted in {SITE_CONFIG.location}, AMIJAN focuses on handmade, home-stitched
+            Khaddar outfits designed specifically for little girls, combining breathable
+            fabrics, neat lace and trim finishing, and comfortable silhouettes that let
+            children move freely.
           </p>
+          <div className="mt-8 max-w-[58ch]">
+            <DraftNote>
+              Space reserved for the founder’s personal note or family sewing story once
+              supplied and approved by the store owner.
+            </DraftNote>
+          </div>
         </div>
+      </section>
 
-        <div className="rounded-2xl bg-[#E3F2EC]/60 border border-[#EAE1D7] p-6 space-y-2.5">
-          <Sparkles className="w-6 h-6 text-[#3A7D5C]" />
-          <h2 className="font-serif-brand text-2xl font-semibold text-[#2F2730]">
-            Quality Khaddar
-          </h2>
-          <p className="text-sm text-[#4D424E] leading-relaxed">
-            Our current collection features pure, durable Khaddar suited for Pakistani weather and everyday warmth.
-          </p>
-        </div>
+      <section className="gutter grid gap-10 py-16 md:grid-cols-3 lg:gap-16 lg:py-24">
+        {PROMISES.map((promise) => (
+          <div key={promise.title}>
+            <h2 className="font-display text-2xl text-plum-800">{promise.title}</h2>
+            <p className="mt-3 max-w-[42ch] leading-relaxed text-muted">{promise.text}</p>
+          </div>
+        ))}
+      </section>
 
-        <div className="rounded-2xl bg-[#FCE8DD]/60 border border-[#EAE1D7] p-6 space-y-2.5">
-          <Gift className="w-6 h-6 text-[#E59247]" />
-          <h2 className="font-serif-brand text-2xl font-semibold text-[#2F2730]">
-            A Thoughtful Surprise
-          </h2>
-          <p className="text-sm text-[#4D424E] leading-relaxed">
-            Every order arrives with a complimentary mystery gift to bring an extra smile to your child.
-          </p>
-        </div>
-      </div>
-
-      <div className="text-center flex flex-wrap justify-center gap-4">
-        <Link
-          href="/shop"
-          className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#8A6AA4] text-white text-sm font-semibold hover:bg-[#775890] transition-colors"
-        >
-          <span>Shop the Collection</span>
-          <ArrowRight className="w-4 h-4" />
+      <section className="gutter flex flex-wrap gap-3 pb-20">
+        <Link href="/shop" className="btn btn-primary">
+          Shop all outfits
         </Link>
-        <Link
-          href="/craftsmanship"
-          className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white border border-[#EAE1D7] text-[#4D424E] text-sm font-semibold hover:border-[#8A6AA4] transition-colors"
-        >
-          <span>Explore Our Craftsmanship</span>
+        <Link href="/craftsmanship" className="btn btn-outline">
+          See how they are made
         </Link>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

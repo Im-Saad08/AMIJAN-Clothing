@@ -1,59 +1,60 @@
-import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { DetailRow } from "@/components/DetailRow";
+import { PageHeader } from "@/components/PageHeader";
 import { SizeGuideTable } from "@/components/SizeGuideTable";
+
+const STEPS = [
+  ["Trouser length", "From the top of the waistband down to the ankle hem."],
+  ["Chest", "Flat across the garment just under the armholes (front width)."],
+  ["Shoulder", "Straight across from one shoulder seam to the other."],
+  ["Sleeves", "From the shoulder seam down to the cuff edge."],
+];
 
 export default function SizeGuidePage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
-      <div className="text-center max-w-2xl mx-auto space-y-2">
-        <p className="text-xs uppercase tracking-widest text-[#8A6AA4] font-semibold">
-          Fit & Measurements
-        </p>
-        <h1 className="font-serif-brand text-4xl sm:text-5xl font-semibold text-[#2F2730]">
-          Children’s Size Guide
-        </h1>
-        <p className="text-sm text-[#665B68]">
-          Compare your child’s current comfortable outfit against our inch-based chart below.
-        </p>
+    <>
+      <PageHeader title="Children’s size guide">
+        <p>Compare a comfortable outfit your child already wears with our chart below.</p>
+      </PageHeader>
+
+      <div className="gutter">
+        <SizeGuideTable />
       </div>
 
-      <SizeGuideTable />
-
-      {/* Measuring Tips & Original Chart Image */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-        <div className="rounded-2xl bg-white border border-[#EAE1D7] p-6 space-y-3">
-          <h2 className="font-serif-brand text-2xl font-semibold text-[#2F2730]">
-            How to Measure
-          </h2>
-          <ul className="space-y-2.5 text-sm text-[#4D424E] leading-relaxed">
-            <li>
-              <strong>Trouser Length:</strong> Measure from the top of the waistband down to the ankle hem.
-            </li>
-            <li>
-              <strong>Chest:</strong> Measure flat across the garment just under the armholes (front width).
-            </li>
-            <li>
-              <strong>Shoulder:</strong> Measure straight across from one shoulder seam to the other.
-            </li>
-            <li>
-              <strong>Sleeves:</strong> Measure from the shoulder seam down to the cuff edge.
-            </li>
-          </ul>
-          <p className="text-xs text-[#665B68] pt-2 border-t border-dashed border-[#EAE1D7]">
-            Need help choosing a size? Message us on WhatsApp with your child’s measurements.
+      <div className="gutter grid gap-12 py-16 lg:grid-cols-2 lg:gap-20 lg:py-24">
+        <section>
+          <h2 className="font-display text-3xl text-plum-800">How to measure</h2>
+          <dl className="mt-5 border-t border-line">
+            {STEPS.map(([label, text]) => (
+              <DetailRow key={label} label={label}>
+                {text}
+              </DetailRow>
+            ))}
+          </dl>
+          <p className="mt-6 leading-relaxed">
+            Need help choosing?{" "}
+            <Link href="/contact" className="text-link">
+              Message us with your child’s measurements
+            </Link>
+            .
           </p>
-        </div>
+        </section>
 
-        <div className="rounded-2xl bg-white border border-[#EAE1D7] p-4 space-y-2">
-          <p className="text-xs font-medium text-[#665B68] px-1">
-            Supplied Reference Chart Image
-          </p>
-          <img
+        <figure>
+          <Image
             src="/images/size chart.jpeg"
-            alt="AMIJAN Size Chart Reference"
-            className="w-full rounded-xl border border-[#EAE1D7]"
+            alt="AMIJAN’s original size chart"
+            width={1600}
+            height={1155}
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            className="h-auto w-full border border-line"
           />
-        </div>
+          <figcaption className="mt-3 text-sm text-muted">
+            The original chart supplied by AMIJAN
+          </figcaption>
+        </figure>
       </div>
-    </div>
+    </>
   );
 }

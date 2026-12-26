@@ -1,16 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { PRODUCTS, formatPkr } from "@/data/products";
+import { Overlay } from "@/components/Overlay";
 
 export function SearchModal() {
   const { isSearchOpen, setIsSearchOpen } = useStore();
   const [query, setQuery] = useState("");
-
-  if (!isSearchOpen) return null;
+  const close = () => setIsSearchOpen(false);
 
   const q = query.trim().toLowerCase();
   const results = q
@@ -24,73 +25,72 @@ export function SearchModal() {
     : PRODUCTS.slice(0, 4);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 px-4">
-      <div
-        className="fixed inset-0 bg-[#2F2730]/35 backdrop-blur-xs"
-        onClick={() => setIsSearchOpen(false)}
-      />
-
-      <div className="relative z-10 w-full max-w-2xl bg-[#FDFBF7] rounded-2xl border border-[#EAE1D7] shadow-2xl overflow-hidden">
-        <div className="flex items-center gap-3 px-4 py-3.5 bg-white border-b border-[#EAE1D7]">
-          <Search className="w-5 h-5 text-[#8A6AA4]" />
+    <Overlay open={isSearchOpen} onClose={close} label="Search outfits" placement="top">
+      <div className="mx-auto max-w-5xl px-4 pb-8 sm:px-6">
+        <div className="sticky top-0 z-10 flex items-center gap-3 border-b-2 border-plum-700 bg-white">
+          <Search className="size-5 shrink-0 text-plum-700" aria-hidden />
           <input
-            type="text"
-            autoFocus
+            type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by dress name, colour, or size (e.g. 30, 32, mustard, mint)..."
-            className="flex-1 bg-transparent text-sm text-[#2F2730] focus:outline-none"
+            aria-label="Search by name, colour or size"
+            placeholder="Name, colour or size"
+            className="h-18 min-w-0 flex-1 bg-transparent text-lg outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           <button
             type="button"
-            onClick={() => setIsSearchOpen(false)}
+            onClick={close}
             aria-label="Close search"
-            className="p-1.5 rounded-full hover:bg-[#F7F2EB] text-[#4D424E]"
+            className="-mr-2.5 grid size-11 shrink-0 place-items-center rounded-full transition-colors hover:bg-plum-100"
           >
-            <X className="w-5 h-5" />
+            <X className="size-6" aria-hidden />
           </button>
         </div>
 
-        <div className="max-h-96 overflow-y-auto p-4 space-y-2">
-          <p className="text-xs font-medium text-[#665B68] px-1">
-            {q ? `${results.length} matching outfit(s)` : "Suggested Khaddar Outfits"}
-          </p>
+        <p role="status" className="pt-5 pb-3 text-sm text-muted">
+          {q
+            ? `${results.length} ${results.length === 1 ? "outfit" : "outfits"} found`
+            : "Suggested outfits"}
+        </p>
 
-          {results.length === 0 ? (
-            <p className="text-sm text-[#665B68] py-8 text-center">
-              No outfits matched “{query}”. Try searching for Khaddar, mint, mustard, or size 30.
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              {results.map((product) => (
+        {results.length === 0 ? (
+          <p className="py-8 leading-relaxed">
+            Nothing matches “{query}”. Try a colour such as mint or mustard, or a size such
+            as 30.
+          </p>
+        ) : (
+          <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+            {results.map((product) => (
+              <li key={product.id}>
                 <Link
-                  key={product.id}
                   href={`/products/${product.slug}`}
-                  onClick={() => setIsSearchOpen(false)}
-                  className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-[#EAE1D7] hover:border-[#8A6AA4] transition-colors"
+                  onClick={close}
+                  className="group flex items-center gap-4 rounded-lg py-1.5"
                 >
-                  <img
-                    src={product.images[0]}
-                    alt={product.name}
-                    className="w-14 h-18 object-cover object-top rounded-lg bg-[#F7F2EB] shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-serif-brand text-base font-semibold text-[#2F2730] truncate">
+                  <span className="relative block h-24 w-18 shrink-0 overflow-hidden bg-plum-100">
+                    <Image
+                      src={product.images[0]}
+                      alt=""
+                      fill
+                      sizes="72px"
+                      className="object-cover"
+                    />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-display text-lg leading-tight underline-offset-4 group-hover:underline">
                       {product.name}
-                    </p>
-                    <p className="text-xs text-[#665B68]">
-                      Size {product.availableSizes.join(", ")} · {product.fabric}
-                    </p>
-                    <p className="text-xs font-semibold text-[#8A6AA4] mt-0.5">
-                      {formatPkr(product.pricePkr)}
-                    </p>
-                  </div>
+                    </span>
+                    <span className="mt-1 block text-sm text-muted tabular-nums">
+                      {formatPkr(product.pricePkr)}, size {product.availableSizes.join(", ")}
+                      {!product.inStock && ", sold out"}
+                    </span>
+                  </span>
                 </Link>
-              ))}
-            </div>
-          )}
-        </div>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-    </div>
+    </Overlay>
   );
 }

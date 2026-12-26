@@ -570,6 +570,21 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+/** Outfits in a collection. A slug can match an occasion, a season or a craft. */
+export function getCollectionProducts(slug: string): Product[] {
+  return PRODUCTS.filter(
+    (p) => p.occasion === slug || p.season === slug || p.craft === slug
+  );
+}
+
+/** The requested outfits that are in stock, topped up from the rest of the catalogue. */
+export function pickInStock(ids: string[], count = ids.length): Product[] {
+  const inStock = PRODUCTS.filter((p) => p.inStock);
+  const chosen = ids.flatMap((id) => inStock.find((p) => p.id === id) ?? []);
+  const rest = inStock.filter((p) => !chosen.includes(p));
+  return [...chosen, ...rest].slice(0, count);
+}
+
 export function formatPkr(amount: number): string {
   return `PKR ${amount.toLocaleString("en-PK")}`;
 }

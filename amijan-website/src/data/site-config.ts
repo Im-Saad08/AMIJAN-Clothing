@@ -48,6 +48,21 @@ export const SITE_CONFIG = {
   },
 };
 
+/**
+ * Homepage curation, by product id (see `products.ts`). Swap ids to change what
+ * visitors see first. Sold-out outfits are skipped and replaced automatically.
+ */
+export const HOMEPAGE = {
+  /** Two tall photographs beside the opening headline. */
+  heroProductIds: ["amj-009", "amj-002"],
+  /** The first id gets the large tile, the other four sit beside it. */
+  featuredProductIds: ["amj-001", "amj-013", "amj-008", "amj-014", "amj-005"],
+  /** Collections shown as large panels, by slug. */
+  collectionSlugs: ["casual", "formal"],
+  /** Photograph beside the custom-stitching invitations, here and in the shop. */
+  customizeImage: "/images/size 26.2.0.jpeg",
+};
+
 export interface SizeRow {
   trouserLength: number;
   approxAgeDraft: string;
@@ -78,7 +93,6 @@ export interface CollectionInfo {
   name: string;
   description: string;
   coverImage: string;
-  accentBg: string;
 }
 
 export const COLLECTIONS: CollectionInfo[] = [
@@ -88,7 +102,6 @@ export const COLLECTIONS: CollectionInfo[] = [
     description:
       "Comfortable home-stitched outfits for little girls—available across Summer & Winter in Printed and Hand-Embroidered styles.",
     coverImage: "/images/30_2.jpeg",
-    accentBg: "bg-[#E3F2EC]",
   },
   {
     slug: "formal",
@@ -96,7 +109,6 @@ export const COLLECTIONS: CollectionInfo[] = [
     description:
       "Mirror-work, appliqué, and lace-trimmed little girls’ ensembles for Eid, birthdays, and family gatherings.",
     coverImage: "/images/size 18.jpeg",
-    accentBg: "bg-[#F7DCE0]",
   },
   {
     slug: "winter",
@@ -104,7 +116,6 @@ export const COLLECTIONS: CollectionInfo[] = [
     description:
       "Warm, breathable home-stitched Khaddar outfits tailored for cozy Pakistani winter days.",
     coverImage: "/images/WhatsApp Image 2026-11-24 at 19.23.49.2.jpeg",
-    accentBg: "bg-[#FCE8DD]",
   },
   {
     slug: "summer",
@@ -112,7 +123,6 @@ export const COLLECTIONS: CollectionInfo[] = [
     description:
       "Breezy lawn and cotton home-stitched outfits—available soon or via Custom Order.",
     coverImage: "/images/22-1.jpeg",
-    accentBg: "bg-[#FDF3D7]",
   },
   {
     slug: "printed",
@@ -120,7 +130,6 @@ export const COLLECTIONS: CollectionInfo[] = [
     description:
       "Thoughtfully cut and home-stitched printed outfits with neat lace, piping, and collar finishes.",
     coverImage: "/images/30_1.jpeg",
-    accentBg: "bg-[#EFEAF6]",
   },
   {
     slug: "hand-embroidered",
@@ -128,7 +137,6 @@ export const COLLECTIONS: CollectionInfo[] = [
     description:
       "Delicate hand-embroidered and mirror-accented little girls’ dresses—expanding with new pieces soon.",
     coverImage: "/images/size 26.jpeg",
-    accentBg: "bg-[#F7DCE0]",
   },
 ];
 

@@ -1,57 +1,39 @@
-"use client";
-
-import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { FAQS } from "@/data/site-config";
+import { PageHeader } from "@/components/PageHeader";
 
 export default function FaqPage() {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
-
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
-      <div className="text-center space-y-2">
-        <p className="text-xs uppercase tracking-widest text-[#8A6AA4] font-semibold">
-          Customer Support
+    <>
+      <PageHeader title="Questions">
+        <p>
+          Answers about our home-stitched Khaddar outfits, sizing, the mystery gift, and
+          WhatsApp ordering.
         </p>
-        <h1 className="font-serif-brand text-4xl sm:text-5xl font-semibold text-[#2F2730]">
-          Frequently Asked Questions
-        </h1>
-        <p className="text-sm text-[#665B68]">
-          Answers about our home-stitched Khaddar outfits, sizing, Mystery Gift, and WhatsApp ordering.
-        </p>
-      </div>
+      </PageHeader>
 
-      <div className="space-y-3">
-        {FAQS.map((item, idx) => {
-          const isOpen = openIdx === idx;
-          return (
-            <div
+      <div className="gutter pb-20">
+        <div className="max-w-3xl border-t border-line">
+          {/* Sharing a name means opening one answer closes the last. */}
+          {FAQS.map((item, index) => (
+            <details
               key={item.q}
-              className="rounded-2xl bg-white border border-[#EAE1D7] overflow-hidden"
+              name="faq"
+              open={index === 0}
+              className="group border-b border-line"
             >
-              <button
-                type="button"
-                onClick={() => setOpenIdx(isOpen ? null : idx)}
-                className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#FDFBF7] transition-colors"
-              >
-                <span className="font-serif-brand text-xl font-semibold text-[#2F2730]">
-                  {item.q}
-                </span>
+              <summary className="flex list-none items-center justify-between gap-6 py-5 transition-colors hover:text-plum-700 [&::-webkit-details-marker]:hidden">
+                <h2 className="font-display text-xl leading-snug">{item.q}</h2>
                 <ChevronDown
-                  className={`w-5 h-5 text-[#8A6AA4] shrink-0 transition-transform ${
-                    isOpen ? "rotate-180" : ""
-                  }`}
+                  className="size-5 shrink-0 text-plum-600 transition-[rotate] duration-200 group-open:rotate-180"
+                  aria-hidden
                 />
-              </button>
-              {isOpen && (
-                <div className="px-6 pb-5 pt-1 text-sm text-[#4D424E] leading-relaxed border-t border-dashed border-[#EAE1D7]">
-                  {item.a}
-                </div>
-              )}
-            </div>
-          );
-        })}
+              </summary>
+              <p className="max-w-[65ch] pb-6 leading-relaxed text-muted">{item.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

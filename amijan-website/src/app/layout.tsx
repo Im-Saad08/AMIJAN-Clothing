@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Figtree, Yeseva_One } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
 import { Navbar } from "@/components/Navbar";
@@ -9,16 +9,15 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { SearchModal } from "@/components/SearchModal";
 import { QuickViewModal } from "@/components/QuickViewModal";
 
-const cormorant = Cormorant_Garamond({
+const yeseva = Yeseva_One({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-cormorant",
+  weight: "400",
+  variable: "--font-yeseva",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  variable: "--font-figtree",
 });
 
 export const metadata: Metadata = {
@@ -48,6 +47,10 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#2f1549",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -56,11 +59,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${yeseva.variable} ${figtree.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-[#FDFBF7] text-[#2F2730]">
+      <body className="flex min-h-full flex-col">
         <StoreProvider>
-          <Suspense fallback={<div className="h-24 bg-[#FDFBF7] border-b border-[#EAE1D7]" />}>
+          <Suspense fallback={<div className="h-25 border-b lg:h-28 border-line bg-white" />}>
             <Navbar />
           </Suspense>
           <main className="flex-1">{children}</main>
