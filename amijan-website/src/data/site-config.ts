@@ -57,8 +57,8 @@ export const HOMEPAGE = {
   railProductIds: ["amj-006", "amj-002", "amj-001", "amj-010", "amj-007"],
   /** The first id gets the large tile, the other four sit beside it. */
   featuredProductIds: ["amj-002", "amj-013", "amj-005", "amj-009", "amj-015"],
-  /** Collections shown as large panels, by slug. */
-  collectionSlugs: ["casual", "formal"],
+  /** Collections in the moving strip, in order. Any without outfits yet are left out. */
+  collectionSlugs: ["casual", "hand-embroidered", "printed", "formal", "winter", "summer"],
   /** Photograph beside the custom-stitching invitations, here and in the shop. */
   customizeImage: "/images/size 26.2.0.jpeg",
 };

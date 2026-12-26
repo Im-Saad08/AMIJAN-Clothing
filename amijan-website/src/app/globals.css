@@ -306,6 +306,58 @@
   outline-color: var(--color-ink);
 }
 
+/* --- The moving strip --------------------------------------------------- */
+
+/* The gap sits inside each item, so a third of the row is exactly one loop. */
+.strip-track {
+  display: flex;
+  width: max-content;
+}
+
+.strip-item {
+  flex: none;
+  width: 62vw;
+  padding-right: 0.125rem;
+
+  @variant sm {
+    width: 40vw;
+    padding-right: 0.25rem;
+  }
+  @variant lg {
+    width: min(28vw, 30rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes strip-drift {
+    to {
+      translate: calc(-100% / 3) 0;
+    }
+  }
+
+  .strip {
+    overflow: clip;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .strip-track {
+    animation: strip-drift 60s linear infinite;
+  }
+}
+
+/* No drifting: one row that scrolls by hand, and nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .strip-copy,
+  .strip-button {
+    display: none;
+  }
+}
+
 /* --- The clothes rail --------------------------------------------------- */
 
 /* Every picture is drawn with the rail 2.4% from its top and the hook at its centre,

@@ -1,18 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { pickInStock } from "@/data/products";
+import { getCollectionProducts, pickInStock } from "@/data/products";
 import { COLLECTIONS, HOMEPAGE, SITE_CONFIG } from "@/data/site-config";
 import { ClothesRail } from "@/components/ClothesRail";
-import { CollectionTile } from "@/components/CollectionTile";
+import { CollectionStrip } from "@/components/CollectionStrip";
 import { ProductTile } from "@/components/ProductTile";
 
 export default function HomePage() {
   const heroProducts = pickInStock(HOMEPAGE.heroProductIds);
   const [leadProduct, ...featured] = pickInStock(HOMEPAGE.featuredProductIds);
   const onTheRail = pickInStock(HOMEPAGE.railProductIds).filter((p) => p.hanging);
-  const collections = HOMEPAGE.collectionSlugs.flatMap(
-    (slug) => COLLECTIONS.find((c) => c.slug === slug) ?? []
-  );
+  const collections = HOMEPAGE.collectionSlugs
+    .flatMap((slug) => COLLECTIONS.find((c) => c.slug === slug) ?? [])
+    .filter((c) => getCollectionProducts(c.slug).length > 0);
 
   return (
     <>
@@ -106,16 +106,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mt-16 grid gap-0.5 sm:gap-1 md:grid-cols-2 lg:mt-24">
-        {collections.map((collection) => (
-          <CollectionTile
-            key={collection.slug}
-            collection={collection}
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="aspect-[4/5] lg:aspect-square"
-          />
-        ))}
-      </section>
+      <CollectionStrip collections={collections} />
 
       <section className="gutter py-20 text-center lg:py-32">
         <h2 className="mx-auto max-w-[16ch] font-display text-4xl leading-[1.1] text-orange-deep sm:text-5xl lg:text-7xl">
