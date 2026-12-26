@@ -127,7 +127,7 @@ export default function HomePage() {
           />
         </div>
         <div className="flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-16">
-          <h2 className="max-w-[14ch] font-display text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
+          <h2 className="max-w-[14ch] font-display text-4xl leading-[1.08] sm:text-5xl md:text-[clamp(2.5rem,4.2vw,3.75rem)]">
             Stitched to her measurements
           </h2>
           <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-plum-100 lg:text-lg">

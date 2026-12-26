@@ -350,11 +350,9 @@ dialog::backdrop {
   /* The one entrance on the site: the hero photographs settle into frame. */
   @keyframes hero-settle {
     from {
-      clip-path: inset(0 0 14% 0);
       scale: 1.07;
     }
     to {
-      clip-path: inset(0);
       scale: 1;
     }
   }

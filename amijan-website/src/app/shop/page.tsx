@@ -141,7 +141,7 @@ export default function ShopPage() {
               aria-expanded={showMore}
               aria-controls="more-filters"
               onClick={() => setShowMore((open) => !open)}
-              className="choice flex-1 gap-2 sm:flex-none"
+              className="choice flex-auto gap-2 px-3 sm:flex-none sm:px-4"
             >
               <SlidersHorizontal className="size-4" aria-hidden />
               Filters{hiddenFilterCount > 0 && ` (${hiddenFilterCount})`}

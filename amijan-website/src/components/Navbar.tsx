@@ -81,7 +81,7 @@ export function Navbar() {
               <Menu className="size-6" aria-hidden />
             </button>
 
-            <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+            <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
               {SHOP_LINKS.map((link) => (
                 <Link
                   key={link.href}
