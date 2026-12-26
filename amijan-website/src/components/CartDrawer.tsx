@@ -21,11 +21,23 @@ export function CartDrawer() {
   const detailedItems = cart
     .map((item) => {
       const product = PRODUCTS.find((p) => p.id === item.productId);
-      return product ? { ...item, product } : null;
+      if (!product) return null;
+      // The bag is saved in the browser, so stock may have changed since the item was added.
+      const isAvailable =
+        product.inStock &&
+        (product.availableSizes.length === 0 ||
+          product.availableSizes.includes(item.size));
+      const quantity = isAvailable
+        ? Math.min(item.quantity, product.quantityInStock)
+        : 0;
+      return { ...item, product, quantity };
     })
     .filter((x): x is NonNullable<typeof x> => x !== null);
 
-  const subtotal = detailedItems.reduce(
+  // Sold-out items stay visible in the bag but are never charged or ordered.
+  const orderItems = detailedItems.filter((item) => item.quantity > 0);
+
+  const subtotal = orderItems.reduce(
     (sum, item) => sum + item.product.pricePkr * item.quantity,
     0
   );
@@ -33,14 +45,14 @@ export function CartDrawer() {
   const qualifiesFreeShipping =
     subtotal >= SITE_CONFIG.shipping.freeShippingThresholdPkr;
   const shippingCost =
-    detailedItems.length === 0
+    orderItems.length === 0
       ? 0
       : qualifiesFreeShipping
       ? 0
       : SITE_CONFIG.shipping.flatRatePkr;
   const total = subtotal + shippingCost;
 
-  const lines = detailedItems.map(
+  const lines = orderItems.map(
     (item, idx) =>
       `${idx + 1}. ${item.product.name} — Size ${item.size} × ${item.quantity} (${formatPkr(
         item.product.pricePkr * item.quantity
@@ -55,13 +67,14 @@ export function CartDrawer() {
     `Subtotal: ${formatPkr(subtotal)}`,
     `Shipping (Draft estimate): ${shippingCost === 0 ? "Free" : formatPkr(shippingCost)}`,
     `Estimated Total: ${formatPkr(total)}`,
-    SITE_CONFIG.mysteryGift.enabled ? "Mystery Gift: Included (Complimentary)" : "",
-    SITE_CONFIG.shipping.codEnabled ? "Payment Method: Cash on Delivery (COD)" : "",
-    customerName ? `Name: ${customerName}` : "",
-    customerCity ? `City: ${customerCity}` : "",
-    customerAddress ? `Address: ${customerAddress}` : "",
+    SITE_CONFIG.mysteryGift.enabled ? "Mystery Gift: Included (Complimentary)" : null,
+    SITE_CONFIG.shipping.codEnabled ? "Payment Method: Cash on Delivery (COD)" : null,
+    customerName ? `Name: ${customerName}` : null,
+    customerCity ? `City: ${customerCity}` : null,
+    customerAddress ? `Address: ${customerAddress}` : null,
   ]
-    .filter(Boolean)
+    // null = line not needed; "" = intentional blank line
+    .filter((line) => line !== null)
     .join("\n");
 
   const whatsappOrderUrl = buildWhatsAppUrl(
@@ -156,49 +169,55 @@ export function CartDrawer() {
                         <p className="text-xs text-[#665B68]">Size {size} · {product.fabric}</p>
                       </div>
 
-                      <div className="flex items-center justify-between mt-2">
-                        <div className="flex items-center gap-2">
-                          <div className="inline-flex items-center border border-[#EAE1D7] rounded-lg bg-[#FDFBF7]">
-                            <button
-                              type="button"
-                              onClick={() => updateCartQty(product.id, size, quantity - 1)}
-                              aria-label="Decrease quantity"
-                              className="p-1.5 text-[#4D424E] hover:text-[#8A6AA4]"
-                            >
-                              <Minus className="w-3.5 h-3.5" />
-                            </button>
-                            <span className="px-2.5 text-xs font-medium">{quantity}</span>
-                            <button
-                              type="button"
-                              disabled={quantity >= product.quantityInStock}
-                              onClick={() => updateCartQty(product.id, size, quantity + 1)}
-                              aria-label="Increase quantity"
-                              title={
-                                quantity >= product.quantityInStock
-                                  ? `Only ${product.quantityInStock} ready piece in stock`
-                                  : "Increase quantity"
-                              }
-                              className="p-1.5 text-[#4D424E] hover:text-[#8A6AA4] disabled:opacity-35 disabled:cursor-not-allowed"
-                            >
-                              <Plus className="w-3.5 h-3.5" />
-                            </button>
+                      {quantity === 0 ? (
+                        <p className="mt-2 text-xs font-medium text-[#9E3B44]">
+                          Sold out in size {size} — not included in your order
+                        </p>
+                      ) : (
+                        <div className="flex items-center justify-between mt-2">
+                          <div className="flex items-center gap-2">
+                            <div className="inline-flex items-center border border-[#EAE1D7] rounded-lg bg-[#FDFBF7]">
+                              <button
+                                type="button"
+                                onClick={() => updateCartQty(product.id, size, quantity - 1)}
+                                aria-label="Decrease quantity"
+                                className="p-1.5 text-[#4D424E] hover:text-[#8A6AA4]"
+                              >
+                                <Minus className="w-3.5 h-3.5" />
+                              </button>
+                              <span className="px-2.5 text-xs font-medium">{quantity}</span>
+                              <button
+                                type="button"
+                                disabled={quantity >= product.quantityInStock}
+                                onClick={() => updateCartQty(product.id, size, quantity + 1)}
+                                aria-label="Increase quantity"
+                                title={
+                                  quantity >= product.quantityInStock
+                                    ? `Only ${product.quantityInStock} ready piece in stock`
+                                    : "Increase quantity"
+                                }
+                                className="p-1.5 text-[#4D424E] hover:text-[#8A6AA4] disabled:opacity-35 disabled:cursor-not-allowed"
+                              >
+                                <Plus className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                            {product.quantityInStock === 1 && (
+                              <span className="text-[11px] text-[#8A4D2A]">Only 1 piece</span>
+                            )}
                           </div>
-                          {product.quantityInStock === 1 && (
-                            <span className="text-[11px] text-[#8A4D2A]">Only 1 piece</span>
-                          )}
-                        </div>
 
-                        <span className="text-sm font-semibold text-[#2F2730]">
-                          {formatPkr(product.pricePkr * quantity)}
-                        </span>
-                      </div>
+                          <span className="text-sm font-semibold text-[#2F2730]">
+                            {formatPkr(product.pricePkr * quantity)}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
               </div>
 
               {/* Mystery Gift Notice */}
-              {SITE_CONFIG.mysteryGift.enabled && (
+              {SITE_CONFIG.mysteryGift.enabled && orderItems.length > 0 && (
                 <div className="p-3.5 rounded-xl bg-gradient-to-r from-[#EFEAF6] to-[#FCE8DD] border border-[#EAE1D7] flex items-start gap-3">
                   <Gift className="w-5 h-5 text-[#EB6B73] shrink-0 mt-0.5" />
                   <div className="text-xs text-[#4D424E] leading-relaxed">
@@ -211,32 +230,34 @@ export function CartDrawer() {
               )}
 
               {/* Optional Delivery Details for WhatsApp Checkout */}
-              <div className="p-3.5 rounded-xl bg-white border border-[#EAE1D7] space-y-2.5">
-                <p className="text-xs font-semibold text-[#2F2730]">
-                  Delivery Details (Optional — pre-fills WhatsApp order)
-                </p>
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  value={customerName}
-                  onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
-                />
-                <input
-                  type="text"
-                  placeholder="City (e.g. Lahore, Karachi, Islamabad)"
-                  value={customerCity}
-                  onChange={(e) => setCustomerCity(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
-                />
-                <input
-                  type="text"
-                  placeholder="Street Address"
-                  value={customerAddress}
-                  onChange={(e) => setCustomerAddress(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
-                />
-              </div>
+              {orderItems.length > 0 && (
+                <div className="p-3.5 rounded-xl bg-white border border-[#EAE1D7] space-y-2.5">
+                  <p className="text-xs font-semibold text-[#2F2730]">
+                    Delivery Details (Optional — pre-fills WhatsApp order)
+                  </p>
+                  <input
+                    type="text"
+                    placeholder="Your Name"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
+                  />
+                  <input
+                    type="text"
+                    placeholder="City (e.g. Lahore, Karachi, Islamabad)"
+                    value={customerCity}
+                    onChange={(e) => setCustomerCity(e.target.value)}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Street Address"
+                    value={customerAddress}
+                    onChange={(e) => setCustomerAddress(e.target.value)}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
+                  />
+                </div>
+              )}
             </>
           )}
         </div>
@@ -244,40 +265,55 @@ export function CartDrawer() {
         {/* Footer Totals & WhatsApp Checkout */}
         {detailedItems.length > 0 && (
           <div className="border-t border-[#EAE1D7] bg-white px-5 py-4 space-y-3">
-            <div className="space-y-1.5 text-sm">
-              <div className="flex justify-between text-[#665B68]">
-                <span>Subtotal</span>
-                <span>{formatPkr(subtotal)}</span>
-              </div>
-              <div className="flex justify-between text-[#665B68]">
-                <span>Shipping (Draft estimate)</span>
-                <span>{shippingCost === 0 ? "Free" : formatPkr(shippingCost)}</span>
-              </div>
-              {SITE_CONFIG.shipping.codEnabled && (
-                <div className="flex justify-between items-center text-xs text-[#2F5E44] bg-[#E3F2EC]/65 px-2.5 py-1.5 rounded-lg">
-                  <span className="inline-flex items-center gap-1.5 font-medium">
-                    <Banknote className="w-3.5 h-3.5" />
-                    <span>Cash on Delivery (COD) available</span>
-                  </span>
-                  <span>Pakistan-wide</span>
+            {orderItems.length > 0 ? (
+              <>
+                <div className="space-y-1.5 text-sm">
+                  <div className="flex justify-between text-[#665B68]">
+                    <span>Subtotal</span>
+                    <span>{formatPkr(subtotal)}</span>
+                  </div>
+                  <div className="flex justify-between text-[#665B68]">
+                    <span>Shipping (Draft estimate)</span>
+                    <span>{shippingCost === 0 ? "Free" : formatPkr(shippingCost)}</span>
+                  </div>
+                  {SITE_CONFIG.shipping.codEnabled && (
+                    <div className="flex justify-between items-center text-xs text-[#2F5E44] bg-[#E3F2EC]/65 px-2.5 py-1.5 rounded-lg">
+                      <span className="inline-flex items-center gap-1.5 font-medium">
+                        <Banknote className="w-3.5 h-3.5" />
+                        <span>Cash on Delivery (COD) available</span>
+                      </span>
+                      <span>Pakistan-wide</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between font-semibold text-base text-[#2F2730] pt-1.5 border-t border-dashed border-[#EAE1D7]">
+                    <span>Estimated Total</span>
+                    <span>{formatPkr(total)}</span>
+                  </div>
                 </div>
-              )}
-              <div className="flex justify-between font-semibold text-base text-[#2F2730] pt-1.5 border-t border-dashed border-[#EAE1D7]">
-                <span>Estimated Total</span>
-                <span>{formatPkr(total)}</span>
-              </div>
-            </div>
 
-            <a
-              href={whatsappOrderUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOrderSent(true)}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#6BB36B] text-white text-sm font-semibold hover:bg-[#599d59] transition-colors shadow-xs"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>Order via WhatsApp</span>
-            </a>
+                <a
+                  href={whatsappOrderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOrderSent(true)}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#6BB36B] text-white text-sm font-semibold hover:bg-[#599d59] transition-colors shadow-xs"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Order via WhatsApp</span>
+                </a>
+              </>
+            ) : (
+              <p className="text-sm text-[#665B68]">
+                Everything in your bag has sold out.{" "}
+                <Link
+                  href="/shop"
+                  onClick={() => setIsCartOpen(false)}
+                  className="font-medium text-[#8A6AA4] underline"
+                >
+                  See what’s in stock
+                </Link>
+              </p>
+            )}
 
             {orderSent && (
               <div className="flex items-start gap-2 text-xs text-[#2F5E44] bg-[#E3F2EC]/70 px-3 py-2 rounded-lg">

@@ -58,22 +58,23 @@ export default function CustomizePage() {
       "Assalam-o-Alaikum AMIJAN! I would like to request a CUSTOM-STITCHED outfit for my little girl:",
       "",
       `• Parent Name: ${parentName || "Not specified"}`,
-      city ? `• City: ${city}` : "",
-      childAge ? `• Child Age: ${childAge}` : "",
+      city ? `• City: ${city}` : null,
+      childAge ? `• Child Age: ${childAge}` : null,
       `• Category: ${occasion} · ${season} · ${craft}`,
       `• Base Size: ${baseSize}`,
-      trouserLen ? `• Custom Trouser Length: ${trouserLen}"` : "",
-      shirtLen ? `• Custom Shirt Length: ${shirtLen}"` : "",
-      chestWidth ? `• Custom Chest: ${chestWidth}"` : "",
-      sleevesLen ? `• Custom Sleeves: ${sleevesLen}"` : "",
-      notes ? `• Design / Lace / Colour Notes: ${notes}` : "",
+      trouserLen ? `• Custom Trouser Length: ${trouserLen}"` : null,
+      shirtLen ? `• Custom Shirt Length: ${shirtLen}"` : null,
+      chestWidth ? `• Custom Chest: ${chestWidth}"` : null,
+      sleevesLen ? `• Custom Sleeves: ${sleevesLen}"` : null,
+      notes ? `• Design / Lace / Colour Notes: ${notes}` : null,
       refImages.length > 0
         ? `• Reference Images Selected (${refImages.length}): ${refImages
             .map((r) => r.name)
             .join(", ")} — (I will attach these photos in this WhatsApp chat)`
-        : "",
+        : null,
     ]
-      .filter(Boolean)
+      // null = line not needed; "" = intentional blank line
+      .filter((line) => line !== null)
       .join("\n");
 
     window.open(
