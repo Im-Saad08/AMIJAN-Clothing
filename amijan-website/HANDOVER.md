@@ -6,6 +6,7 @@ Next.js + React + Tailwind CSS storefront for **AMIJAN** (little girls' home-sti
 - **Brand, Announcement Bar, WhatsApp, Socials, Mystery Gift, Shipping, Collections & FAQs:** `src/data/site-config.ts`
 - **Product Catalogue (PKR Prices, Sizes, Stock Count, Per-Item Measurements, Paired Photos):** `src/data/products.ts`
 - **Homepage Photos & Featured Outfits:** `HOMEPAGE` in `src/data/site-config.ts` (product ids; sold-out outfits are replaced automatically)
+- **Footer:** links live at the top of `Footer.tsx`; phone, email, city and social links come from `SITE_CONFIG`. "Cash on delivery" shows while `shipping.codEnabled` is true.
 - **Moving Collection Strip (homepage):** `HOMEPAGE.collectionSlugs` sets the order. A collection with no outfits is left out, so Summer joins by itself once it has some. Each photo is the `coverImage` of that collection in `COLLECTIONS`.
 - **Clothes Rail (homepage):** `HOMEPAGE.railProductIds` sets which outfits hang and in what order. Only outfits with `hanging` pictures in `src/data/products.ts` appear, and sold-out ones drop off. The pictures are in `public/images/rail/`, two per outfit: `-side.webp` (440 × 1340) and `-front.webp` (1000 × 1340), transparent background, hook in the centre, rail 32px from the top. Keep those sizes when replacing them.
 - **Brand Colours, Fonts, Buttons & Photo Captions:** the tokens at the top of `src/app/globals.css` (fonts are loaded in `src/app/layout.tsx`)
@@ -57,5 +58,5 @@ measurements: draftMeasurements(["26"], {
 
 ## 4. Production Infrastructure (If Moving Beyond WhatsApp)
 - **Domain, Hosting & Metadata:** Deploy to Vercel/Netlify with a custom domain and add `metadataBase` in `src/app/layout.tsx` for absolute Open Graph preview URLs.
-- **Newsletter Backend:** Currently the footer newsletter form is a local demo state — connect Formspree, Mailchimp, Resend, or remove before launch.
+- **Newsletter Backend:** Currently the footer newsletter form (`NewsletterForm.tsx`) is a local demo state — connect Formspree, Mailchimp, Resend, or remove before launch.
 - **Database, Payments & Courier (Optional Future):** Needed only for live multi-user inventory, online card/JazzCash/EasyPaisa payments, or automated TCS/Leopards/Trax booking.

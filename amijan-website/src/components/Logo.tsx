@@ -5,10 +5,12 @@ import Image from "next/image";
  * and multiplied onto the surface behind it. Use it on white or peach only.
  */
 export function Logo({
-  className = "h-10",
+  className = "h-10 w-auto",
+  sizes = "180px",
   preload = false,
 }: {
   className?: string;
+  sizes?: string;
   preload?: boolean;
 }) {
   return (
@@ -17,9 +19,9 @@ export function Logo({
       alt="AMIJAN"
       width={1600}
       height={800}
-      sizes="180px"
+      sizes={sizes}
       preload={preload}
-      className={`aspect-[2.8] w-auto object-cover object-[50%_25%] mix-blend-multiply ${className}`}
+      className={`aspect-[2.8] object-cover object-[50%_25%] mix-blend-multiply ${className}`}
     />
   );
 }

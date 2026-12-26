@@ -306,6 +306,48 @@
   outline-color: var(--color-ink);
 }
 
+/* --- The footer --------------------------------------------------------- */
+
+/* The logo file's white is a shade off, which would show as a faint box at this size. */
+.footer-logo {
+  filter: brightness(1.03);
+}
+
+/* As the page reaches its end the logo is sewn on from left to right, then a running
+   stitch closes the hem below it. Both follow the scroll, and both are simply there in
+   browsers without scroll-driven animation. The clip sits on the logo itself: on a parent
+   it would cut the logo off from the peach it is multiplied onto. The zeros matter: left
+   out, the page's scroll-padding counts as part of the timeline and both finish too late. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes sew {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+
+    .footer-logo {
+      animation: sew linear both;
+      animation-timeline: view(0px);
+      animation-range: entry 15% entry 98%;
+    }
+
+    .footer-hem {
+      view-timeline: --hem;
+      view-timeline-inset: 0px;
+    }
+
+    .footer-stitch {
+      animation: sew linear both;
+      animation-timeline: --hem;
+      animation-range: entry 10% entry 95%;
+    }
+  }
+}
+
 /* --- The moving strip --------------------------------------------------- */
 
 /* The gap sits inside each item, so a third of the row is exactly one loop. */

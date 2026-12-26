@@ -1,11 +1,9 @@
-"use client";
-
-import React, { useState } from "react";
 import Link from "next/link";
-import { Check, MessageCircle } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
 import { buildWhatsAppUrl } from "@/data/products";
 import { Logo } from "@/components/Logo";
+import { NewsletterForm } from "@/components/NewsletterForm";
 import { FacebookIcon, InstagramIcon } from "@/components/SocialIcons";
 
 const COLUMNS = [
@@ -29,36 +27,31 @@ const COLUMNS = [
       { href: "/contact", label: "Contact" },
     ],
   },
-  {
-    title: "AMIJAN",
-    links: [
-      { href: "/about", label: "About" },
-      { href: "/craftsmanship", label: "How we make them" },
-      { href: "/policies/privacy", label: "Privacy" },
-    ],
-  },
 ];
 
+const HEM_LINKS = [
+  { href: "/about", label: "About" },
+  { href: "/craftsmanship", label: "How we make them" },
+  { href: "/policies/privacy", label: "Privacy" },
+];
+
+const SOCIALS = [
+  { label: "AMIJAN on Instagram", url: SITE_CONFIG.socials.instagram.url, Icon: InstagramIcon },
+  { label: "AMIJAN on Facebook", url: SITE_CONFIG.socials.facebook.url, Icon: FacebookIcon },
+].filter((social) => social.url);
+
+const footerLink =
+  "inline-flex min-h-11 items-center gap-2.5 text-[0.9375rem] underline decoration-transparent underline-offset-4 transition-colors hover:decoration-ink";
+
 export function Footer() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-  const { instagram, facebook } = SITE_CONFIG.socials;
-
-  const handleNewsletter = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
-  };
-
   return (
     <footer className="on-brand bg-peach text-ink">
-      <div className="gutter grid gap-12 py-14 lg:grid-cols-[1.3fr_2fr] lg:gap-20 lg:py-20">
-        <div className="space-y-7">
-          <Link href="/" aria-label="AMIJAN home" className="inline-block">
-            <Logo className="h-16" />
-          </Link>
-          <div>
+      <div className="gutter grid grid-cols-2 gap-x-6 gap-y-9 pt-12 md:grid-cols-[1.8fr_1fr_1fr] md:gap-x-10 lg:grid-cols-[1.7fr_0.75fr_0.75fr_1.3fr] lg:pt-20">
+        <section aria-labelledby="footer-contact" className="col-span-2 md:col-span-1">
+          <h2 id="footer-contact" className="font-display text-3xl leading-tight lg:text-4xl">
+            Get in touch
+          </h2>
+          <div className="mt-5 flex flex-wrap gap-2">
             <a
               href={buildWhatsAppUrl(
                 SITE_CONFIG.whatsappNumber,
@@ -66,95 +59,98 @@ export function Footer() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-dark"
+              className="btn btn-dark max-sm:px-5"
             >
               <MessageCircle className="size-[1.125rem]" aria-hidden />
               WhatsApp {SITE_CONFIG.displayPhone}
             </a>
-          </div>
-
-          {(instagram.url || facebook.url) && (
-            <div className="flex gap-2">
-              {instagram.url && (
-                <a
-                  href={instagram.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="AMIJAN on Instagram"
-                  className="grid size-11 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-orange"
-                >
-                  <InstagramIcon />
-                </a>
-              )}
-              {facebook.url && (
-                <a
-                  href={facebook.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="AMIJAN on Facebook"
-                  className="grid size-11 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-orange"
-                >
-                  <FacebookIcon />
-                </a>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="space-y-12">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
-            {COLUMNS.map((column) => (
-              <nav key={column.title} aria-label={column.title}>
-                <h2 className="font-display text-lg">{column.title}</h2>
-                <ul className="mt-3">
-                  {column.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="inline-flex min-h-11 items-center text-[0.9375rem] underline decoration-transparent underline-offset-4 transition-colors hover:decoration-ink"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+            {SOCIALS.map(({ label, url, Icon }) => (
+              <a
+                key={label}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="grid size-12 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-orange"
+              >
+                <Icon />
+              </a>
             ))}
           </div>
+          <ul className="mt-3">
+            <li>
+              <a href={`mailto:${SITE_CONFIG.email}`} className={footerLink}>
+                <Mail className="size-[1.125rem] shrink-0" aria-hidden />
+                {SITE_CONFIG.email}
+              </a>
+            </li>
+            <li className="flex min-h-11 items-center gap-2.5 text-[0.9375rem]">
+              <MapPin className="size-[1.125rem] shrink-0" aria-hidden />
+              {SITE_CONFIG.location}
+            </li>
+          </ul>
+        </section>
 
-          <div className="max-w-md">
-            <label htmlFor="newsletter-email" className="text-[0.9375rem] font-semibold">
-              New arrivals by email (preview)
-            </label>
-            {subscribed ? (
-              <p role="status" className="mt-3 flex items-center gap-2 text-[0.9375rem]">
-                <Check className="size-5" aria-hidden />
-                Thank you! (Preview only, nothing was sent.)
-              </p>
-            ) : (
-              <form onSubmit={handleNewsletter} className="mt-3 flex gap-2">
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email address"
-                  className="field min-w-0 flex-1"
-                />
-                <button type="submit" className="btn btn-primary shrink-0">
-                  Join
-                </button>
-              </form>
-            )}
-          </div>
+        {COLUMNS.map((column) => (
+          <nav key={column.title} aria-label={column.title} className="md:row-span-2 lg:row-span-1">
+            <h2 className="font-display text-lg leading-snug">{column.title}</h2>
+            <ul className="mt-2">
+              {column.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={footerLink}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+
+        <div className="col-span-2 max-w-md md:col-span-1 md:col-start-1 lg:col-start-4 lg:row-start-1">
+          <NewsletterForm />
         </div>
       </div>
 
-      <div className="gutter flex flex-col gap-1 border-t border-ink/15 py-5 text-sm text-muted sm:flex-row sm:justify-between">
-        <p>© 2026 AMIJAN</p>
-        <p>{SITE_CONFIG.location}</p>
+      <div className="gutter pt-11 pb-8 lg:pt-16 lg:pb-12">
+        <Link
+          href="/"
+          aria-label="AMIJAN home"
+          className="mx-auto block w-full max-w-[56rem]"
+        >
+          <Logo className="footer-logo w-full" sizes="(min-width: 976px) 896px, 100vw" />
+        </Link>
+      </div>
+
+      <div className="footer-hem bg-orange">
+        <svg className="footer-stitch block h-4 w-full text-white" aria-hidden>
+          <line
+            x1="0"
+            x2="100%"
+            y1="65%"
+            y2="65%"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeDasharray="13 9"
+          />
+        </svg>
+        <div className="gutter flex flex-col gap-x-8 pt-1 pb-4 text-[0.9375rem] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-3">
+          <nav aria-label="AMIJAN">
+            <ul className="flex flex-wrap gap-x-6">
+              {HEM_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={footerLink}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <p className="flex min-h-11 items-center gap-x-6">
+            {SITE_CONFIG.shipping.codEnabled && <span>Cash on delivery</span>}
+            <span>© 2026 {SITE_CONFIG.brandName}</span>
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -96,7 +96,7 @@ export function Navbar() {
           </div>
 
           <Link href="/" aria-label="AMIJAN home" className="block">
-            <Logo className="h-10 lg:h-15" preload />
+            <Logo className="h-10 w-auto lg:h-15" preload />
           </Link>
 
           <div className="-mr-2.5 flex items-center justify-end">
@@ -141,7 +141,7 @@ export function Navbar() {
       >
         <div className="flex min-h-full flex-col">
           <div className="flex h-16 items-center justify-between border-b border-line px-4">
-            <Logo className="h-10" />
+            <Logo className="h-10 w-auto" />
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
