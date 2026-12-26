@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import { PolicyPage, PolicySection } from "@/components/PolicyPage";
+import { PolicyFact, PolicyPage } from "@/components/PolicyPage";
 
 export const metadata: Metadata = { title: "Privacy" };
 
 export default function PrivacyPolicyPage() {
   return (
     <PolicyPage title="Privacy">
-      <PolicySection title="On this site">
-        <p>
-          Your bag and wishlist are saved only in your browser. This site sends no personal
-          data to a database.
-        </p>
-      </PolicySection>
-      <PolicySection title="On WhatsApp">
-        <p>Messages and delivery details you send go directly to AMIJAN on WhatsApp.</p>
-      </PolicySection>
+      <PolicyFact label="Bag and wishlist">Saved only in your browser</PolicyFact>
+      <PolicyFact label="Your details">Not saved by this site</PolicyFact>
+      <PolicyFact label="WhatsApp messages">Go straight to AMIJAN</PolicyFact>
     </PolicyPage>
   );
 }

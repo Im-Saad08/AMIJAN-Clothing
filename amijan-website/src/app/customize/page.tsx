@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { ChevronDown, MessageCircle, Upload, X } from "lucide-react";
-import { ALL_STANDARD_SIZES, SITE_CONFIG } from "@/data/site-config";
+import { ALL_STANDARD_SIZES, HOMEPAGE, SITE_CONFIG } from "@/data/site-config";
 import { buildWhatsAppUrl } from "@/data/products";
 import { PageHeader } from "@/components/PageHeader";
 import { SizeGuideTable } from "@/components/SizeGuideTable";
@@ -146,36 +147,10 @@ export default function CustomizePage() {
   const sectionTitle = "font-display text-2xl text-orange-deep sm:text-3xl";
 
   return (
-    <>
-      <PageHeader title="Customize an outfit" />
-
-      <form onSubmit={handleSubmit} className="gutter pb-20">
-        <div className="max-w-3xl space-y-14">
-          <section className="space-y-5">
-            <h2 className={sectionTitle}>You and her</h2>
-            <div className="grid gap-4 sm:grid-cols-3">
-              <TextField
-                label="Your name"
-                required
-                autoComplete="name"
-                value={parentName}
-                onChange={setParentName}
-              />
-              <TextField
-                label="City (optional)"
-                autoComplete="address-level2"
-                value={city}
-                onChange={setCity}
-              />
-              <TextField
-                label="Her age (optional)"
-                placeholder="5 years"
-                value={childAge}
-                onChange={setChildAge}
-              />
-            </div>
-          </section>
-
+    <div className="lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <form onSubmit={handleSubmit} className="pb-20">
+        <PageHeader title="Customize an outfit" />
+        <div className="gutter space-y-14">
           <section className="space-y-5">
             <h2 className={sectionTitle}>Outfit</h2>
             <div className="flex flex-wrap gap-x-10 gap-y-5">
@@ -221,24 +196,24 @@ export default function CustomizePage() {
                 label: size === "Custom" ? "Custom fit" : size,
               }))}
             />
-            <p className="text-muted">Her measurements in inches, if you know them</p>
+            <p className="text-muted">In inches, if you know them</p>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <TextField
-                label="Trouser length"
+                label="Trouser"
                 inputMode="decimal"
                 placeholder="26"
                 value={trouserLen}
                 onChange={setTrouserLen}
               />
               <TextField
-                label="Shirt length"
+                label="Shirt"
                 inputMode="decimal"
                 placeholder="24"
                 value={shirtLen}
                 onChange={setShirtLen}
               />
               <TextField
-                label="Chest width"
+                label="Chest"
                 inputMode="decimal"
                 placeholder="14"
                 value={chestWidth}
@@ -252,7 +227,7 @@ export default function CustomizePage() {
                 onChange={setSleevesLen}
               />
             </div>
-            <details className="group border-y border-line">
+            <details className="group thread-t">
               <summary className="flex min-h-12 list-none items-center justify-between gap-4 font-semibold transition-colors hover:text-orange-deep [&::-webkit-details-marker]:hidden">
                 Size chart
                 <ChevronDown
@@ -270,7 +245,7 @@ export default function CustomizePage() {
             <h2 className={sectionTitle}>Design</h2>
             <div>
               <label htmlFor="design-notes" className="mb-2 block font-semibold">
-                Notes
+                Your idea
               </label>
               <textarea
                 id="design-notes"
@@ -278,7 +253,7 @@ export default function CustomizePage() {
                 required
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Neckline, lace, colours, or an outfit you like"
+                placeholder="Colours, lace, neckline"
                 className="field"
               />
             </div>
@@ -297,7 +272,7 @@ export default function CustomizePage() {
                 />
               </label>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Attach these yourself when WhatsApp opens. We only list their names.
+                Attach them again in WhatsApp.
               </p>
 
               {refImages.length > 0 && (
@@ -326,12 +301,51 @@ export default function CustomizePage() {
             </div>
           </section>
 
+          <section className="space-y-5">
+            <h2 className={sectionTitle}>You and her</h2>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <TextField
+                label="Your name"
+                required
+                autoComplete="name"
+                value={parentName}
+                onChange={setParentName}
+              />
+              <TextField
+                label="City (optional)"
+                autoComplete="address-level2"
+                value={city}
+                onChange={setCity}
+              />
+              <TextField
+                label="Her age (optional)"
+                placeholder="5 years"
+                value={childAge}
+                onChange={setChildAge}
+              />
+            </div>
+          </section>
+
           <button type="submit" className="btn btn-primary w-full sm:w-auto">
             <MessageCircle className="size-[1.125rem]" aria-hidden />
             Send on WhatsApp
           </button>
         </div>
       </form>
-    </>
+
+      <div className="relative hidden bg-peach lg:block">
+        <div className="sticky top-19">
+          <div className="relative h-[calc(100svh-4.75rem)]">
+            <Image
+              src={HOMEPAGE.customizeImage}
+              alt="A finished AMIJAN outfit on its hanger"
+              fill
+              sizes="42vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

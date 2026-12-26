@@ -20,8 +20,10 @@ export function ItemMeasurementsCard({
   if (!active) return null;
 
   // The data holds either an estimate ("~8–9 yrs") or "To confirm".
-  const age = active.approxAge?.replace("~", "about ").toLowerCase() ?? "to confirm";
-  const fits = `Age ${age}${active.isConfirmed ? "" : ". Draft."}`;
+  const age = active.approxAge?.startsWith("~")
+    ? `About ${active.approxAge.slice(1).replace("yrs", "years")}`
+    : `Age: ${active.approxAge?.toLowerCase() ?? "to confirm"}`;
+  const fits = active.isConfirmed ? age : `${age} (draft)`;
 
   if (compact) {
     return <p className="text-sm text-muted">{fits}</p>;
@@ -59,7 +61,7 @@ export function ItemMeasurementsCard({
         </div>
       )}
 
-      <dl className="mt-4 grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
+      <dl className="mt-4 grid thread-t sm:grid-cols-2 sm:gap-x-10">
         {rows.map(([label, value]) => (
           <DetailRow key={label} label={label}>
             <span className="font-semibold tabular-nums">{value}</span>

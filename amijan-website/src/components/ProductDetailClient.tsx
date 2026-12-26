@@ -3,20 +3,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Gift, Heart, MessageCircle, ShoppingBag } from "lucide-react";
+import { Gift, Heart, MessageCircle, ShoppingBag } from "lucide-react";
 import { type Product, buildWhatsAppUrl, formatPkr } from "@/data/products";
 import { SITE_CONFIG } from "@/data/site-config";
 import { useStore } from "@/context/StoreContext";
 import { DetailRow } from "@/components/DetailRow";
 import { ItemMeasurementsCard } from "@/components/ItemMeasurementsCard";
 import { ProductGrid } from "@/components/ProductGrid";
-import { SizeGuideTable } from "@/components/SizeGuideTable";
 import { SizePicker } from "@/components/SizePicker";
-
-const DISCLOSURE =
-  "flex min-h-12 list-none items-center justify-between gap-4 font-semibold transition-colors hover:text-orange-deep [&::-webkit-details-marker]:hidden";
-const DISCLOSURE_ICON =
-  "size-5 text-orange-deep transition-[rotate] duration-200 group-open:rotate-180";
 
 interface ProductDetailClientProps {
   product: Product;
@@ -124,6 +118,7 @@ export function ProductDetailClient({
                 <span className="text-sm font-normal text-muted">Draft price</span>
               )}
             </p>
+            <p className="mt-4 max-w-[42ch] text-lg leading-snug">{product.description}</p>
 
             <div className="mt-7 space-y-3">
               <div className="flex items-baseline justify-between gap-4">
@@ -165,7 +160,7 @@ export function ProductDetailClient({
                   </button>
                 ) : (
                   <Link href="/customize" className="btn btn-primary flex-1">
-                    Custom stitch
+                    Customize
                   </Link>
                 )}
                 <button
@@ -192,11 +187,12 @@ export function ProductDetailClient({
               </a>
             </div>
 
-            <dl className="mt-8 border-t border-line">
+            <dl className="mt-8 thread-t">
               <DetailRow label="Includes">{product.pieces}</DetailRow>
               <DetailRow label="Fabric">
                 {product.fabric}, for {product.season}
               </DetailRow>
+              <DetailRow label="Made">{product.stitchingType}</DetailRow>
               <DetailRow label="Delivery">
                 {formatPkr(shipping.flatRatePkr)}, free from{" "}
                 {formatPkr(shipping.freeShippingThresholdPkr)}
@@ -206,20 +202,6 @@ export function ProductDetailClient({
                 <DetailRow label="Payment">Cash on delivery</DetailRow>
               )}
             </dl>
-
-            <details className="group border-b border-line">
-              <summary className={DISCLOSURE}>
-                About this outfit
-                <ChevronDown className={DISCLOSURE_ICON} aria-hidden />
-              </summary>
-              <div className="space-y-3 pb-5 text-[0.9375rem] leading-relaxed">
-                <p>{product.description}</p>
-                <p className="text-muted">
-                  {product.colorDetails}. {product.stitchingType},{" "}
-                  {product.craft === "hand-embroidered" ? "hand-embroidered" : "printed"}.
-                </p>
-              </div>
-            </details>
 
             {mysteryGift.enabled && (
               <p className="mt-5 flex items-center gap-3 text-[0.9375rem]">
@@ -244,17 +226,8 @@ export function ProductDetailClient({
             onSelectSize={setSelectedSize}
           />
 
-          <details className="group mt-2 border-b border-line">
-            <summary className={DISCLOSURE}>
-              Full size chart
-              <ChevronDown className={DISCLOSURE_ICON} aria-hidden />
-            </summary>
-            <div className="pb-6">
-              <SizeGuideTable />
-            </div>
-          </details>
           <Link href="/size-guide" className="text-link mt-5 inline-block text-[0.9375rem]">
-            How to measure
+            Size guide
           </Link>
         </section>
       </div>
@@ -273,10 +246,11 @@ export function ProductDetailClient({
 
       <div
         inert={actionsVisible}
-        className={`sticky bottom-0 z-30 flex items-center gap-2.5 border-t border-line bg-white px-4 py-2.5 transition-[translate,visibility] duration-300 ease-soft lg:hidden ${
+        className={`sticky bottom-0 z-30 flex items-center gap-2.5 bg-white px-4 pt-3.5 pb-2.5 transition-[translate,visibility] duration-300 ease-soft lg:hidden ${
           actionsVisible ? "invisible translate-y-full" : ""
         }`}
       >
+        <div className="seam-x absolute inset-x-0 top-0 text-orange" aria-hidden />
         <p className="min-w-0 flex-1 text-sm leading-tight tabular-nums">
           <span className="block font-semibold">{formatPkr(product.pricePkr)}</span>
           <span className="text-muted">
@@ -302,7 +276,7 @@ export function ProductDetailClient({
           </button>
         ) : (
           <Link href="/customize" className="btn btn-primary">
-            Custom stitch
+            Customize
           </Link>
         )}
       </div>

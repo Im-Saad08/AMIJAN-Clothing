@@ -10,6 +10,9 @@ Next.js + React + Tailwind CSS storefront for **AMIJAN** (little girls' home-sti
 - **Moving Collection Strip (homepage):** `HOMEPAGE.collectionSlugs` sets the order. A collection with no outfits is left out, so Summer joins by itself once it has some. Each photo is the `coverImage` of that collection in `COLLECTIONS`.
 - **Clothes Rail (homepage):** `HOMEPAGE.railProductIds` sets which outfits hang and in what order. Only outfits with `hanging` pictures in `src/data/products.ts` appear, and sold-out ones drop off. The pictures are in `public/images/rail/`, two per outfit: `-side.webp` (440 × 1340) and `-front.webp` (1000 × 1340), transparent background, hook in the centre, rail 32px from the top. Keep those sizes when replacing them.
 - **Brand Colours, Fonts, Buttons & Photo Captions:** the tokens at the top of `src/app/globals.css` (fonts are loaded in `src/app/layout.tsx`)
+- **The Stitch (AMIJAN's signature line):** `src/app/globals.css`. Use it only where a line is needed anyway: `thread-t` / `thread-b` between rows, `seam-x` / `seam-y` where two surfaces join. Links, chosen sizes, button hover and draft notes get their dashes automatically. Do not add stitched borders round photos.
+- **Measuring Picture (Size guide):** `src/components/MeasureGuide.tsx`. The lines are positions on that one photo, so move them if the photo changes.
+- **How We Make Them:** three close-ups cropped from product photos in `src/app/craftsmanship/page.tsx`. Replace them with real sewing photos when there are some.
 - **Product Photo Tile & Grid:** `src/components/ProductTile.tsx`, `src/components/ProductGrid.tsx`
 - **Per-Item Measurement Card:** `src/components/ItemMeasurementsCard.tsx`
 - **Draft Policies:** `src/app/policies/shipping/page.tsx`, `src/app/policies/returns/page.tsx`, `src/app/policies/privacy/page.tsx`
@@ -60,3 +63,33 @@ measurements: draftMeasurements(["26"], {
 - **Domain, Hosting & Metadata:** Deploy to Vercel/Netlify with a custom domain and add `metadataBase` in `src/app/layout.tsx` for absolute Open Graph preview URLs.
 - **Newsletter Backend:** Currently the footer newsletter form (`NewsletterForm.tsx`) is a local demo state — connect Formspree, Mailchimp, Resend, or remove before launch.
 - **Database, Payments & Courier (Optional Future):** Needed only for live multi-user inventory, online card/JazzCash/EasyPaisa payments, or automated TCS/Leopards/Trax booking.
+
+## Writing Rules
+- One message per screen. Headings of five words or fewer, then a button.
+- One word per thing: **Delivery** (not shipping), **Customize** (not custom stitch), **outfit**, **bag**, **wishlist**. The page address `/policies/shipping` and the WhatsApp order text keep their old wording.
+- Product `description`: one sentence of about 14 words or fewer, naming only what a parent can see in the photo.
+- Answers under Questions stay in view, so keep each to a sentence or two.
+- Never name what is inside the surprise gift.
+
+## Outfit Names Shortened (December 2026)
+Page addresses did not change. To restore a name, edit `name` in `src/data/products.ts`.
+
+| Id | Before | Now |
+| --- | --- | --- |
+| amj-001 | Marigold & Midnight Floral Ruffle Frock | Marigold Ruffle Frock |
+| amj-002 | Emerald Botanical Vine Yoke Frock | Emerald Vine Frock |
+| amj-003 | Sage Geometric & Black Collar Kurta | Sage Black-Collar Kurta |
+| amj-004 | Mustard Mirror-Work Frill Collar Set | Mustard Mirror-Work Set |
+| amj-005 | Sage Geometric Circle-Lace Kurta Set | Sage Circle-Lace Kurta |
+| amj-006 | Midnight & Gold Appliqué Kurta Set | Midnight & Gold Kurta |
+| amj-007 | Olive & Teal Floral Cropped Jacket Frock | Olive Jacket Frock |
+| amj-008 | Mint Floral Frock & Cropped Jacket Set | Mint Jacket Frock |
+| amj-009 | Emerald Geometric Peplum & Wide-Leg Set | Emerald Peplum Set |
+| amj-010 | Crimson Ivory-Buti Kurta & Trouser | Crimson Buti Kurta |
+| amj-011 | Olive Botanical Yoke-Pleated Set | Olive Botanical Kurta |
+| amj-012 | Earthy Vine Yoke-Pleated Kurta Set | Earthy Vine Kurta |
+| amj-013 | Camel & Sage Collared Flared Frock | Camel Collared Frock |
+| amj-014 | Turquoise Koti-Overlay Floral Set | Turquoise Koti Frock |
+| amj-015 | Plum & Teal Princess-Panel Kurta Set | Plum Panel Kurta |
+| amj-016 | Cocoa & Teal Buti Lace Kurta Set | Cocoa Lace Kurta |
+| amj-017 | Emerald Botanical A-Line Kurta Set | Emerald Leaf Kurta |

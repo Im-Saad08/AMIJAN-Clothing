@@ -30,7 +30,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHeader title="Contact" />
+      <PageHeader title="Ask us anything" />
 
       <div className="gutter grid gap-12 pb-20 lg:grid-cols-[3fr_2fr] lg:gap-20">
         <form onSubmit={handleSubmit} className="max-w-2xl space-y-5">
@@ -69,8 +69,7 @@ export default function ContactPage() {
         </form>
 
         <div>
-          <h2 className="font-display text-2xl text-orange-deep">AMIJAN</h2>
-          <dl className="mt-4 border-t border-line">
+          <dl className="thread-t">
             <DetailRow label="Location">{SITE_CONFIG.location}</DetailRow>
             <DetailRow label="WhatsApp">
               <a

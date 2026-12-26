@@ -13,27 +13,33 @@ export function PolicyPage({
   return (
     <>
       <PageHeader title={title} />
-      <div className="gutter pb-20">
-        <div className="max-w-[65ch] space-y-8 leading-relaxed">
-          <DraftNote>Waiting for the store owner’s approval.</DraftNote>
-          {children}
+      <div className="gutter pb-20 lg:pb-28">
+        <dl className="thread-t">{children}</dl>
+        <div className="mt-8">
+          <DraftNote>Not final yet.</DraftNote>
         </div>
       </div>
     </>
   );
 }
 
-export function PolicySection({
-  title,
+/** One fact, large enough to find at a glance, with any condition underneath. */
+export function PolicyFact({
+  label,
+  note,
   children,
 }: {
-  title: string;
+  label: string;
+  note?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <section>
-      <h2 className="mb-2 font-display text-2xl text-orange-deep">{title}</h2>
-      {children}
-    </section>
+    <div className="grid gap-x-10 gap-y-1.5 thread-b py-6 md:grid-cols-[14rem_1fr] md:items-baseline lg:py-8">
+      <dt className="text-muted">{label}</dt>
+      <dd>
+        <p className="font-display text-2xl leading-tight sm:text-3xl lg:text-4xl">{children}</p>
+        {note && <p className="mt-2 text-lg text-muted">{note}</p>}
+      </dd>
+    </div>
   );
 }

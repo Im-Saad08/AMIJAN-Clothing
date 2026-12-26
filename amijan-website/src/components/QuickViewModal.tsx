@@ -104,7 +104,7 @@ export function QuickViewModal() {
                 </button>
               ) : (
                 <Link href="/customize" onClick={close} className="btn btn-primary w-full">
-                  Custom stitch
+                  Customize
                 </Link>
               )}
               <a

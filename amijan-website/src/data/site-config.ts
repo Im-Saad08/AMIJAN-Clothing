@@ -3,8 +3,6 @@ export const SITE_CONFIG = {
   tagline: "Home stitched, with a mother’s love.",
   heroHeading: "Little Dresses, Made with Love",
   heroSubheading: "Home-stitched ethnic wear for little girls.",
-  aboutIntro:
-    "Home-stitched ethnic wear for little girls, inspired by a mother’s love.",
   location: "Lahore, Pakistan",
   currency: "PKR",
 
@@ -23,13 +21,13 @@ export const SITE_CONFIG = {
     facebook: { handle: "amijan_clothing", url: "" },
   },
 
-  // Calm boutique announcement strip (replaces fast scrolling marquee)
-  announcementText: "A surprise gift in every order · Custom sizes available",
+  // One message in the strip above the menu
+  announcementText: "A surprise gift in every order",
 
   // Mystery Gift feature (editable / toggleable)
   mysteryGift: {
     enabled: true,
-    note: "A little surprise gift in every order",
+    note: "A surprise gift in every order",
     costPkr: 0,
   },
 
@@ -39,7 +37,7 @@ export const SITE_CONFIG = {
     flatRatePkr: 250,
     freeShippingThresholdPkr: 6000,
     estimatedDays: "3–5 working days (draft)",
-    serviceAreas: "Nationwide delivery across Pakistan",
+    serviceAreas: "Across Pakistan",
     codEnabled: true,
     whatsappOrderingEnabled: true,
     onlinePaymentEnabled: false,
@@ -99,56 +97,57 @@ export const COLLECTIONS: CollectionInfo[] = [
   {
     slug: "casual",
     name: "Casual",
-    description: "Comfortable outfits for every day.",
+    description: "For every day",
     coverImage: "/images/WhatsApp Image 2026-11-24 at 19.23.49.1.jpeg",
   },
   {
     slug: "formal",
     name: "Formal",
-    description: "For Eid, birthdays and family gatherings.",
+    description: "For Eid and birthdays",
     coverImage: "/images/size 18.jpeg",
   },
   {
     slug: "winter",
     name: "Winter",
-    description: "Warm, breathable Khaddar.",
+    description: "Warm Khaddar",
     coverImage: "/images/WhatsApp Image 2026-11-24 at 19.23.49.2.jpeg",
   },
   {
     slug: "summer",
     name: "Summer",
-    description: "Lawn and cotton, coming soon.",
+    description: "Lawn and cotton",
     coverImage: "/images/22-1.jpeg",
   },
   {
     slug: "printed",
     name: "Printed",
-    description: "Finished with lace, piping and neat collars.",
+    description: "With lace and piping",
     coverImage: "/images/30_1.jpeg",
   },
   {
     slug: "hand-embroidered",
     name: "Hand-embroidered",
-    description: "Embroidery, appliqué and mirror-work.",
+    description: "Appliqué and mirror-work",
     coverImage: "/images/size 26.jpeg",
   },
 ];
 
 export const FAQS = [
   {
-    q: "Can I get a custom size or design?",
-    a: "Yes. Send us her measurements and your ideas from the Customize page.",
+    q: "Can you stitch another size?",
+    a: "Yes. Send her measurements from the Customize page.",
   },
   {
-    q: "Why does each outfit come in one size?",
-    a: "Each one is a single piece, stitched by hand. If you need another size, request a custom stitch.",
+    q: "Why only one size?",
+    a: "Each outfit is a single piece, stitched by hand.",
   },
   {
     q: "How do I order?",
-    a: "Add outfits to your bag, then send the order on WhatsApp.",
+    a: "Fill your bag, then send it to us on WhatsApp.",
   },
   {
-    q: "What is the surprise gift?",
-    a: "Something small for her, such as hair bands, pins or sweets.",
+    // The owner wants the contents kept secret, so never name them here.
+    q: "What is the gift?",
+    a: "A surprise, for her to open.",
   },
 ];

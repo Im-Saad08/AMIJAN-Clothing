@@ -24,7 +24,7 @@ export default function AboutPage() {
         <h1 className="font-display text-4xl leading-[1.08] text-orange-deep sm:text-5xl lg:text-6xl">
           Made at home in Lahore
         </h1>
-        <p className="mt-6 max-w-[40ch] text-lg leading-relaxed">{SITE_CONFIG.aboutIntro}</p>
+        <p className="mt-5 text-lg lg:text-xl">{SITE_CONFIG.tagline}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/shop" className="btn btn-primary">
             Shop outfits
@@ -33,8 +33,8 @@ export default function AboutPage() {
             How we make them
           </Link>
         </div>
-        <div className="mt-10 max-w-[40ch]">
-          <DraftNote>The founder’s story will go here.</DraftNote>
+        <div className="mt-10">
+          <DraftNote>Founder’s story to come.</DraftNote>
         </div>
       </div>
     </section>
