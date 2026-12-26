@@ -168,7 +168,7 @@ export const PRODUCTS: Product[] = [
     description:
       "A smart everyday Khaddar two-piece featuring a soft sage geometric print balanced with solid black collar, wide cuff bands, side-slit lace, and straight black trousers.",
     images: [
-      "/images/24 (sold already but put in website and mark it sold).jpeg",
+      "/images/24.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.35.jpeg",
     ],
     imageLabels: ["Model View", "Flat-Lay View"],
@@ -196,7 +196,7 @@ export const PRODUCTS: Product[] = [
     description:
       "A festive mustard Khaddar two-piece featuring a gathered frill neckline, neat chest pleats, and double-row mirror-trim detailing along the hemline and sleeve cuffs.",
     images: [
-      "/images/24 (also this, sold already but put in website and mark it sold).jpeg",
+      "/images/24-1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.31.jpeg",
     ],
     imageLabels: ["Model View", "Flat-Lay View"],
