@@ -17,12 +17,30 @@ const COPIES = [0, 1, 2];
 export function CollectionStrip({ collections }: { collections: CollectionInfo[] }) {
   const track = useRef<HTMLUListElement>(null);
   const [stopped, setStopped] = useState(false);
+  /** True once the strip is about to scroll into view. */
+  const [near, setNear] = useState(false);
   /** Everything currently holding the strip still. It moves again once this is empty. */
   const holds = useRef(new Set<"button" | "hover" | "focus" | "drag">());
   const drag = useRef({ id: -1, startX: 0, x: 0, time: 0, speed: 0, moved: false });
   const glide = useRef(0);
 
   useEffect(() => () => cancelAnimationFrame(glide.current), []);
+
+  // A lazy photo waits until it has drifted into view, and would arrive blank. So the
+  // whole row loads together, shortly before anyone reaches it.
+  useEffect(() => {
+    if (!track.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "100% 0px" }
+    );
+    observer.observe(track.current);
+    return () => observer.disconnect();
+  }, []);
 
   const drift = () => track.current?.getAnimations()[0];
 
@@ -164,6 +182,7 @@ export function CollectionStrip({ collections }: { collections: CollectionInfo[]
                   collection={collection}
                   headingAs="h3"
                   tabIndex={copy > 0 ? -1 : undefined}
+                  loading={near ? "eager" : "lazy"}
                   sizes="(min-width: 1024px) 28vw, (min-width: 640px) 40vw, 62vw"
                   className="aspect-[4/5]"
                 />

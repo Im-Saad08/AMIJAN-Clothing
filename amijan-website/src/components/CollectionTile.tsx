@@ -8,6 +8,7 @@ interface CollectionTileProps {
   sizes: string;
   headingAs?: "h2" | "h3";
   tabIndex?: number;
+  loading?: "lazy" | "eager";
   className?: string;
 }
 
@@ -16,6 +17,7 @@ export function CollectionTile({
   sizes,
   headingAs: Heading = "h2",
   tabIndex,
+  loading = "lazy",
   className = "",
 }: CollectionTileProps) {
   const isEmpty = getCollectionProducts(collection.slug).length === 0;
@@ -32,6 +34,7 @@ export function CollectionTile({
         alt=""
         fill
         sizes={sizes}
+        loading={loading}
         draggable={false}
         className="object-cover object-top transition-[scale] duration-700 ease-soft group-hover:scale-[1.03]"
       />
