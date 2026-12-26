@@ -5,6 +5,9 @@ Next.js + React + Tailwind CSS storefront for **AMIJAN** (little girls' home-sti
 ## 1. Central Editable Files
 - **Brand, Announcement Bar, WhatsApp, Socials, Mystery Gift, Shipping, Collections & FAQs:** `src/data/site-config.ts`
 - **Product Catalogue (PKR Prices, Sizes, Stock Count, Per-Item Measurements, Paired Photos):** `src/data/products.ts`
+- **Homepage Photos & Featured Outfits:** `HOMEPAGE` in `src/data/site-config.ts` (product ids; sold-out outfits are replaced automatically)
+- **Brand Colours, Fonts, Buttons & Photo Captions:** the tokens at the top of `src/app/globals.css` (fonts are loaded in `src/app/layout.tsx`)
+- **Product Photo Tile & Grid:** `src/components/ProductTile.tsx`, `src/components/ProductGrid.tsx`
 - **Per-Item Measurement Card:** `src/components/ItemMeasurementsCard.tsx`
 - **Draft Policies:** `src/app/policies/shipping/page.tsx`, `src/app/policies/returns/page.tsx`, `src/app/policies/privacy/page.tsx`
 
@@ -41,7 +44,13 @@ measurements: draftMeasurements(["26"], {
 5. **Stock Quantities:** All in-stock outfits default to `quantityInStock: 1` (sold-out `amj-003` and `amj-004` are `0`). Update if you have multiple ready pieces in the same size (especially `amj-006`).
 6. **Fabric Care Instructions & Authenticity Photos:** Add wash/care notes, founder story (`src/app/about/page.tsx`), and real behind-the-scenes sewing/packaging photos (`src/app/craftsmanship/page.tsx`).
 7. **Shipping, COD, Mystery Gift & Policies:** Confirm shipping rate/free-shipping threshold, delivery window, Cash on Delivery terms, Mystery Gift wording, and approve the Shipping, Returns & Exchange, and Privacy policies.
-8. **Brand Assets & Domain:** Provide a transparent PNG/WebP logo + favicon mark, and confirm whether you want a Summer/Hand-Embroidered restock before launch.
+8. **Photography Still Needed:** Every outfit currently has one model photo and one or two product photos. These would strengthen the site:
+   - Wide (landscape) photos of children wearing the clothes, for the homepage opening on large screens.
+   - Close-ups of lace, buttons, embroidery and fabric for each product page.
+   - A back view of each outfit.
+   - Summer outfits. The Summer collection has no products yet, so its cover borrows a winter outfit.
+   - Use simple file names for new photos (`35.jpeg`, `35-back.jpeg`). A comma in the name stops the photo loading on the live site.
+9. **Brand Assets & Domain:** Provide a transparent PNG/WebP logo + favicon mark, and confirm whether you want a Summer/Hand-Embroidered restock before launch.
 
 ## 4. Production Infrastructure (If Moving Beyond WhatsApp)
 - **Domain, Hosting & Metadata:** Deploy to Vercel/Netlify with a custom domain and add `metadataBase` in `src/app/layout.tsx` for absolute Open Graph preview URLs.
