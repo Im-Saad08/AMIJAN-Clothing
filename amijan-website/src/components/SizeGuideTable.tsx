@@ -32,7 +32,7 @@ export function SizeGuideTable() {
                 <th
                   key={heading}
                   scope="col"
-                  className="px-1.5 py-3 align-bottom text-[0.8125rem] font-semibold whitespace-normal first:sticky sm:px-4 sm:text-sm first:left-0 first:bg-peach"
+                  className="px-1.5 py-3 align-bottom text-[0.8125rem] font-semibold whitespace-normal first:sticky sm:px-4 lg:max-xl:px-2.5 sm:text-sm first:left-0 first:bg-peach"
                 >
                   {heading}
                 </th>
@@ -44,16 +44,16 @@ export function SizeGuideTable() {
               <tr key={row.trouserLength} className="thread-b">
                 <th
                   scope="row"
-                  className="sticky left-0 bg-white thread-b px-1.5 py-3 font-semibold sm:px-4"
+                  className="sticky left-0 bg-white thread-b px-1.5 py-3 font-semibold sm:px-4 lg:max-xl:px-2.5 lg:max-xl:py-2"
                 >
                   {row.trouserLength}&quot;
                 </th>
-                <td className="px-1.5 py-3 sm:px-4">{row.approxAgeDraft.replace(/^~| yrs$/g, "")}</td>
-                {HAS_SHIRT_LENGTHS && <td className="px-1.5 py-3 sm:px-4">{row.shirtLength}</td>}
-                <td className="px-1.5 py-3 sm:px-4">{row.chest}&quot;</td>
-                <td className="px-1.5 py-3 sm:px-4">{row.shoulder}&quot;</td>
-                <td className="px-1.5 py-3 sm:px-4">{row.armhole}&quot;</td>
-                <td className="px-1.5 py-3 sm:px-4">{row.sleeves}&quot;</td>
+                <td className="px-1.5 py-3 sm:px-4 lg:max-xl:px-2.5 lg:max-xl:py-2">{row.approxAgeDraft.replace(/^~| yrs$/g, "")}</td>
+                {HAS_SHIRT_LENGTHS && <td className="px-1.5 py-3 sm:px-4 lg:max-xl:px-2.5 lg:max-xl:py-2">{row.shirtLength}</td>}
+                <td className="px-1.5 py-3 sm:px-4 lg:max-xl:px-2.5 lg:max-xl:py-2">{row.chest}&quot;</td>
+                <td className="px-1.5 py-3 sm:px-4 lg:max-xl:px-2.5 lg:max-xl:py-2">{row.shoulder}&quot;</td>
+                <td className="px-1.5 py-3 sm:px-4 lg:max-xl:px-2.5 lg:max-xl:py-2">{row.armhole}&quot;</td>
+                <td className="px-1.5 py-3 sm:px-4 lg:max-xl:px-2.5 lg:max-xl:py-2">{row.sleeves}&quot;</td>
               </tr>
             ))}
           </tbody>
