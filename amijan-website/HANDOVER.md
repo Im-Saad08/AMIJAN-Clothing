@@ -33,8 +33,8 @@ measurements: draftMeasurements(["26"], {
 ```
 
 ## 3. Items Requiring Store-Owner Confirmation Before Launch
-1. **WhatsApp, Phone & Email:** Replace placeholder `whatsappNumber: "123456789"`, `displayPhone`, and `email` in `src/data/site-config.ts`.
-2. **Social Links:** Add `socials.instagram` and `socials.facebook` URLs in `src/data/site-config.ts` (Footer & Contact now activate automatically when filled).
+1. **Contact details (added 27 December 2026):** WhatsApp `0315 1621131`, email `amijasclothing@gmail.com`, Instagram `@amijan_clothing`, all in `src/data/site-config.ts`. Confirm the email spelling ("amijas", not "amijan").
+2. **Facebook page address:** `facebook.com/amijan_clothing` does not open. Put the page's real link in `socials.facebook.url` and the footer icon and Contact link appear automatically.
 3. **Final PKR Prices (all 17 outfits):** Update `pricePkr` and set `isPlaceholderPrice: false` in `src/data/products.ts`.
 4. **Unconfirmed Sizes (7 outfits) & Exact Measurements (all 17 outfits):**
    - Confirm sizes for `amj-009`–`amj-012` and `amj-014`–`amj-016` (`isPlaceholderSize: true`).

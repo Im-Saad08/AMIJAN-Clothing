@@ -8,14 +8,19 @@ export const SITE_CONFIG = {
   location: "Lahore, Pakistan",
   currency: "PKR",
 
-  // Placeholder WhatsApp number — update before launch
-  whatsappNumber: "123456789",
-  displayPhone: "+92 123 456789 (Placeholder)",
-  email: "hello@amijan.example (Placeholder)",
+  // International form without "+" or the leading 0, as wa.me links need it
+  whatsappNumber: "923151621131",
+  displayPhone: "0315 1621131",
+  email: "amijasclothing@gmail.com",
 
+  // Without a url the name shows as plain text and the footer icon stays hidden.
   socials: {
-    instagram: "",
-    facebook: "",
+    instagram: {
+      handle: "@amijan_clothing",
+      url: "https://www.instagram.com/amijan_clothing/",
+    },
+    // facebook.com/amijan_clothing does not open; add the page's real address here
+    facebook: { handle: "amijan_clothing", url: "" },
   },
 
   // Calm boutique announcement strip (replaces fast scrolling marquee)
@@ -138,7 +143,7 @@ export const FAQS = [
   },
   {
     q: "How do I order?",
-    a: "Add outfits to your bag, then send the order on WhatsApp. (Our number is a placeholder until launch.)",
+    a: "Add outfits to your bag, then send the order on WhatsApp.",
   },
   {
     q: "What is the surprise gift?",

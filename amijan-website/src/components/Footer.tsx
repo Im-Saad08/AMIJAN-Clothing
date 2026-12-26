@@ -69,20 +69,15 @@ export function Footer() {
               className="btn btn-dark"
             >
               <MessageCircle className="size-[1.125rem]" aria-hidden />
-              WhatsApp {SITE_CONFIG.whatsappNumber}
+              WhatsApp {SITE_CONFIG.displayPhone}
             </a>
-            {SITE_CONFIG.whatsappNumber === "123456789" && (
-              <p className="mt-2.5 text-sm text-muted">
-                Placeholder number until launch.
-              </p>
-            )}
           </div>
 
-          {(instagram || facebook) && (
+          {(instagram.url || facebook.url) && (
             <div className="flex gap-2">
-              {instagram && (
+              {instagram.url && (
                 <a
-                  href={instagram}
+                  href={instagram.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="AMIJAN on Instagram"
@@ -91,9 +86,9 @@ export function Footer() {
                   <InstagramIcon />
                 </a>
               )}
-              {facebook && (
+              {facebook.url && (
                 <a
-                  href={facebook}
+                  href={facebook.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="AMIJAN on Facebook"

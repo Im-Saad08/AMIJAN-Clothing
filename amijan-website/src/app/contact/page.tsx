@@ -8,9 +8,11 @@ import { DetailRow } from "@/components/DetailRow";
 import { PageHeader } from "@/components/PageHeader";
 
 const SOCIALS = [
-  { label: "Instagram", url: SITE_CONFIG.socials.instagram },
-  { label: "Facebook", url: SITE_CONFIG.socials.facebook },
+  { label: "Instagram", ...SITE_CONFIG.socials.instagram },
+  { label: "Facebook", ...SITE_CONFIG.socials.facebook },
 ];
+
+const [emailName, emailHost] = SITE_CONFIG.email.split("@");
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -83,12 +85,27 @@ export default function ContactPage() {
                 {SITE_CONFIG.displayPhone}
               </a>
             </DetailRow>
-            <DetailRow label="Email">{SITE_CONFIG.email}</DetailRow>
-            {SOCIALS.filter(({ url }) => url).map(({ label, url }) => (
+            <DetailRow label="Email">
+              <a href={`mailto:${SITE_CONFIG.email}`} className="text-link inline-block">
+                {/* Lets a narrow phone break the address after the @ */}
+                {emailName}@<wbr />
+                {emailHost}
+              </a>
+            </DetailRow>
+            {SOCIALS.filter(({ handle }) => handle).map(({ label, handle, url }) => (
               <DetailRow key={label} label={label}>
-                <a href={url} target="_blank" rel="noopener noreferrer" className="text-link">
-                  Visit our page
-                </a>
+                {url ? (
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link inline-block"
+                  >
+                    {handle}
+                  </a>
+                ) : (
+                  handle
+                )}
               </DetailRow>
             ))}
           </dl>
