@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PRODUCTS } from "@/data/products";
 import { ProductDetailClient } from "@/components/ProductDetailClient";
@@ -7,11 +8,17 @@ export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
 }
 
-export default async function ProductDetailPage({
-  params,
-}: {
+interface ProductPageProps {
   params: Promise<{ slug: string }>;
-}) {
+}
+
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const product = PRODUCTS.find((p) => p.slug === slug);
+  return product ? { title: product.name, description: product.description } : {};
+}
+
+export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const product = PRODUCTS.find((p) => p.slug === slug);
 

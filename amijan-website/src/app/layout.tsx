@@ -21,7 +21,10 @@ const figtree = Figtree({
 });
 
 export const metadata: Metadata = {
-  title: "AMIJAN | Little Girls’ Home-Stitched Ethnic Wear",
+  title: {
+    default: "AMIJAN | Little Girls’ Home-Stitched Ethnic Wear",
+    template: "%s | AMIJAN",
+  },
   description:
     "Home stitched, with a mother’s love. Premium home-stitched Khaddar ethnic wear for little girls in Pakistan.",
   openGraph: {
@@ -48,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2f1549",
+  themeColor: "#ffcf5e",
 };
 
 export default function RootLayout({
@@ -63,11 +66,17 @@ export default function RootLayout({
       className={`${yeseva.variable} ${figtree.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">
+        <a
+          href="#main"
+          className="btn btn-dark sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-6"
+        >
+          Skip to content
+        </a>
         <StoreProvider>
           <Suspense fallback={<div className="h-25 border-b lg:h-28 border-line bg-white" />}>
             <Navbar />
           </Suspense>
-          <main className="flex-1">{children}</main>
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
           <Footer />
           <CartDrawer />
           <SearchModal />
