@@ -34,7 +34,8 @@ export default async function CollectionDetailPage({
           <span>All Collections</span>
         </Link>
 
-        <div className={`rounded-2xl p-7 sm:p-10 border border-[#EAE1D7] ${collection.accentBg}/60`}>
+        <div className="relative isolate overflow-hidden rounded-2xl p-7 sm:p-10 border border-[#EAE1D7]">
+          <div aria-hidden className={`absolute inset-0 -z-10 opacity-60 ${collection.accentBg}`} />
           <h1 className="font-serif-brand text-3xl sm:text-5xl font-semibold text-[#2F2730]">
             {collection.name}
           </h1>

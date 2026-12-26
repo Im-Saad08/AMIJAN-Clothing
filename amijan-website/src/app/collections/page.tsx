@@ -58,7 +58,8 @@ export default function CollectionsPage() {
                 </span>
               </div>
 
-              <div className={`p-6 flex-1 flex flex-col justify-between ${col.accentBg}/40`}>
+              <div className="relative isolate p-6 flex-1 flex flex-col justify-between">
+                <div aria-hidden className={`absolute inset-0 -z-10 opacity-40 ${col.accentBg}`} />
                 <div>
                   <h2 className="font-serif-brand text-2xl font-semibold text-[#2F2730] group-hover:text-[#8A6AA4] transition-colors">
                     {col.name}
