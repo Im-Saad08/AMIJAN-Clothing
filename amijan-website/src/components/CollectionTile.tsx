@@ -10,12 +10,12 @@ interface CollectionTileProps {
 }
 
 export function CollectionTile({ collection, sizes, className = "" }: CollectionTileProps) {
-  const count = getCollectionProducts(collection.slug).length;
+  const isEmpty = getCollectionProducts(collection.slug).length === 0;
 
   return (
     <Link
       href={`/collections/${collection.slug}`}
-      className={`photo-link group relative block overflow-hidden bg-plum-100 ${className}`}
+      className={`photo-link group relative block overflow-hidden bg-peach ${className}`}
     >
       <Image
         src={collection.coverImage}
@@ -28,11 +28,7 @@ export function CollectionTile({ collection, sizes, className = "" }: Collection
         <h2 className="font-display text-2xl leading-tight sm:text-3xl lg:text-4xl">
           {collection.name}
         </h2>
-        <p className="mt-1 text-sm font-medium lg:text-base">
-          {count > 0
-            ? `${count} ${count === 1 ? "outfit" : "outfits"}`
-            : "Coming soon, made to order for now"}
-        </p>
+        {isEmpty && <p className="mt-1 text-sm font-medium lg:text-base">Coming soon</p>}
       </div>
     </Link>
   );

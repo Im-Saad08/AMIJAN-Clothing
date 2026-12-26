@@ -62,14 +62,11 @@ export function ProductGrid({
       {layout === "catalogue" && (
         <Link
           href="/customize"
-          className={`photo-link group @container flex min-h-60 bg-plum-700 text-white transition-colors hover:bg-plum-800 ${REMAINING.two[count % 2]} ${REMAINING.three[count % 3]} ${REMAINING.four[count % 4]}`}
+          className={`photo-link group @container flex min-h-60 bg-yellow text-ink transition-colors hover:bg-orange ${REMAINING.two[count % 2]} ${REMAINING.three[count % 3]} ${REMAINING.four[count % 4]}`}
         >
           <div className="flex flex-1 flex-col justify-end p-3.5 lg:p-6">
-            <p className="max-w-[14ch] font-display text-xl leading-tight sm:text-3xl lg:text-4xl">
-              Need a different size?
-            </p>
-            <p className="mt-2 max-w-[34ch] text-sm leading-relaxed text-plum-100 lg:text-base">
-              We can stitch an outfit to her measurements.
+            <p className="max-w-[12ch] font-display text-2xl leading-tight sm:text-3xl lg:text-4xl">
+              Another size? We can stitch it.
             </p>
           </div>
           {/* Only when the tile is wide enough to need more than words. */}

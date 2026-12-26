@@ -9,7 +9,7 @@ import { useStore } from "@/context/StoreContext";
 
 /** A small mark inside a full 44px touch target, so it never crowds the photo. */
 const ACTION_ICON =
-  "grid size-8 place-items-center rounded-full transition-colors group-hover/action:bg-white group-hover/action:text-plum-700 lg:size-11";
+  "grid size-8 place-items-center rounded-full transition-colors group-hover/action:bg-white group-hover/action:text-orange-deep lg:size-11";
 
 interface ProductTileProps {
   product: Product;
@@ -46,7 +46,7 @@ export function ProductTile({
       onPointerEnter={(e) => {
         if (e.pointerType === "mouse") setWantsAlternate(true);
       }}
-      className={`group relative aspect-[3/4] overflow-hidden bg-plum-100 ${className}`}
+      className={`group relative aspect-[3/4] overflow-hidden bg-peach ${className}`}
     >
       <Link
         href={`/products/${product.slug}`}
@@ -107,7 +107,7 @@ export function ProductTile({
           >
             <span
               className={`${ACTION_ICON} ${
-                wishlisted ? "bg-white text-plum-700" : "bg-black/35 text-white"
+                wishlisted ? "bg-white text-orange-deep" : "bg-black/35 text-white"
               }`}
             >
               <Heart

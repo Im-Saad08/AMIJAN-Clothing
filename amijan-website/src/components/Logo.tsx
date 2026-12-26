@@ -2,7 +2,7 @@ import Image from "next/image";
 
 /**
  * The supplied logo has wide white margins, so it is framed to the artwork here
- * and multiplied onto the surface behind it. Use it on white or pale plum only.
+ * and multiplied onto the surface behind it. Use it on white or peach only.
  */
 export function Logo({
   className = "h-10",

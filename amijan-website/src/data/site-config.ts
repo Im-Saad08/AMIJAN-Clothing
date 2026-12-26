@@ -2,10 +2,9 @@ export const SITE_CONFIG = {
   brandName: "AMIJAN",
   tagline: "Home stitched, with a mother’s love.",
   heroHeading: "Little Dresses, Made with Love",
-  heroSubheading:
-    "Handmade and home-stitched ethnic wear crafted exclusively for little girls—combining comfort, care, and thoughtful details.",
+  heroSubheading: "Home-stitched ethnic wear for little girls.",
   aboutIntro:
-    "At AMIJAN, we believe every little outfit deserves thoughtful attention. Inspired by the warmth of a mother’s love, we create home-stitched ethnic wear exclusively for little girls, with care given to the details that make each outfit special.",
+    "Home-stitched ethnic wear for little girls, inspired by a mother’s love.",
   location: "Lahore, Pakistan",
   currency: "PKR",
 
@@ -20,18 +19,12 @@ export const SITE_CONFIG = {
   },
 
   // Calm boutique announcement strip (replaces fast scrolling marquee)
-  announcementText:
-    "Every order includes a little surprise gift · Custom home-stitched sizes available",
+  announcementText: "A surprise gift in every order · Custom sizes available",
 
   // Mystery Gift feature (editable / toggleable)
   mysteryGift: {
     enabled: true,
-    bannerText:
-      "A Little Surprise with Your Order — Cute hair bands, pins, or sweet treats tucked inside for your little girl.",
-    shortBadge:
-      "Includes a little surprise gift (hair accessory or sweet treat)",
-    cartNote:
-      "Every AMIJAN parcel includes a complimentary surprise gift for your little girl—such as cute hair bands, hair pins, or candies—kept a surprise until unboxing.",
+    note: "A little surprise gift in every order",
     costPkr: 0,
   },
 
@@ -40,7 +33,7 @@ export const SITE_CONFIG = {
     isDraft: true,
     flatRatePkr: 250,
     freeShippingThresholdPkr: 6000,
-    estimatedDays: "3–5 working days across Pakistan (Draft estimate)",
+    estimatedDays: "3–5 working days (draft)",
     serviceAreas: "Nationwide delivery across Pakistan",
     codEnabled: true,
     whatsappOrderingEnabled: true,
@@ -54,9 +47,9 @@ export const SITE_CONFIG = {
  */
 export const HOMEPAGE = {
   /** Two tall photographs beside the opening headline. */
-  heroProductIds: ["amj-009", "amj-002"],
+  heroProductIds: ["amj-001", "amj-010"],
   /** The first id gets the large tile, the other four sit beside it. */
-  featuredProductIds: ["amj-001", "amj-013", "amj-008", "amj-014", "amj-005"],
+  featuredProductIds: ["amj-002", "amj-013", "amj-005", "amj-009", "amj-015"],
   /** Collections shown as large panels, by slug. */
   collectionSlugs: ["casual", "formal"],
   /** Photograph beside the custom-stitching invitations, here and in the shop. */
@@ -98,67 +91,57 @@ export interface CollectionInfo {
 export const COLLECTIONS: CollectionInfo[] = [
   {
     slug: "casual",
-    name: "Casual Wear",
-    description:
-      "Comfortable home-stitched outfits for little girls—available across Summer & Winter in Printed and Hand-Embroidered styles.",
-    coverImage: "/images/30_2.jpeg",
+    name: "Casual",
+    description: "Comfortable outfits for every day.",
+    coverImage: "/images/WhatsApp Image 2026-11-24 at 19.23.49.1.jpeg",
   },
   {
     slug: "formal",
-    name: "Formal Wear",
-    description:
-      "Mirror-work, appliqué, and lace-trimmed little girls’ ensembles for Eid, birthdays, and family gatherings.",
+    name: "Formal",
+    description: "For Eid, birthdays and family gatherings.",
     coverImage: "/images/size 18.jpeg",
   },
   {
     slug: "winter",
-    name: "Winter Collection",
-    description:
-      "Warm, breathable home-stitched Khaddar outfits tailored for cozy Pakistani winter days.",
+    name: "Winter",
+    description: "Warm, breathable Khaddar.",
     coverImage: "/images/WhatsApp Image 2026-11-24 at 19.23.49.2.jpeg",
   },
   {
     slug: "summer",
-    name: "Summer Collection",
-    description:
-      "Breezy lawn and cotton home-stitched outfits—available soon or via Custom Order.",
+    name: "Summer",
+    description: "Lawn and cotton, coming soon.",
     coverImage: "/images/22-1.jpeg",
   },
   {
     slug: "printed",
-    name: "Printed (Home-Stitched)",
-    description:
-      "Thoughtfully cut and home-stitched printed outfits with neat lace, piping, and collar finishes.",
+    name: "Printed",
+    description: "Finished with lace, piping and neat collars.",
     coverImage: "/images/30_1.jpeg",
   },
   {
     slug: "hand-embroidered",
-    name: "Hand-Embroidered",
-    description:
-      "Delicate hand-embroidered and mirror-accented little girls’ dresses—expanding with new pieces soon.",
+    name: "Hand-embroidered",
+    description: "Embroidery, appliqué and mirror-work.",
     coverImage: "/images/size 26.jpeg",
   },
 ];
 
 export const FAQS = [
   {
-    q: "Who are AMIJAN clothes made for?",
-    a: "AMIJAN is dedicated exclusively to little girls’ home-stitched ethnic wear—crafted with care for comfort, softness, and neat finishing.",
+    q: "Can I get a custom size or design?",
+    a: "Yes. Send us her measurements and your ideas from the Customize page.",
   },
   {
-    q: "Can I request a custom size or custom design?",
-    a: "Yes! Visit our Customize page to share your child’s measurements, occasion (Casual or Formal), season (Summer or Winter), style (Hand-Embroidered or Printed), and reference inspiration photos directly via WhatsApp.",
+    q: "Why does each outfit come in one size?",
+    a: "Each one is a single piece, stitched by hand. If you need another size, request a custom stitch.",
   },
   {
-    q: "Why does each outfit show only one available size?",
-    a: "Because our outfits are stitched by hand in small home batches, each piece currently listed is a single ready piece in its marked size. If you love a design in another size, you can request a custom stitch on our Customize page.",
+    q: "How do I order?",
+    a: "Add outfits to your bag, then send the order on WhatsApp. (Our number is a placeholder until launch.)",
   },
   {
-    q: "What is the Mystery Gift inside every parcel?",
-    a: "Every AMIJAN order includes a complimentary surprise for your little girl—such as cute hair bands, hair pins, or sweet treats—tucked in as a thoughtful extra.",
-  },
-  {
-    q: "How do I place an order?",
-    a: "Tap 'Order on WhatsApp' on any outfit page or add outfits to your Shopping Bag and send your order summary via WhatsApp. (WhatsApp number is currently a placeholder until store launch.)",
+    q: "What is the surprise gift?",
+    a: "Something small for her, such as hair bands, pins or sweets.",
   },
 ];

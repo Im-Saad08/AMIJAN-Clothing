@@ -10,7 +10,7 @@ import { Logo } from "@/components/Logo";
 import { Overlay } from "@/components/Overlay";
 
 const SHOP_LINKS = [
-  { href: "/shop", label: "Shop all" },
+  { href: "/shop", label: "Shop" },
   { href: "/collections/casual", label: "Casual" },
   { href: "/collections/formal", label: "Formal" },
   { href: "/customize", label: "Customize" },
@@ -18,20 +18,20 @@ const SHOP_LINKS = [
 ];
 
 const MENU_SHOP_LINKS = [
-  { href: "/shop", label: "Shop all" },
+  { href: "/shop", label: "Shop" },
   { href: "/collections/casual", label: "Casual" },
   { href: "/collections/formal", label: "Formal" },
   { href: "/new-arrivals", label: "New arrivals" },
-  { href: "/collections", label: "All collections" },
+  { href: "/collections", label: "Collections" },
   { href: "/customize", label: "Customize" },
 ];
 
 const MENU_HELP_LINKS = [
   { href: "/size-guide", label: "Size guide" },
-  { href: "/about", label: "About AMIJAN" },
-  { href: "/craftsmanship", label: "Our craftsmanship" },
+  { href: "/about", label: "About" },
+  { href: "/craftsmanship", label: "How we make them" },
   { href: "/faq", label: "Questions" },
-  { href: "/contact", label: "Contact us" },
+  { href: "/contact", label: "Contact" },
 ];
 
 function CountBadge({ count }: { count: number }) {
@@ -39,7 +39,7 @@ function CountBadge({ count }: { count: number }) {
   return (
     <span
       aria-hidden
-      className="absolute top-0.5 right-0.5 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-plum-700 px-1 text-[0.6875rem] leading-none font-semibold text-white tabular-nums"
+      className="absolute top-0.5 right-0.5 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-orange px-1 text-[0.6875rem] leading-none font-bold text-ink tabular-nums"
     >
       {count}
     </span>
@@ -55,11 +55,11 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const iconButton =
-    "relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-plum-100 hover:text-plum-700";
+    "relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-peach hover:text-orange-deep";
 
   return (
     <>
-      <div className="on-plum bg-plum-900 text-white">
+      <div className="on-brand bg-yellow text-ink">
         <Link
           href="/customize"
           className="gutter flex min-h-9 items-center justify-center py-2 text-center text-[0.8125rem] leading-tight font-medium underline-offset-4 hover:underline"
@@ -87,7 +87,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
-                  className="relative py-2 text-[0.9375rem] font-medium whitespace-nowrap text-ink transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-plum-600 after:transition-[scale] after:duration-300 after:ease-soft hover:text-plum-700 hover:after:scale-x-100 aria-[current=page]:text-plum-700 aria-[current=page]:after:scale-x-100"
+                  className="relative py-2 text-[0.9375rem] font-medium whitespace-nowrap text-ink transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-orange-deep after:transition-[scale] after:duration-300 after:ease-soft hover:text-orange-deep hover:after:scale-x-100 aria-[current=page]:text-orange-deep aria-[current=page]:after:scale-x-100"
                 >
                   {link.label}
                 </Link>
@@ -160,20 +160,20 @@ export function Navbar() {
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
                     aria-current={pathname === link.href ? "page" : undefined}
-                    className="block py-2.5 font-display text-[1.75rem] leading-tight text-ink hover:text-plum-700 aria-[current=page]:text-plum-600"
+                    className="block py-2.5 font-display text-[1.75rem] leading-tight text-ink hover:text-orange-deep aria-[current=page]:text-orange-deep"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <ul className="grid grid-cols-2 gap-x-4 bg-plum-100 px-4 py-5">
+            <ul className="on-brand grid grid-cols-2 gap-x-4 bg-peach px-4 py-5">
               {MENU_HELP_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-11 items-center text-[0.9375rem] font-medium text-plum-800 underline-offset-4 hover:underline"
+                    className="flex min-h-11 items-center text-[0.9375rem] font-medium text-ink underline-offset-4 hover:underline"
                   >
                     {link.label}
                   </Link>

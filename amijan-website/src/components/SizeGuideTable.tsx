@@ -6,19 +6,18 @@ import { SIZE_CHART } from "@/data/site-config";
 const HAS_SHIRT_LENGTHS = new Set(SIZE_CHART.map((row) => row.shirtLength)).size > 1;
 
 const HEADINGS = [
-  "Trouser length",
-  "Approx. age (draft)",
+  "Trouser",
+  "Age (draft)",
   ...(HAS_SHIRT_LENGTHS ? ["Shirt length"] : []),
   "Chest",
   "Shoulder",
-  "Arm-hole",
+  "Armhole",
   "Sleeves",
 ];
 
 export function SizeGuideTable() {
   return (
     <div>
-      <p className="pb-3 text-sm text-muted">Sizes 20 to 34. All measurements are in inches.</p>
       {/* Too wide for a phone, so the first column stays put while the rest scroll. */}
       <div
         role="region"
@@ -28,12 +27,12 @@ export function SizeGuideTable() {
       >
         <table className="w-full border-collapse text-left text-[0.9375rem] whitespace-nowrap">
           <thead>
-            <tr className="bg-plum-100 text-plum-900">
+            <tr className="bg-peach text-ink">
               {HEADINGS.map((heading) => (
                 <th
                   key={heading}
                   scope="col"
-                  className="px-4 py-3 text-sm font-semibold first:sticky first:left-0 first:bg-plum-100"
+                  className="px-4 py-3 text-sm font-semibold first:sticky first:left-0 first:bg-peach"
                 >
                   {heading}
                 </th>
@@ -45,7 +44,7 @@ export function SizeGuideTable() {
               <tr key={row.trouserLength} className="border-b border-line">
                 <th
                   scope="row"
-                  className="sticky left-0 bg-white px-4 py-3 font-semibold text-plum-700"
+                  className="sticky left-0 bg-white px-4 py-3 font-semibold"
                 >
                   {row.trouserLength}&quot;
                 </th>
@@ -61,9 +60,7 @@ export function SizeGuideTable() {
         </table>
       </div>
       <p className="mt-4 max-w-[70ch] text-sm leading-relaxed text-muted">
-        Shirt length depends on the style of the dress (peplum, A-line kurta, or kalidar
-        frock). Size 18 measurements are pending confirmation and appear on Size 18
-        product pages once finalised.
+        In inches. Shirt length varies by style. Size 18 to be confirmed.
       </p>
     </div>
   );

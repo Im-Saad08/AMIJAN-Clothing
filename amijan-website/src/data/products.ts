@@ -63,25 +63,23 @@ function draftMeasurements(
           size,
           approxAge: row.approxAgeDraft,
           trouserLength: `${row.trouserLength}"`,
-          shirtLength: "Pending exact measurement (varies by style)",
+          shirtLength: "To confirm",
           chest: `${row.chest}"`,
           shoulder: `${row.shoulder}"`,
           armhole: `${row.armhole}"`,
           sleeves: `${row.sleeves}"`,
           isConfirmed: false,
-          note: "Draft from AMIJAN standard chart — confirm exact shirt length and fit before shipping.",
         }
       : {
           size,
-          approxAge: "Pending confirmation",
-          trouserLength: "Pending confirmation",
-          shirtLength: "Pending confirmation",
-          chest: "Pending confirmation",
-          shoulder: "Pending confirmation",
-          armhole: "Pending confirmation",
-          sleeves: "Pending confirmation",
+          approxAge: "To confirm",
+          trouserLength: "To confirm",
+          shirtLength: "To confirm",
+          chest: "To confirm",
+          shoulder: "To confirm",
+          armhole: "To confirm",
+          sleeves: "To confirm",
           isConfirmed: false,
-          note: `Size ${size} is not listed on the standard 20–34 chart — add confirmed measurements once provided by the store owner.`,
         };
 
     return {

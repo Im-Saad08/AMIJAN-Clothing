@@ -1,27 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { DraftNote } from "@/components/DraftNote";
 import { PageHeader } from "@/components/PageHeader";
 
-const CRAFT_PILLARS = [
-  {
-    title: "Thoughtful fabric selection",
-    desc: "We work with soft, comfortable Khaddar suited for children’s skin, ensuring warmth without stiffness.",
-  },
-  {
-    title: "Home-stitched precision",
-    desc: "Each outfit is cut and stitched in small batches at home, with clean inner seams, reinforced plackets, and gentle gathers.",
-  },
-  {
-    title: "Refined finishing touches",
-    desc: "From scalloped crochet lace and mirror-work borders to fabric-covered buttons and contrast piping, every detail is balanced.",
-  },
-];
+export const metadata: Metadata = { title: "How we make them" };
 
-const DETAILS = [
-  "Scalloped lace trims along hems, sleeves, and side slits",
-  "Soft gathered yokes, ruffled collars, and collared cropped jackets",
-  "Easy-wear elasticated trousers tailored to match each shirt",
+const CRAFT_PILLARS = [
+  { title: "Soft Khaddar", desc: "Warm without stiffness." },
+  { title: "Stitched at home", desc: "Small batches with clean inner seams." },
+  { title: "Neat finishing", desc: "Crochet lace, mirror-work and piping." },
 ];
 
 const PHOTOS = [
@@ -38,16 +26,11 @@ const PHOTOS = [
 export default function CraftsmanshipPage() {
   return (
     <>
-      <PageHeader title="Every stitch, made with care">
-        <p>
-          Behind every AMIJAN dress is patience, neat tailoring, and attention to the small
-          details that make a child’s outfit feel special.
-        </p>
-      </PageHeader>
+      <PageHeader title="How we make them" />
 
       <div className="grid grid-cols-2 gap-0.5 sm:gap-1">
         {PHOTOS.map((photo) => (
-          <div key={photo.src} className="relative aspect-[3/4] bg-plum-100 lg:aspect-square">
+          <div key={photo.src} className="relative aspect-[3/4] bg-peach lg:aspect-square">
             <Image
               src={photo.src}
               alt={photo.alt}
@@ -60,38 +43,20 @@ export default function CraftsmanshipPage() {
         ))}
       </div>
 
-      <section className="gutter grid gap-10 py-16 md:grid-cols-3 lg:gap-16 lg:py-24">
+      <section className="gutter grid gap-8 py-14 md:grid-cols-3 lg:gap-16 lg:py-20">
         {CRAFT_PILLARS.map((item) => (
           <div key={item.title}>
-            <h2 className="font-display text-2xl text-plum-800">{item.title}</h2>
-            <p className="mt-3 max-w-[42ch] leading-relaxed text-muted">{item.desc}</p>
+            <h2 className="font-display text-2xl text-orange-deep lg:text-3xl">{item.title}</h2>
+            <p className="mt-2 text-lg text-muted">{item.desc}</p>
           </div>
         ))}
       </section>
 
-      <section className="on-plum gutter bg-plum-800 py-16 text-white lg:py-24">
-        <h2 className="max-w-[18ch] font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
-          What to look for in our current outfits
-        </h2>
-        <ul className="mt-8 max-w-3xl">
-          {DETAILS.map((detail) => (
-            <li key={detail} className="border-t border-plum-600 py-4 text-lg leading-relaxed">
-              {detail}
-            </li>
-          ))}
-        </ul>
-        <Link href="/shop" className="btn btn-light mt-6">
-          Shop all outfits
+      <div className="gutter flex flex-wrap items-center gap-x-8 gap-y-6 pb-20">
+        <Link href="/shop" className="btn btn-primary">
+          Shop outfits
         </Link>
-      </section>
-
-      <div className="gutter py-12">
-        <div className="max-w-3xl">
-          <DraftNote>
-            This page is ready for authentic AMIJAN cutting, sewing, and finishing
-            photographs once supplied by the store owner. No stock imagery is used.
-          </DraftNote>
-        </div>
+        <DraftNote>Our own sewing photos will go here.</DraftNote>
       </div>
     </>
   );

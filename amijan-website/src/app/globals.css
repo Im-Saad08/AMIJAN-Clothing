@@ -2,27 +2,28 @@
 
 /* ---------------------------------------------------------------------------
    AMIJAN design tokens
-   Plum is the brand colour. Every neutral is tinted from it, and marigold (the
-   "J" in the logo) is the only other hue. Change the brand here, not in pages.
+   Orange  the brand and every main action
+   Yellow  custom stitching, wherever it is offered
+   Peach   quiet surfaces: footer, panels, empty photo frames
+   All three are light colours, so text on them is always ink, never white.
+   Tailwind's own palette is switched off to keep stray colours out.
 --------------------------------------------------------------------------- */
 @theme {
-  --color-plum-50: #f9f6fc;
-  --color-plum-100: #efe7f7;
-  --color-plum-200: #dfd0ee;
-  --color-plum-300: #c5acde;
-  --color-plum-400: #a37fc6;
-  --color-plum-500: #8458ae;
-  --color-plum-600: #6b3e99;
-  --color-plum-700: #55297f;
-  --color-plum-800: #411e63;
-  --color-plum-900: #2f1549;
-  --color-plum-950: #1f0c33;
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
 
-  --color-ink: #24182f;
-  --color-muted: #645672;
-  --color-line: #e5dbef;
-  --color-marigold: #f0b23c;
-  --color-berry: #9b1c4c;
+  --color-orange: #fc9030;
+  --color-orange-deep: #b6460b; /* orange dark enough to read on white */
+  --color-yellow: #ffcf5e;
+  --color-peach: #fed7ba;
+  --color-peach-soft: #fff1e5;
+
+  --color-ink: #3c1f12;
+  --color-muted: #755140;
+  --color-line: #f2dbc9;
+  --color-edge: #bc754c; /* outlines of fields and buttons, 3:1 on white */
+  --color-berry: #9b1c4c; /* sold out and errors */
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -34,7 +35,9 @@
 
 @layer base {
   html {
-    scrollbar-color: var(--color-plum-300) transparent;
+    /* Keeps whatever has focus clear of the sticky header and buying bar */
+    scroll-padding-block: 6rem 5.5rem;
+    scrollbar-color: var(--color-edge) transparent;
   }
 
   body {
@@ -54,13 +57,13 @@
   }
 
   ::selection {
-    background-color: var(--color-plum-200);
-    color: var(--color-plum-950);
+    background-color: var(--color-yellow);
+    color: var(--color-ink);
   }
 
   input,
   textarea {
-    caret-color: var(--color-plum-600);
+    caret-color: var(--color-orange-deep);
   }
 
   ::placeholder {
@@ -74,7 +77,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-plum-600);
+    outline: 2px solid var(--color-orange-deep);
     outline-offset: 3px;
   }
 
@@ -85,11 +88,13 @@
   }
 }
 
+/* Colour changes and fades still give feedback; nothing slides, grows or turns. */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
   ::after {
-    transition-duration: 1ms !important;
+    transition-property:
+      color, background-color, border-color, text-decoration-color, opacity !important;
   }
 }
 
@@ -131,42 +136,52 @@
 }
 
 @utility btn-primary {
-  background-color: var(--color-plum-700);
-  color: #fff;
+  background-color: var(--color-orange);
+  color: var(--color-ink);
 
   &:hover {
-    background-color: var(--color-plum-900);
+    background-color: var(--color-yellow);
   }
 }
 
 @utility btn-outline {
-  border: 1px solid var(--color-plum-300);
+  border: 1px solid var(--color-edge);
   background-color: #fff;
-  color: var(--color-plum-800);
+  color: var(--color-ink);
 
   &:hover {
-    border-color: var(--color-plum-700);
-    background-color: var(--color-plum-50);
+    border-color: var(--color-ink);
+    background-color: var(--color-peach-soft);
   }
 }
 
-@utility btn-light {
-  background-color: #fff;
-  color: var(--color-plum-800);
+/* The main action where the surface itself is orange, yellow or peach */
+@utility btn-dark {
+  background-color: var(--color-ink);
+  color: #fff;
 
   &:hover {
-    background-color: var(--color-plum-200);
+    background-color: #fff;
+    color: var(--color-ink);
   }
 }
 
+/* The invisible ::after makes a line of text as easy to tap as a button. */
 @utility text-link {
-  color: var(--color-plum-700);
+  position: relative;
+  color: var(--color-orange-deep);
   font-weight: 600;
   text-decoration-line: underline;
-  text-decoration-color: var(--color-plum-300);
+  text-decoration-color: var(--color-orange);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
   transition: text-decoration-color 200ms;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.25rem;
+  }
 
   &:hover {
     text-decoration-color: currentColor;
@@ -177,7 +192,7 @@
 @utility field {
   width: 100%;
   min-height: 2.875rem;
-  border: 1px solid var(--color-plum-300);
+  border: 1px solid var(--color-edge);
   border-radius: 0.625rem;
   background-color: #fff;
   padding: 0.625rem 0.875rem;
@@ -185,7 +200,7 @@
   color: var(--color-ink);
 
   &:focus-visible {
-    border-color: var(--color-plum-600);
+    border-color: var(--color-orange-deep);
     outline-offset: 0;
   }
 
@@ -201,7 +216,7 @@
   min-width: 2.75rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--color-plum-300);
+  border: 1px solid var(--color-edge);
   border-radius: 999px;
   background-color: #fff;
   padding-inline: 1rem;
@@ -214,13 +229,15 @@
     color 200ms;
 
   &:hover:not(:disabled) {
-    border-color: var(--color-plum-700);
+    border-color: var(--color-ink);
+    background-color: var(--color-peach-soft);
   }
 
-  &[aria-pressed="true"] {
-    border-color: var(--color-plum-700);
-    background-color: var(--color-plum-700);
-    color: #fff;
+  &[aria-pressed="true"],
+  &[aria-pressed="true"]:hover {
+    border-color: var(--color-ink);
+    background-color: var(--color-orange);
+    font-weight: 600;
   }
 
   &:disabled {
@@ -235,7 +252,7 @@
 @utility choice-select {
   appearance: none;
   padding-right: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355297f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b6460b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-position: right 0.875rem center;
   background-repeat: no-repeat;
   background-size: 1rem;
@@ -271,11 +288,12 @@
 .photo-link:focus-visible {
   outline: 3px solid #fff;
   outline-offset: -7px;
-  box-shadow: inset 0 0 0 4px var(--color-plum-700);
+  box-shadow: inset 0 0 0 4px var(--color-ink);
 }
 
-.on-plum :focus-visible {
-  outline-color: #fff;
+/* Deep orange disappears on the brand colours, so focus turns to ink there. */
+.on-brand :focus-visible {
+  outline-color: var(--color-ink);
 }
 
 /* --- Overlays (native <dialog>) ----------------------------------------- */
@@ -287,7 +305,7 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgb(31 12 51 / 0.55);
+  background-color: rgb(60 31 18 / 0.55);
 }
 
 @media (prefers-reduced-motion: no-preference) {

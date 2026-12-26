@@ -28,9 +28,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHeader title="Contact us">
-        <p>Have a question about sizing, Khaddar stock, or placing an order? Reach out to us directly.</p>
-      </PageHeader>
+      <PageHeader title="Contact" />
 
       <div className="gutter grid gap-12 pb-20 lg:grid-cols-[3fr_2fr] lg:gap-20">
         <form onSubmit={handleSubmit} className="max-w-2xl space-y-5">
@@ -58,7 +56,7 @@ export default function ContactPage() {
               required
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Ask about an outfit, a size, or an order"
+              placeholder="An outfit, a size or an order"
               className="field"
             />
           </div>
@@ -66,15 +64,10 @@ export default function ContactPage() {
             <MessageCircle className="size-[1.125rem]" aria-hidden />
             Send on WhatsApp
           </button>
-          <p className="text-sm text-muted">
-            {SITE_CONFIG.whatsappNumber === "123456789"
-              ? `Opens a pre-filled WhatsApp message to our placeholder number (${SITE_CONFIG.whatsappNumber}).`
-              : "Opens a pre-filled WhatsApp message directly with AMIJAN."}
-          </p>
         </form>
 
         <div>
-          <h2 className="font-display text-2xl text-plum-800">Store details</h2>
+          <h2 className="font-display text-2xl text-orange-deep">AMIJAN</h2>
           <dl className="mt-4 border-t border-line">
             <DetailRow label="Location">{SITE_CONFIG.location}</DetailRow>
             <DetailRow label="WhatsApp">
@@ -85,21 +78,17 @@ export default function ContactPage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-link"
+                className="text-link inline-block"
               >
                 {SITE_CONFIG.displayPhone}
               </a>
             </DetailRow>
             <DetailRow label="Email">{SITE_CONFIG.email}</DetailRow>
-            {SOCIALS.map(({ label, url }) => (
+            {SOCIALS.filter(({ url }) => url).map(({ label, url }) => (
               <DetailRow key={label} label={label}>
-                {url ? (
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="text-link">
-                    Visit our page
-                  </a>
-                ) : (
-                  "Page pending"
-                )}
+                <a href={url} target="_blank" rel="noopener noreferrer" className="text-link">
+                  Visit our page
+                </a>
               </DetailRow>
             ))}
           </dl>

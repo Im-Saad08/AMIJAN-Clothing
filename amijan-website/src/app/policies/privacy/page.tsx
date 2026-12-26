@@ -1,20 +1,19 @@
+import type { Metadata } from "next";
 import { PolicyPage, PolicySection } from "@/components/PolicyPage";
+
+export const metadata: Metadata = { title: "Privacy" };
 
 export default function PrivacyPolicyPage() {
   return (
-    <PolicyPage title="Privacy policy">
-      <PolicySection title="Local browser storage">
+    <PolicyPage title="Privacy">
+      <PolicySection title="On this site">
         <p>
-          This prototype stores your shopping bag and wishlist locally in your browser (
-          <code>localStorage</code>) for convenience. No personal data is transmitted to a
-          backend database from this storefront.
+          Your bag and wishlist are saved only in your browser. This site sends no personal
+          data to a database.
         </p>
       </PolicySection>
-      <PolicySection title="WhatsApp inquiries and orders">
-        <p>
-          When you choose to place an order or send an inquiry via WhatsApp, your message and
-          any delivery details you enter are shared directly with AMIJAN via WhatsApp.
-        </p>
+      <PolicySection title="On WhatsApp">
+        <p>Messages and delivery details you send go directly to AMIJAN on WhatsApp.</p>
       </PolicySection>
     </PolicyPage>
   );

@@ -88,12 +88,12 @@ export function CartDrawer() {
     <Overlay open={isCartOpen} onClose={close} label="Shopping bag" placement="right">
       <div className="flex h-full flex-col">
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-5">
-          <h2 className="font-display text-2xl text-plum-800">Your bag</h2>
+          <h2 className="font-display text-2xl text-orange-deep">Your bag</h2>
           <button
             type="button"
             onClick={close}
             aria-label="Close shopping bag"
-            className="-mr-2.5 grid size-11 place-items-center rounded-full transition-colors hover:bg-plum-100"
+            className="-mr-2.5 grid size-11 place-items-center rounded-full transition-colors hover:bg-peach"
           >
             <X className="size-6" aria-hidden />
           </button>
@@ -101,12 +101,9 @@ export function CartDrawer() {
 
         {detailedItems.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-8 pb-16 text-center">
-            <p className="font-display text-3xl text-plum-800">Your bag is empty</p>
-            <p className="mt-3 leading-relaxed text-muted">
-              Explore our home-stitched Khaddar outfits for little girls.
-            </p>
+            <p className="font-display text-3xl text-orange-deep">Your bag is empty</p>
             <Link href="/shop" onClick={close} className="btn btn-primary mt-7">
-              Shop all outfits
+              Shop outfits
             </Link>
           </div>
         ) : (
@@ -123,7 +120,7 @@ export function CartDrawer() {
                       onClick={close}
                       tabIndex={-1}
                       aria-hidden
-                      className="relative block h-32 w-24 shrink-0 bg-plum-100"
+                      className="relative block h-32 w-24 shrink-0 bg-peach"
                     >
                       <Image
                         src={product.images[0]}
@@ -143,7 +140,7 @@ export function CartDrawer() {
                       </Link>
                       {quantity === 0 ? (
                         <p className="mt-1 text-sm font-semibold text-berry">
-                          Sold out in size {size}. Not included in your order.
+                          Sold out. Not in your order.
                         </p>
                       ) : (
                         <p className="mt-1 text-sm text-muted">
@@ -159,7 +156,7 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => updateCartQty(product.id, size, quantity - 1)}
                               aria-label={`Decrease quantity of ${product.name}`}
-                              className="grid size-11 place-items-center rounded-full transition-colors hover:bg-plum-100"
+                              className="grid size-11 place-items-center rounded-full transition-colors hover:bg-peach"
                             >
                               <Minus className="size-4" aria-hidden />
                             </button>
@@ -171,7 +168,7 @@ export function CartDrawer() {
                               disabled={quantity >= product.quantityInStock}
                               onClick={() => updateCartQty(product.id, size, quantity + 1)}
                               aria-label={`Increase quantity of ${product.name}`}
-                              className="grid size-11 place-items-center rounded-full transition-colors hover:bg-plum-100 disabled:bg-transparent disabled:opacity-35"
+                              className="grid size-11 place-items-center rounded-full transition-colors hover:bg-peach disabled:bg-transparent disabled:opacity-35"
                             >
                               <Plus className="size-4" aria-hidden />
                             </button>
@@ -189,7 +186,7 @@ export function CartDrawer() {
                         type="button"
                         onClick={() => removeFromCart(product.id, size)}
                         aria-label={`Remove ${product.name}`}
-                        className="-mb-2 flex min-h-9 w-fit items-center text-sm text-muted underline underline-offset-4 hover:text-berry"
+                        className="-mb-3 flex min-h-11 w-fit items-center text-sm text-muted underline underline-offset-4 hover:text-berry"
                       >
                         Remove
                       </button>
@@ -202,8 +199,7 @@ export function CartDrawer() {
                 <>
                   <fieldset className="space-y-2.5 py-5">
                     <legend className="mb-3 float-left w-full font-semibold">
-                      Delivery details{" "}
-                      <span className="font-normal text-muted">(optional)</span>
+                      Delivery <span className="font-normal text-muted">(optional)</span>
                     </legend>
                     <input
                       type="text"
@@ -235,20 +231,20 @@ export function CartDrawer() {
                   </fieldset>
 
                   {SITE_CONFIG.mysteryGift.enabled && (
-                    <p className="flex items-start gap-3 pb-6 text-sm leading-relaxed text-muted">
+                    <p className="flex items-center gap-3 pb-6 text-sm text-muted">
                       <Gift
-                        className="mt-0.5 size-5 shrink-0 text-plum-600"
+                        className="size-5 shrink-0 text-orange-deep"
                         strokeWidth={1.75}
                         aria-hidden
                       />
-                      {SITE_CONFIG.mysteryGift.cartNote}
+                      {SITE_CONFIG.mysteryGift.note}
                     </p>
                   )}
                 </>
               )}
             </div>
 
-            <div className="shrink-0 space-y-3 border-t border-line bg-plum-50 px-5 py-4">
+            <div className="shrink-0 space-y-3 border-t border-line bg-peach-soft px-5 py-4">
               {orderItems.length > 0 ? (
                 <>
                   <dl className="space-y-1.5 text-[0.9375rem] tabular-nums">
@@ -257,7 +253,7 @@ export function CartDrawer() {
                       <dd>{formatPkr(subtotal)}</dd>
                     </div>
                     <div className="flex justify-between text-muted">
-                      <dt>Shipping (draft estimate)</dt>
+                      <dt>Shipping</dt>
                       <dd>{shippingCost === 0 ? "Free" : formatPkr(shippingCost)}</dd>
                     </div>
                     <div className="flex justify-between text-lg font-semibold">
@@ -277,9 +273,7 @@ export function CartDrawer() {
                     Order on WhatsApp
                   </a>
                   {SITE_CONFIG.shipping.codEnabled && (
-                    <p className="text-center text-sm text-muted">
-                      Cash on delivery across Pakistan
-                    </p>
+                    <p className="text-center text-sm text-muted">Cash on delivery</p>
                   )}
                 </>
               ) : (
@@ -294,25 +288,24 @@ export function CartDrawer() {
               {orderSent && (
                 <p role="status" className="flex items-start gap-2 text-sm leading-relaxed">
                   <CheckCircle2
-                    className="mt-0.5 size-[1.125rem] shrink-0 text-plum-700"
+                    className="mt-0.5 size-[1.125rem] shrink-0 text-orange-deep"
                     aria-hidden
                   />
                   <span>
-                    WhatsApp is opening with your order. Tap <strong>Send</strong> in the
-                    chat to confirm it with AMIJAN.
+                    Now tap <strong>Send</strong> in WhatsApp to confirm.
                   </span>
                 </p>
               )}
 
               <div className="flex items-center justify-between text-sm text-muted">
-                <span>Prices and shipping are drafts.</span>
+                <span>Draft prices and shipping</span>
                 <button
                   type="button"
                   onClick={() => {
                     clearCart();
                     setOrderSent(false);
                   }}
-                  className="min-h-9 underline underline-offset-4 hover:text-berry"
+                  className="min-h-11 underline underline-offset-4 hover:text-berry"
                 >
                   Clear bag
                 </button>

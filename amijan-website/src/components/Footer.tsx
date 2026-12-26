@@ -15,7 +15,7 @@ const COLUMNS = [
       { href: "/shop", label: "All outfits" },
       { href: "/new-arrivals", label: "New arrivals" },
       { href: "/collections", label: "Collections" },
-      { href: "/customize", label: "Customize an outfit" },
+      { href: "/customize", label: "Customize" },
       { href: "/wishlist", label: "Wishlist" },
     ],
   },
@@ -24,17 +24,17 @@ const COLUMNS = [
     links: [
       { href: "/size-guide", label: "Size guide" },
       { href: "/faq", label: "Questions" },
-      { href: "/policies/shipping", label: "Shipping and delivery" },
-      { href: "/policies/returns", label: "Returns and exchange" },
-      { href: "/contact", label: "Contact us" },
+      { href: "/policies/shipping", label: "Shipping" },
+      { href: "/policies/returns", label: "Returns" },
+      { href: "/contact", label: "Contact" },
     ],
   },
   {
     title: "AMIJAN",
     links: [
-      { href: "/about", label: "About us" },
-      { href: "/craftsmanship", label: "Our craftsmanship" },
-      { href: "/policies/privacy", label: "Privacy policy" },
+      { href: "/about", label: "About" },
+      { href: "/craftsmanship", label: "How we make them" },
+      { href: "/policies/privacy", label: "Privacy" },
     ],
   },
 ];
@@ -52,16 +52,12 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-plum-100 text-plum-950">
+    <footer className="on-brand bg-peach text-ink">
       <div className="gutter grid gap-12 py-14 lg:grid-cols-[1.3fr_2fr] lg:gap-20 lg:py-20">
         <div className="space-y-7">
           <Link href="/" aria-label="AMIJAN home" className="inline-block">
             <Logo className="h-16" />
           </Link>
-          <p className="max-w-[18ch] font-display text-2xl leading-snug text-plum-700">
-            {SITE_CONFIG.tagline}
-          </p>
-
           <div>
             <a
               href={buildWhatsAppUrl(
@@ -70,14 +66,14 @@ export function Footer() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-light"
+              className="btn btn-dark"
             >
               <MessageCircle className="size-[1.125rem]" aria-hidden />
               WhatsApp {SITE_CONFIG.whatsappNumber}
             </a>
             {SITE_CONFIG.whatsappNumber === "123456789" && (
               <p className="mt-2.5 text-sm text-muted">
-                Placeholder number, to be replaced before launch.
+                Placeholder number until launch.
               </p>
             )}
           </div>
@@ -90,7 +86,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="AMIJAN on Instagram"
-                  className="grid size-11 place-items-center rounded-full bg-white text-plum-700 transition-colors hover:bg-plum-700 hover:text-white"
+                  className="grid size-11 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-orange"
                 >
                   <InstagramIcon />
                 </a>
@@ -101,7 +97,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="AMIJAN on Facebook"
-                  className="grid size-11 place-items-center rounded-full bg-white text-plum-700 transition-colors hover:bg-plum-700 hover:text-white"
+                  className="grid size-11 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-orange"
                 >
                   <FacebookIcon />
                 </a>
@@ -114,13 +110,13 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
             {COLUMNS.map((column) => (
               <nav key={column.title} aria-label={column.title}>
-                <h2 className="font-display text-lg text-plum-800">{column.title}</h2>
+                <h2 className="font-display text-lg">{column.title}</h2>
                 <ul className="mt-3">
                   {column.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="inline-flex min-h-10 items-center text-[0.9375rem] underline decoration-transparent underline-offset-4 transition-colors hover:text-plum-700 hover:decoration-plum-400"
+                        className="inline-flex min-h-11 items-center text-[0.9375rem] underline decoration-transparent underline-offset-4 transition-colors hover:decoration-ink"
                       >
                         {link.label}
                       </Link>
@@ -133,12 +129,12 @@ export function Footer() {
 
           <div className="max-w-md">
             <label htmlFor="newsletter-email" className="text-[0.9375rem] font-semibold">
-              Hear about new arrivals (preview)
+              New arrivals by email (preview)
             </label>
             {subscribed ? (
               <p role="status" className="mt-3 flex items-center gap-2 text-[0.9375rem]">
-                <Check className="size-5 text-plum-700" aria-hidden />
-                Thank you! Demo sign-up recorded locally.
+                <Check className="size-5" aria-hidden />
+                Thank you! (Preview only, nothing was sent.)
               </p>
             ) : (
               <form onSubmit={handleNewsletter} className="mt-3 flex gap-2">
@@ -161,9 +157,9 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="gutter flex flex-col gap-1 border-t border-plum-300/60 py-5 text-sm text-muted sm:flex-row sm:justify-between">
-        <p>© 2026 AMIJAN. All rights reserved.</p>
-        <p>Handmade and home-stitched in {SITE_CONFIG.location}</p>
+      <div className="gutter flex flex-col gap-1 border-t border-ink/15 py-5 text-sm text-muted sm:flex-row sm:justify-between">
+        <p>© 2026 AMIJAN</p>
+        <p>{SITE_CONFIG.location}</p>
       </div>
     </footer>
   );

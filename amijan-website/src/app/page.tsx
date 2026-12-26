@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Gift } from "lucide-react";
-import { PRODUCTS, pickInStock } from "@/data/products";
+import { pickInStock } from "@/data/products";
 import { COLLECTIONS, HOMEPAGE, SITE_CONFIG } from "@/data/site-config";
 import { CollectionTile } from "@/components/CollectionTile";
 import { ProductTile } from "@/components/ProductTile";
@@ -15,24 +14,24 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Photographs lead on phones; on wide screens the plum field stands beside them. */}
-      <section className="on-plum grid bg-plum-700 text-white lg:h-[clamp(34rem,calc(100svh-7rem),50rem)] lg:grid-cols-[2fr_3fr]">
+      {/* Photographs lead on phones; on wide screens the orange field stands beside them. */}
+      <section className="on-brand grid bg-orange text-ink lg:h-[clamp(34rem,calc(100svh-7rem),50rem)] lg:grid-cols-[minmax(22rem,1fr)_2fr]">
         <div className="order-2 flex flex-col justify-center px-4 pt-8 pb-10 sm:px-6 sm:py-14 lg:order-1 lg:px-10">
-          <h1 className="font-display text-[clamp(2.5rem,5vw,5.25rem)] leading-[1.02] tracking-[-0.01em]">
+          <h1 className="font-display text-[clamp(2.5rem,4.6vw,5rem)] leading-[1.02] tracking-[-0.01em]">
             {SITE_CONFIG.heroHeading}
           </h1>
-          <p className="mt-5 max-w-[42ch] text-base leading-relaxed text-plum-100 lg:text-lg">
+          <p className="mt-5 max-w-[24ch] text-lg leading-snug lg:text-xl">
             {SITE_CONFIG.heroSubheading}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <Link href="/shop" className="btn btn-light">
-              Shop the collection
+            <Link href="/shop" className="btn btn-dark">
+              Shop outfits
             </Link>
             <Link
               href="/customize"
-              className="inline-flex min-h-11 items-center font-semibold underline decoration-plum-300 underline-offset-[0.35em] transition-colors hover:decoration-white"
+              className="inline-flex min-h-11 items-center font-semibold underline decoration-ink/40 underline-offset-[0.35em] transition-colors hover:decoration-ink"
             >
-              Customize an outfit
+              Customize
             </Link>
           </div>
         </div>
@@ -49,7 +48,7 @@ export default function HomePage() {
                 src={product.images[0]}
                 alt={product.colorDetails}
                 fill
-                sizes="(min-width: 1024px) 42vw, 60vw"
+                sizes="(min-width: 1024px) 40vw, 60vw"
                 loading="eager"
                 fetchPriority={index === 0 ? "high" : undefined}
                 className={`hero-photo object-cover object-[50%_30%] ${
@@ -65,12 +64,12 @@ export default function HomePage() {
         <div className="gutter flex items-end justify-between gap-6 pt-16 pb-7 lg:pt-24 lg:pb-9">
           <h2
             id="featured-heading"
-            className="font-display text-3xl leading-tight text-plum-800 sm:text-4xl lg:text-5xl"
+            className="font-display text-3xl leading-tight text-orange-deep sm:text-4xl lg:text-5xl"
           >
-            Our current outfits
+            Our outfits
           </h2>
           <Link href="/shop" className="text-link shrink-0 pb-1 text-[0.9375rem]">
-            View all {PRODUCTS.length}
+            View all
           </Link>
         </div>
 
@@ -105,18 +104,15 @@ export default function HomePage() {
       </section>
 
       <section className="gutter py-20 text-center lg:py-32">
-        <h2 className="mx-auto max-w-[16ch] font-display text-4xl leading-[1.1] text-plum-700 sm:text-5xl lg:text-7xl">
+        <h2 className="mx-auto max-w-[16ch] font-display text-4xl leading-[1.1] text-orange-deep sm:text-5xl lg:text-7xl">
           {SITE_CONFIG.tagline}
         </h2>
-        <p className="mx-auto mt-7 max-w-[60ch] text-base leading-relaxed text-muted lg:text-lg">
-          {SITE_CONFIG.aboutIntro}
-        </p>
         <Link href="/craftsmanship" className="text-link mt-7 inline-block">
-          See how each outfit is made
+          How we make them
         </Link>
       </section>
 
-      <section className="on-plum grid bg-plum-800 text-white md:grid-cols-2">
+      <section className="on-brand grid bg-yellow text-ink md:grid-cols-2">
         <div className="relative aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-[38rem]">
           <Image
             src={HOMEPAGE.customizeImage}
@@ -130,26 +126,13 @@ export default function HomePage() {
           <h2 className="max-w-[14ch] font-display text-4xl leading-[1.08] sm:text-5xl md:text-[clamp(2.5rem,4.2vw,3.75rem)]">
             Stitched to her measurements
           </h2>
-          <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-plum-100 lg:text-lg">
-            Share your girl’s size, design notes, and inspiration photos, and we will
-            stitch an outfit for her.
-          </p>
           <div className="mt-8">
-            <Link href="/customize" className="btn btn-light">
-              Customize an outfit
+            <Link href="/customize" className="btn btn-dark">
+              Customize
             </Link>
           </div>
         </div>
       </section>
-
-      {SITE_CONFIG.mysteryGift.enabled && (
-        <section className="gutter flex items-center justify-center gap-4 py-12 lg:py-16">
-          <Gift className="size-7 shrink-0 text-plum-600" strokeWidth={1.6} aria-hidden />
-          <p className="max-w-[60ch] text-base leading-relaxed lg:text-lg">
-            {SITE_CONFIG.mysteryGift.bannerText}
-          </p>
-        </section>
-      )}
     </>
   );
 }

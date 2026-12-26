@@ -46,12 +46,12 @@ export function QuickViewModal() {
             type="button"
             onClick={close}
             aria-label="Close quick view"
-            className="absolute top-3 right-3 z-10 grid size-11 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-plum-100"
+            className="absolute top-3 right-3 z-10 grid size-11 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-peach"
           >
             <X className="size-5" aria-hidden />
           </button>
 
-          <div className="relative aspect-[3/4] bg-plum-100 md:aspect-auto md:min-h-[34rem]">
+          <div className="relative aspect-[3/4] bg-peach md:aspect-auto md:min-h-[34rem]">
             <Image
               src={product.images[0]}
               alt={product.colorDetails}
@@ -61,9 +61,9 @@ export function QuickViewModal() {
             />
           </div>
 
-          <div className="flex flex-col gap-5 p-5 md:p-8">
+          <div className="flex flex-col justify-center gap-6 p-5 md:p-8">
             <div className="md:pr-10">
-              <h2 className="font-display text-2xl leading-tight text-plum-800 lg:text-3xl">
+              <h2 className="font-display text-2xl leading-tight text-orange-deep lg:text-3xl">
                 {product.name}
               </h2>
               <p className="mt-2 flex flex-wrap items-baseline gap-x-3 text-lg font-semibold tabular-nums">
@@ -75,13 +75,12 @@ export function QuickViewModal() {
               </p>
             </div>
 
-            <p className="text-[0.9375rem] leading-relaxed">{product.description}</p>
-
             <div className="space-y-3">
               <SizePicker
                 product={product}
                 value={selectedSize}
                 onChange={setSelectedSize}
+                onLeave={close}
               />
               <ItemMeasurementsCard
                 measurements={product.measurements}
@@ -90,7 +89,7 @@ export function QuickViewModal() {
               />
             </div>
 
-            <div className="mt-auto space-y-2.5">
+            <div className="space-y-2.5">
               {product.inStock ? (
                 <button
                   type="button"
@@ -105,7 +104,7 @@ export function QuickViewModal() {
                 </button>
               ) : (
                 <Link href="/customize" onClick={close} className="btn btn-primary w-full">
-                  Request a custom stitch
+                  Custom stitch
                 </Link>
               )}
               <a
@@ -119,7 +118,7 @@ export function QuickViewModal() {
               </a>
               <p className="pt-2 text-center text-[0.9375rem]">
                 <Link href={`/products/${product.slug}`} onClick={close} className="text-link">
-                  See all photos and details
+                  See details
                 </Link>
               </p>
             </div>

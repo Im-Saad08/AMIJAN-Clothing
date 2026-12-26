@@ -13,6 +13,11 @@ import { ProductGrid } from "@/components/ProductGrid";
 import { SizeGuideTable } from "@/components/SizeGuideTable";
 import { SizePicker } from "@/components/SizePicker";
 
+const DISCLOSURE =
+  "flex min-h-12 list-none items-center justify-between gap-4 font-semibold transition-colors hover:text-orange-deep [&::-webkit-details-marker]:hidden";
+const DISCLOSURE_ICON =
+  "size-5 text-orange-deep transition-[rotate] duration-200 group-open:rotate-180";
+
 interface ProductDetailClientProps {
   product: Product;
   relatedProducts: Product[];
@@ -67,7 +72,7 @@ export function ProductDetailClient({
           {product.images.map((src, index) => (
             <div
               key={src}
-              className={`relative aspect-[3/4] shrink-0 snap-start bg-plum-100 md:w-auto ${
+              className={`relative aspect-[3/4] shrink-0 snap-start bg-peach md:w-auto ${
                 product.images.length > 1 ? "w-[88%]" : "w-full"
               } ${threePhotos && index === 0 ? "md:row-span-2" : ""}`}
             >
@@ -91,9 +96,9 @@ export function ProductDetailClient({
         <div className="gutter pt-6 pb-12 lg:row-span-2 lg:px-10 lg:pt-10">
           <div className="lg:sticky lg:top-24">
             <nav aria-label="Breadcrumb" className="text-sm text-muted">
-              <ol className="flex gap-2">
+              <ol className="-my-3 flex items-center gap-2">
                 <li>
-                  <Link href="/shop" className="underline-offset-4 hover:underline">
+                  <Link href="/shop" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
                     Shop
                   </Link>
                 </li>
@@ -101,7 +106,7 @@ export function ProductDetailClient({
                 <li>
                   <Link
                     href={`/collections/${product.occasion}`}
-                    className="capitalize underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 items-center capitalize underline-offset-4 hover:underline"
                   >
                     {product.occasion}
                   </Link>
@@ -109,7 +114,7 @@ export function ProductDetailClient({
               </ol>
             </nav>
 
-            <h1 className="mt-3 font-display text-3xl leading-[1.12] text-plum-800 lg:text-[2.5rem]">
+            <h1 className="mt-3 font-display text-3xl leading-[1.12] text-orange-deep lg:text-[2.5rem]">
               {product.name}
             </h1>
             <p className="mt-3 flex flex-wrap items-baseline gap-x-3 text-xl font-semibold tabular-nums">
@@ -125,11 +130,11 @@ export function ProductDetailClient({
                 <h2 className="font-semibold">
                   Size
                   {product.isPlaceholderSize && (
-                    <span className="font-normal text-muted"> (confirm with store)</span>
+                    <span className="font-normal text-muted"> (to confirm)</span>
                   )}
                 </h2>
                 <a href="#item-measurements" className="text-link text-sm">
-                  All measurements
+                  Measurements
                 </a>
               </div>
               <SizePicker
@@ -146,7 +151,7 @@ export function ProductDetailClient({
 
             <div ref={actionsRef} className="mt-7 space-y-2.5">
               {product.inStock && product.quantityInStock === 1 && (
-                <p className="text-sm font-semibold text-plum-700">One piece ready to send</p>
+                <p className="text-sm font-semibold">Only one piece</p>
               )}
               <div className="flex gap-2.5">
                 {product.inStock ? (
@@ -160,7 +165,7 @@ export function ProductDetailClient({
                   </button>
                 ) : (
                   <Link href="/customize" className="btn btn-primary flex-1">
-                    Request a custom stitch
+                    Custom stitch
                   </Link>
                 )}
                 <button
@@ -185,55 +190,45 @@ export function ProductDetailClient({
                 <MessageCircle className="size-[1.125rem]" aria-hidden />
                 {product.inStock ? "Order on WhatsApp" : "Ask on WhatsApp"}
               </a>
-              {whatsappNumber === "123456789" && (
-                <p className="text-sm text-muted">
-                  WhatsApp uses a placeholder number until launch.
-                </p>
-              )}
-              {product.inStock && (
-                <p className="pt-1 text-sm">
-                  Need another size?{" "}
-                  <Link href="/customize" className="text-link">
-                    Request custom stitching
-                  </Link>
-                </p>
-              )}
             </div>
 
-            <p className="mt-8 max-w-[60ch] leading-relaxed">{product.description}</p>
-
-            <dl className="mt-6 border-t border-line">
+            <dl className="mt-8 border-t border-line">
               <DetailRow label="Includes">{product.pieces}</DetailRow>
               <DetailRow label="Fabric">
                 {product.fabric}, for {product.season}
               </DetailRow>
-              <DetailRow label="Making">
-                {product.stitchingType},{" "}
-                {product.craft === "hand-embroidered" ? "hand-embroidered" : "printed"}
-              </DetailRow>
-              <DetailRow label="Colour">{product.colorDetails}</DetailRow>
               <DetailRow label="Delivery">
                 {formatPkr(shipping.flatRatePkr)}, free from{" "}
-                {formatPkr(shipping.freeShippingThresholdPkr)}. {shipping.estimatedDays}.{" "}
-                <Link href="/policies/shipping" className="text-link whitespace-nowrap">
-                  Delivery policy
-                </Link>
+                {formatPkr(shipping.freeShippingThresholdPkr)}
+                <span className="block text-muted">{shipping.estimatedDays}</span>
               </DetailRow>
               {shipping.codEnabled && (
-                <DetailRow label="Payment">
-                  Cash on delivery. Orders are confirmed on WhatsApp.
-                </DetailRow>
+                <DetailRow label="Payment">Cash on delivery</DetailRow>
               )}
             </dl>
 
+            <details className="group border-b border-line">
+              <summary className={DISCLOSURE}>
+                About this outfit
+                <ChevronDown className={DISCLOSURE_ICON} aria-hidden />
+              </summary>
+              <div className="space-y-3 pb-5 text-[0.9375rem] leading-relaxed">
+                <p>{product.description}</p>
+                <p className="text-muted">
+                  {product.colorDetails}. {product.stitchingType},{" "}
+                  {product.craft === "hand-embroidered" ? "hand-embroidered" : "printed"}.
+                </p>
+              </div>
+            </details>
+
             {mysteryGift.enabled && (
-              <p className="mt-5 flex items-start gap-3 text-[0.9375rem] leading-relaxed">
+              <p className="mt-5 flex items-center gap-3 text-[0.9375rem]">
                 <Gift
-                  className="mt-0.5 size-5 shrink-0 text-plum-600"
+                  className="size-5 shrink-0 text-orange-deep"
                   strokeWidth={1.75}
                   aria-hidden
                 />
-                {mysteryGift.shortBadge}
+                {mysteryGift.note}
               </p>
             )}
           </div>
@@ -241,7 +236,7 @@ export function ProductDetailClient({
 
         <section
           id="item-measurements"
-          className="gutter scroll-mt-20 pb-16 lg:pt-14 lg:pb-20"
+          className="gutter pb-16 lg:pt-14 lg:pb-20"
         >
           <ItemMeasurementsCard
             measurements={product.measurements}
@@ -249,20 +244,17 @@ export function ProductDetailClient({
             onSelectSize={setSelectedSize}
           />
 
-          <details className="group mt-6">
-            <summary className="flex min-h-11 w-fit list-none items-center gap-2 font-semibold text-plum-700 underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
-              Compare with the full size chart
-              <ChevronDown
-                className="size-5 transition-[rotate] duration-200 group-open:rotate-180"
-                aria-hidden
-              />
+          <details className="group mt-2 border-b border-line">
+            <summary className={DISCLOSURE}>
+              Full size chart
+              <ChevronDown className={DISCLOSURE_ICON} aria-hidden />
             </summary>
-            <div className="pt-4">
+            <div className="pb-6">
               <SizeGuideTable />
             </div>
           </details>
-          <Link href="/size-guide" className="text-link mt-2 inline-block text-[0.9375rem]">
-            How to measure your child
+          <Link href="/size-guide" className="text-link mt-5 inline-block text-[0.9375rem]">
+            How to measure
           </Link>
         </section>
       </div>
@@ -271,7 +263,7 @@ export function ProductDetailClient({
         <section aria-labelledby="related-heading">
           <h2
             id="related-heading"
-            className="gutter pb-6 font-display text-3xl text-plum-800 lg:text-4xl"
+            className="gutter pb-6 font-display text-3xl text-orange-deep lg:text-4xl"
           >
             You may also like
           </h2>

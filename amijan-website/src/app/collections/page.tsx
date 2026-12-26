@@ -1,21 +1,14 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 import { COLLECTIONS } from "@/data/site-config";
 import { CollectionTile } from "@/components/CollectionTile";
 import { PageHeader } from "@/components/PageHeader";
 
+export const metadata: Metadata = { title: "Collections" };
+
 export default function CollectionsPage() {
   return (
     <>
-      <PageHeader title="Collections">
-        <p>
-          Casual and formal, summer and winter, printed and hand-embroidered. All for
-          little girls. Can’t see what you had in mind?{" "}
-          <Link href="/customize" className="text-link">
-            Customize an outfit
-          </Link>
-          .
-        </p>
-      </PageHeader>
+      <PageHeader title="Collections" />
 
       <div className="grid gap-0.5 sm:grid-cols-2 sm:gap-1 lg:grid-cols-3">
         {COLLECTIONS.map((collection) => (

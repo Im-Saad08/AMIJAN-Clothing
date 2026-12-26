@@ -99,7 +99,7 @@ export default function ShopPage() {
 
   return (
     <>
-      <PageHeader title="Shop all outfits" />
+      <PageHeader title="All outfits" />
 
       <div className="gutter space-y-4 pb-5">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -152,7 +152,7 @@ export default function ShopPage() {
         <div
           id="more-filters"
           hidden={!showMore}
-          className="rounded-xl bg-plum-50 p-4 sm:p-5"
+          className="rounded-xl bg-peach-soft p-4 sm:p-5"
         >
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <input
@@ -186,13 +186,10 @@ export default function ShopPage() {
       {filtered.length > 0 ? (
         <ProductGrid products={filtered} eagerCount={3} />
       ) : (
-        <div className="gutter bg-plum-50 py-20 text-center">
-          <h2 className="font-display text-3xl text-plum-800">
-            Nothing ready in this combination yet
+        <div className="gutter bg-peach-soft py-20 text-center">
+          <h2 className="font-display text-3xl text-orange-deep">
+            Nothing matches
           </h2>
-          <p className="mx-auto mt-3 max-w-[52ch] leading-relaxed text-muted">
-            Clear the filters to see every outfit, or ask us to stitch one in this style.
-          </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <button
               type="button"
@@ -202,7 +199,7 @@ export default function ShopPage() {
               Show all outfits
             </button>
             <Link href="/customize" className="btn btn-outline">
-              Customize an outfit
+              Customize
             </Link>
           </div>
         </div>

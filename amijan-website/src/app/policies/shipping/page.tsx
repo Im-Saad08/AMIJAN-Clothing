@@ -1,32 +1,31 @@
+import type { Metadata } from "next";
 import { formatPkr } from "@/data/products";
 import { SITE_CONFIG } from "@/data/site-config";
 import { PolicyPage, PolicySection } from "@/components/PolicyPage";
+
+export const metadata: Metadata = { title: "Shipping" };
 
 export default function ShippingPolicyPage() {
   const { shipping, location } = SITE_CONFIG;
 
   return (
-    <PolicyPage title="Shipping and delivery">
-      <PolicySection title="Service area">
+    <PolicyPage title="Shipping">
+      <PolicySection title="Where">
         <p>
-          {shipping.serviceAreas} (dispatching from {location}).
+          {shipping.serviceAreas}, sent from {location}.
         </p>
       </PolicySection>
-      <PolicySection title="Delivery charges (draft)">
+      <PolicySection title="Cost (draft)">
         <p>
-          Flat shipping rate: <strong>{formatPkr(shipping.flatRatePkr)}</strong>. Orders from{" "}
-          <strong>{formatPkr(shipping.freeShippingThresholdPkr)}</strong> qualify for free
-          delivery (subject to final approval).
+          <strong>{formatPkr(shipping.flatRatePkr)}</strong>, or free on orders from{" "}
+          <strong>{formatPkr(shipping.freeShippingThresholdPkr)}</strong>.
         </p>
       </PolicySection>
-      <PolicySection title="Estimated dispatch and delivery time">
+      <PolicySection title="Time">
         <p>{shipping.estimatedDays}</p>
       </PolicySection>
-      <PolicySection title="Order confirmation">
-        <p>
-          Currently, orders are placed and confirmed directly via WhatsApp. No online payment
-          gateway or automated courier integration is active yet.
-        </p>
+      <PolicySection title="Confirming your order">
+        <p>Orders are placed and confirmed on WhatsApp. There is no online payment yet.</p>
       </PolicySection>
     </PolicyPage>
   );

@@ -27,8 +27,8 @@ export function SearchModal() {
   return (
     <Overlay open={isSearchOpen} onClose={close} label="Search outfits" placement="top">
       <div className="mx-auto max-w-5xl px-4 pb-8 sm:px-6">
-        <div className="sticky top-0 z-10 flex items-center gap-3 border-b-2 border-plum-700 bg-white">
-          <Search className="size-5 shrink-0 text-plum-700" aria-hidden />
+        <div className="sticky top-0 z-10 flex items-center gap-3 border-b-2 border-orange bg-white">
+          <Search className="size-5 shrink-0 text-orange-deep" aria-hidden />
           <input
             type="search"
             value={query}
@@ -41,7 +41,7 @@ export function SearchModal() {
             type="button"
             onClick={close}
             aria-label="Close search"
-            className="-mr-2.5 grid size-11 shrink-0 place-items-center rounded-full transition-colors hover:bg-plum-100"
+            className="-mr-2.5 grid size-11 shrink-0 place-items-center rounded-full transition-colors hover:bg-peach"
           >
             <X className="size-6" aria-hidden />
           </button>
@@ -50,13 +50,12 @@ export function SearchModal() {
         <p role="status" className="pt-5 pb-3 text-sm text-muted">
           {q
             ? `${results.length} ${results.length === 1 ? "outfit" : "outfits"} found`
-            : "Suggested outfits"}
+            : "Suggestions"}
         </p>
 
         {results.length === 0 ? (
           <p className="py-8 leading-relaxed">
-            Nothing matches “{query}”. Try a colour such as mint or mustard, or a size such
-            as 30.
+            Nothing matches “{query}”. Try mint, mustard or 30.
           </p>
         ) : (
           <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
@@ -67,7 +66,7 @@ export function SearchModal() {
                   onClick={close}
                   className="group flex items-center gap-4 rounded-lg py-1.5"
                 >
-                  <span className="relative block h-24 w-18 shrink-0 overflow-hidden bg-plum-100">
+                  <span className="relative block h-24 w-18 shrink-0 overflow-hidden bg-peach">
                     <Image
                       src={product.images[0]}
                       alt=""

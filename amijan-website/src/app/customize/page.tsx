@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { MessageCircle, Upload, X } from "lucide-react";
+import { ChevronDown, MessageCircle, Upload, X } from "lucide-react";
 import { ALL_STANDARD_SIZES, SITE_CONFIG } from "@/data/site-config";
 import { buildWhatsAppUrl } from "@/data/products";
 import { PageHeader } from "@/components/PageHeader";
@@ -9,18 +9,21 @@ import { SizeGuideTable } from "@/components/SizeGuideTable";
 
 function ChoiceField<T extends string>({
   label,
+  labelHidden = false,
   options,
   value,
   onChange,
 }: {
   label: string;
+  /** For a group whose section heading already says the same thing. */
+  labelHidden?: boolean;
   options: { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
 }) {
   return (
     <div role="group" aria-label={label}>
-      <p className="mb-2 font-semibold">{label}</p>
+      {!labelHidden && <p className="mb-2 font-semibold">{label}</p>}
       <div className="flex flex-wrap gap-1.5">
         {options.map((option) => (
           <button
@@ -140,21 +143,16 @@ export default function CustomizePage() {
     );
   };
 
-  const sectionTitle = "font-display text-2xl text-plum-800 sm:text-3xl";
+  const sectionTitle = "font-display text-2xl text-orange-deep sm:text-3xl";
 
   return (
     <>
-      <PageHeader title="Customize an outfit">
-        <p>
-          Because AMIJAN clothes are stitched by hand at home, we can tailor a little girl’s
-          outfit to your exact measurements, fabric preference, or inspiration photos.
-        </p>
-      </PageHeader>
+      <PageHeader title="Customize an outfit" />
 
       <form onSubmit={handleSubmit} className="gutter pb-20">
         <div className="max-w-3xl space-y-14">
           <section className="space-y-5">
-            <h2 className={sectionTitle}>You and your child</h2>
+            <h2 className={sectionTitle}>You and her</h2>
             <div className="grid gap-4 sm:grid-cols-3">
               <TextField
                 label="Your name"
@@ -179,7 +177,7 @@ export default function CustomizePage() {
           </section>
 
           <section className="space-y-5">
-            <h2 className={sectionTitle}>The kind of outfit</h2>
+            <h2 className={sectionTitle}>Outfit</h2>
             <div className="flex flex-wrap gap-x-10 gap-y-5">
               <ChoiceField
                 label="Occasion"
@@ -212,9 +210,10 @@ export default function CustomizePage() {
           </section>
 
           <section className="space-y-5">
-            <h2 className={sectionTitle}>Her size</h2>
+            <h2 className={sectionTitle}>Size</h2>
             <ChoiceField
-              label="Standard size"
+              label="Size"
+              labelHidden
               value={baseSize}
               onChange={setBaseSize}
               options={["Custom", ...ALL_STANDARD_SIZES].map((size) => ({
@@ -222,12 +221,7 @@ export default function CustomizePage() {
                 label: size === "Custom" ? "Custom fit" : size,
               }))}
             />
-            <p className="text-muted">
-              Add any measurements you know, in inches.{" "}
-              <a href="#size-chart" className="text-link">
-                See the size chart
-              </a>
-            </p>
+            <p className="text-muted">Her measurements in inches, if you know them</p>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <TextField
                 label="Trouser length"
@@ -258,13 +252,25 @@ export default function CustomizePage() {
                 onChange={setSleevesLen}
               />
             </div>
+            <details className="group border-y border-line">
+              <summary className="flex min-h-12 list-none items-center justify-between gap-4 font-semibold transition-colors hover:text-orange-deep [&::-webkit-details-marker]:hidden">
+                Size chart
+                <ChevronDown
+                  className="size-5 text-orange-deep transition-[rotate] duration-200 group-open:rotate-180"
+                  aria-hidden
+                />
+              </summary>
+              <div className="pb-6">
+                <SizeGuideTable />
+              </div>
+            </details>
           </section>
 
           <section className="space-y-5">
-            <h2 className={sectionTitle}>The design</h2>
+            <h2 className={sectionTitle}>Design</h2>
             <div>
               <label htmlFor="design-notes" className="mb-2 block font-semibold">
-                Design notes
+                Notes
               </label>
               <textarea
                 id="design-notes"
@@ -272,15 +278,15 @@ export default function CustomizePage() {
                 required
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Neckline, lace, colours, or an outfit from our shop you would like in her size"
+                placeholder="Neckline, lace, colours, or an outfit you like"
                 className="field"
               />
             </div>
 
             <div>
-              <p className="mb-2 font-semibold">Reference photos (optional, up to 4)</p>
-              <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-plum-400 p-6 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-plum-600 hover:bg-plum-50">
-                <Upload className="size-5 text-plum-600" aria-hidden />
+              <p className="mb-2 font-semibold">Photos (optional, up to 4)</p>
+              <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-edge p-6 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-orange-deep hover:bg-peach-soft">
+                <Upload className="size-5 text-orange-deep" aria-hidden />
                 <span className="font-medium">Choose photos</span>
                 <input
                   type="file"
@@ -291,14 +297,13 @@ export default function CustomizePage() {
                 />
               </label>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                WhatsApp links can’t carry photos. We list the names in your message, and you
-                attach the photos when the chat opens.
+                Attach these yourself when WhatsApp opens. We only list their names.
               </p>
 
               {refImages.length > 0 && (
                 <ul className="mt-4 grid grid-cols-2 gap-1 sm:grid-cols-4">
                   {refImages.map((img, idx) => (
-                    <li key={img.preview} className="relative aspect-square bg-plum-100">
+                    <li key={img.preview} className="relative aspect-square bg-peach">
                       {/* A local preview of the visitor's own file, so there is nothing to optimise. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -310,7 +315,7 @@ export default function CustomizePage() {
                         type="button"
                         onClick={() => removeImage(idx)}
                         aria-label={`Remove ${img.name}`}
-                        className="absolute top-1.5 right-1.5 grid size-11 place-items-center rounded-full bg-white transition-colors hover:bg-plum-100"
+                        className="absolute top-1.5 right-1.5 grid size-11 place-items-center rounded-full bg-white transition-colors hover:bg-peach"
                       >
                         <X className="size-5" aria-hidden />
                       </button>
@@ -321,24 +326,12 @@ export default function CustomizePage() {
             </div>
           </section>
 
-          <div className="space-y-3">
-            <button type="submit" className="btn btn-primary w-full sm:w-auto">
-              <MessageCircle className="size-[1.125rem]" aria-hidden />
-              Send request on WhatsApp
-            </button>
-            <p className="max-w-[60ch] text-sm leading-relaxed text-muted">
-              Opens WhatsApp with your measurements and notes already written.
-              {SITE_CONFIG.whatsappNumber === "123456789" &&
-                ` It uses our placeholder number (${SITE_CONFIG.whatsappNumber}) until launch.`}
-            </p>
-          </div>
+          <button type="submit" className="btn btn-primary w-full sm:w-auto">
+            <MessageCircle className="size-[1.125rem]" aria-hidden />
+            Send on WhatsApp
+          </button>
         </div>
       </form>
-
-      <section id="size-chart" className="gutter scroll-mt-20 pb-20">
-        <h2 className={`${sectionTitle} mb-4`}>Size chart</h2>
-        <SizeGuideTable />
-      </section>
     </>
   );
 }

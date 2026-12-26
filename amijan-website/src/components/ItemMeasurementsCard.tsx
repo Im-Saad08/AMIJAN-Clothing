@@ -6,7 +6,7 @@ interface ItemMeasurementsCardProps {
   measurements: ItemMeasurement[];
   selectedSize: string;
   onSelectSize?: (size: string) => void;
-  /** Three key measurements only, for use beside the size picker. */
+  /** Only the age it fits, for use beside the size picker. */
   compact?: boolean;
 }
 
@@ -19,47 +19,29 @@ export function ItemMeasurementsCard({
   const active = measurements.find((m) => m.size === selectedSize) ?? measurements[0];
   if (!active) return null;
 
-  // The data holds either an estimate ("~8–9 yrs") or "Pending confirmation".
-  const age = active.approxAge?.replace("~", "about ").toLowerCase();
+  // The data holds either an estimate ("~8–9 yrs") or "To confirm".
+  const age = active.approxAge?.replace("~", "about ").toLowerCase() ?? "to confirm";
+  const fits = `Age ${age}${active.isConfirmed ? "" : ". Draft."}`;
 
   if (compact) {
-    return (
-      <div className="space-y-1 text-sm leading-relaxed">
-        <p>
-          <span className="font-semibold">Size {active.size}</span>
-          {age && `, age ${age}`}
-        </p>
-        <p className="text-muted">
-          Trouser {active.trouserLength}, chest {active.chest}, sleeves {active.sleeves}
-        </p>
-        {!active.isConfirmed && (
-          <p className="text-muted">
-            Draft from our chart. Please confirm the shirt length on WhatsApp.
-          </p>
-        )}
-      </div>
-    );
+    return <p className="text-sm text-muted">{fits}</p>;
   }
 
   const rows = [
     ["Trouser length", active.trouserLength],
     ["Shirt length", active.shirtLength],
-    ["Chest (flat)", active.chest],
+    ["Chest", active.chest],
     ["Shoulder", active.shoulder],
-    ["Arm-hole", active.armhole],
+    ["Armhole", active.armhole],
     ["Sleeves", active.sleeves],
   ];
 
   return (
     <div>
-      <h2 className="font-display text-2xl text-plum-800 sm:text-3xl">
-        Measurements for size {active.size}
+      <h2 className="font-display text-2xl text-orange-deep sm:text-3xl">
+        Size {active.size}, in inches
       </h2>
-      <p className="mt-2 text-[0.9375rem] text-muted">
-        In inches.
-        {age && ` Age: ${age}.`}{" "}
-        {active.isConfirmed ? "Confirmed for this outfit." : "Draft, pending confirmation."}
-      </p>
+      {!active.isConfirmed && <p className="mt-2 text-[0.9375rem] text-muted">Draft</p>}
 
       {measurements.length > 1 && (
         <div role="group" aria-label="Show measurements for" className="mt-4 flex flex-wrap gap-1.5">

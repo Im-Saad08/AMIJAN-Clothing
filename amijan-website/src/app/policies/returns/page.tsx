@@ -1,24 +1,18 @@
+import type { Metadata } from "next";
 import { PolicyPage, PolicySection } from "@/components/PolicyPage";
+
+export const metadata: Metadata = { title: "Returns" };
 
 export default function ReturnsPolicyPage() {
   return (
-    <PolicyPage title="Returns and exchange">
-      <p>
-        Final return, exchange, and size-swap windows will be published once approved by
-        AMIJAN.
-      </p>
-      <PolicySection title="Size assistance before ordering">
-        <p>
-          Because our outfits are home-stitched in specific sizes, we encourage parents to
-          review our children’s size guide (inches) or confirm measurements on WhatsApp before
-          dispatch.
-        </p>
+    <PolicyPage title="Returns">
+      <PolicySection title="Before you order">
+        <p>Check the size guide, or confirm her measurements with us on WhatsApp.</p>
       </PolicySection>
-      <PolicySection title="Exchange conditions (draft)">
+      <PolicySection title="Exchanges (draft)">
         <p>
-          Unworn, unwashed outfits with original tags/packaging may be eligible for size
-          exchange (subject to stock availability) within an approved timeframe set by the
-          store owner.
+          Unworn, unwashed outfits with their original tags and packaging may be exchanged
+          for another size if it is in stock. The time limit is still to be set.
         </p>
       </PolicySection>
     </PolicyPage>

@@ -8,7 +8,7 @@ interface PageHeaderProps {
 export function PageHeader({ title, children }: PageHeaderProps) {
   return (
     <header className="gutter pt-10 pb-8 sm:pt-14 sm:pb-10">
-      <h1 className="font-display text-4xl leading-[1.08] text-plum-800 sm:text-5xl lg:text-6xl">
+      <h1 className="font-display text-4xl leading-[1.08] text-orange-deep sm:text-5xl lg:text-6xl">
         {title}
       </h1>
       {children && (
