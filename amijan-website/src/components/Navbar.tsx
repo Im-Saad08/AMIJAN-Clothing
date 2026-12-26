@@ -62,7 +62,7 @@ export function Navbar() {
       <div className="on-brand bg-yellow text-ink">
         <Link
           href="/customize"
-          className="gutter flex min-h-9 items-center justify-center py-2 text-center text-[0.8125rem] leading-tight font-medium underline-offset-4 hover:underline"
+          className="gutter flex min-h-9 items-center justify-center py-2 text-center text-[0.8125rem] leading-tight font-medium underline-offset-4 -outline-offset-4 hover:underline"
         >
           <span className="sm:hidden">{ANNOUNCEMENTS.at(-1)}</span>
           <span className="hidden sm:inline">{SITE_CONFIG.announcementText}</span>
