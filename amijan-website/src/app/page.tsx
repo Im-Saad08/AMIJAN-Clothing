@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { pickInStock } from "@/data/products";
 import { COLLECTIONS, HOMEPAGE, SITE_CONFIG } from "@/data/site-config";
+import { ClothesRail } from "@/components/ClothesRail";
 import { CollectionTile } from "@/components/CollectionTile";
 import { ProductTile } from "@/components/ProductTile";
 
 export default function HomePage() {
   const heroProducts = pickInStock(HOMEPAGE.heroProductIds);
   const [leadProduct, ...featured] = pickInStock(HOMEPAGE.featuredProductIds);
+  const onTheRail = pickInStock(HOMEPAGE.railProductIds).filter((p) => p.hanging);
   const collections = HOMEPAGE.collectionSlugs.flatMap(
     (slug) => COLLECTIONS.find((c) => c.slug === slug) ?? []
   );
@@ -59,6 +61,18 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {onTheRail.length > 0 && (
+        <section aria-labelledby="rail-heading" className="bg-peach-soft">
+          <h2
+            id="rail-heading"
+            className="gutter pt-14 pb-9 text-center font-display text-3xl leading-tight text-orange-deep sm:text-4xl lg:pt-20 lg:pb-12 lg:text-5xl"
+          >
+            Pick one off the rail
+          </h2>
+          <ClothesRail products={onTheRail} />
+        </section>
+      )}
 
       <section aria-labelledby="featured-heading">
         <div className="gutter flex items-end justify-between gap-6 pt-16 pb-7 lg:pt-24 lg:pb-9">

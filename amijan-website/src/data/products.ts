@@ -42,6 +42,8 @@ export interface Product {
   description: string;
   /** Verified images for this exact outfit only (Model first, then Flat-Lay / Hanger). */
   images: string[];
+  /** Cut-out pictures for the homepage rail: edge-on, and turned to face us. */
+  hanging?: { side: string; front: string };
   /** Human-readable label matching each image in `images`. */
   imageLabels: string[];
   occasion: OccasionType;
@@ -111,6 +113,10 @@ export const PRODUCTS: Product[] = [
       "/images/22.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.30_1.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/marigold-midnight-side.webp",
+      front: "/images/rail/marigold-midnight-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "formal",
     season: "winter",
@@ -140,6 +146,10 @@ export const PRODUCTS: Product[] = [
       "/images/22-1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.33.2.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/emerald-botanical-side.webp",
+      front: "/images/rail/emerald-botanical-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
@@ -254,6 +264,10 @@ export const PRODUCTS: Product[] = [
       "/images/size 18.jpeg",
       "/images/size 26.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/midnight-gold-side.webp",
+      front: "/images/rail/midnight-gold-front.webp",
+    },
     imageLabels: ["Model View (Size 18)", "Hanger View (Size 26)"],
     occasion: "formal",
     season: "winter",
@@ -284,6 +298,10 @@ export const PRODUCTS: Product[] = [
       "/images/size 26.2.0.jpeg",
       "/images/size 26.2.1.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/olive-teal-side.webp",
+      front: "/images/rail/olive-teal-front.webp",
+    },
     imageLabels: ["Model View", "Hanger View", "Flat-Lay View"],
     occasion: "formal",
     season: "winter",
@@ -368,6 +386,10 @@ export const PRODUCTS: Product[] = [
       "/images/30_2.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.34.1.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/crimson-ivory-side.webp",
+      front: "/images/rail/crimson-ivory-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",

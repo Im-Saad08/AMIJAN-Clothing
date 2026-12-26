@@ -53,6 +53,8 @@ export const SITE_CONFIG = {
 export const HOMEPAGE = {
   /** Two tall photographs beside the opening headline. */
   heroProductIds: ["amj-001", "amj-010"],
+  /** Outfits hanging on the rail, left to right. Each needs `hanging` pictures. */
+  railProductIds: ["amj-006", "amj-002", "amj-001", "amj-010", "amj-007"],
   /** The first id gets the large tile, the other four sit beside it. */
   featuredProductIds: ["amj-002", "amj-013", "amj-005", "amj-009", "amj-015"],
   /** Collections shown as large panels, by slug. */

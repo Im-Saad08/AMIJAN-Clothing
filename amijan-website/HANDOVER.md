@@ -6,13 +6,14 @@ Next.js + React + Tailwind CSS storefront for **AMIJAN** (little girls' home-sti
 - **Brand, Announcement Bar, WhatsApp, Socials, Mystery Gift, Shipping, Collections & FAQs:** `src/data/site-config.ts`
 - **Product Catalogue (PKR Prices, Sizes, Stock Count, Per-Item Measurements, Paired Photos):** `src/data/products.ts`
 - **Homepage Photos & Featured Outfits:** `HOMEPAGE` in `src/data/site-config.ts` (product ids; sold-out outfits are replaced automatically)
+- **Clothes Rail (homepage):** `HOMEPAGE.railProductIds` sets which outfits hang and in what order. Only outfits with `hanging` pictures in `src/data/products.ts` appear, and sold-out ones drop off. The pictures are in `public/images/rail/`, two per outfit: `-side.webp` (440 × 1340) and `-front.webp` (1000 × 1340), transparent background, hook in the centre, rail 32px from the top. Keep those sizes when replacing them.
 - **Brand Colours, Fonts, Buttons & Photo Captions:** the tokens at the top of `src/app/globals.css` (fonts are loaded in `src/app/layout.tsx`)
 - **Product Photo Tile & Grid:** `src/components/ProductTile.tsx`, `src/components/ProductGrid.tsx`
 - **Per-Item Measurement Card:** `src/components/ItemMeasurementsCard.tsx`
 - **Draft Policies:** `src/app/policies/shipping/page.tsx`, `src/app/policies/returns/page.tsx`, `src/app/policies/privacy/page.tsx`
 
 ## 2. How to Set Exact Measurements for a Specific Outfit
-Each product in `src/data/products.ts` now has its own `measurements` array (pre-filled as drafts from the standard 20–34 chart; Size 18 is marked `"Pending confirmation"`).
+Each product in `src/data/products.ts` now has its own `measurements` array (pre-filled as drafts from the standard 20–34 chart; Size 18 is marked `"To confirm"`).
 
 To enter confirmed measurements for any outfit, pass overrides to `draftMeasurements(...)`:
 
@@ -45,6 +46,7 @@ measurements: draftMeasurements(["26"], {
 6. **Fabric Care Instructions & Authenticity Photos:** Add wash/care notes, founder story (`src/app/about/page.tsx`), and real behind-the-scenes sewing/packaging photos (`src/app/craftsmanship/page.tsx`).
 7. **Shipping, COD, Mystery Gift & Policies:** Confirm shipping rate/free-shipping threshold, delivery window, Cash on Delivery terms, Mystery Gift wording, and approve the Shipping, Returns & Exchange, and Privacy policies.
 8. **Photography Still Needed:** Every outfit currently has one model photo and one or two product photos. These would strengthen the site:
+   - A real side-on photo of each outfit on its hanger. The side views on the homepage rail were made on a computer from the front photos.
    - Wide (landscape) photos of children wearing the clothes, for the homepage opening on large screens.
    - Close-ups of lace, buttons, embroidery and fabric for each product page.
    - A back view of each outfit.
