@@ -27,7 +27,7 @@ export function SearchModal() {
   return (
     <Overlay open={isSearchOpen} onClose={close} label="Search outfits" placement="top">
       <div className="mx-auto max-w-5xl px-4 pb-8 sm:px-6">
-        <div className="sticky top-0 z-10 flex items-center gap-3 border-b-2 border-orange bg-white">
+        <div className="sticky top-0 z-10 flex items-center gap-3 bg-white">
           <Search className="size-5 shrink-0 text-orange-deep" aria-hidden />
           <input
             type="search"
@@ -45,6 +45,7 @@ export function SearchModal() {
           >
             <X className="size-6" aria-hidden />
           </button>
+          <div className="seam-x absolute inset-x-0 bottom-0 text-orange" aria-hidden />
         </div>
 
         <p role="status" className="pt-5 pb-3 text-sm text-muted">

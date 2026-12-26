@@ -18,7 +18,9 @@ export default function HomePage() {
     <>
       {/* Photographs lead on phones; on wide screens the orange field stands beside them. */}
       <section className="on-brand grid bg-orange text-ink lg:h-[clamp(34rem,calc(100svh-7rem),50rem)] lg:grid-cols-[minmax(22rem,1fr)_2fr]">
-        <div className="order-2 flex flex-col justify-center px-4 pt-8 pb-10 sm:px-6 sm:py-14 lg:order-1 lg:px-10">
+        <div className="relative order-2 flex flex-col justify-center px-4 pt-10 pb-10 sm:px-6 sm:py-14 lg:order-1 lg:px-10">
+          <div className="seam-x absolute inset-x-0 top-2.5 text-white lg:hidden" aria-hidden />
+          <div className="seam-y absolute inset-y-0 right-2.5 hidden text-white lg:block" aria-hidden />
           <h1 className="font-display text-[clamp(2.5rem,4.6vw,5rem)] leading-[1.02] tracking-[-0.01em]">
             {SITE_CONFIG.heroHeading}
           </h1>
@@ -127,7 +129,9 @@ export default function HomePage() {
             className="object-cover"
           />
         </div>
-        <div className="flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-16">
+        <div className="relative flex flex-col justify-center px-4 py-14 sm:px-6 lg:px-16">
+          <div className="seam-x absolute inset-x-0 top-2.5 text-orange-deep md:hidden" aria-hidden />
+          <div className="seam-y absolute inset-y-0 left-2.5 hidden text-orange-deep md:block" aria-hidden />
           <h2 className="max-w-[14ch] font-display text-4xl leading-[1.08] sm:text-5xl md:text-[clamp(2.5rem,4.2vw,3.75rem)]">
             Stitched to her measurements
           </h2>

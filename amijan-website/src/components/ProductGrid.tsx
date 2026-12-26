@@ -65,11 +65,13 @@ export function ProductGrid({
           className={`photo-link group @container flex min-h-60 bg-yellow text-ink transition-colors hover:bg-orange ${REMAINING.two[count % 2]} ${REMAINING.three[count % 3]} ${REMAINING.four[count % 4]}`}
         >
           <div className="flex flex-1 flex-col justify-end p-3.5 lg:p-6">
-            <p className="max-w-[12ch] font-display text-2xl leading-tight sm:text-3xl lg:text-4xl">
-              Another size? We can stitch it.
+            <p className="font-display text-2xl leading-tight sm:text-3xl lg:text-4xl">
+              Another size?
             </p>
+            <p className="mt-2 font-semibold underline decoration-dashed underline-offset-[0.35em]">Customize</p>
           </div>
           {/* Only when the tile is wide enough to need more than words. */}
+          <div className="hidden seam-y @2xl:block" aria-hidden />
           <div className="relative hidden flex-1 overflow-hidden @2xl:block">
             <Image
               src={HOMEPAGE.customizeImage}

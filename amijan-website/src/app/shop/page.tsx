@@ -5,6 +5,7 @@ import Link from "next/link";
 import { SlidersHorizontal } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { ALL_STANDARD_SIZES } from "@/data/site-config";
+import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
 import { ProductGrid } from "@/components/ProductGrid";
 
@@ -186,23 +187,18 @@ export default function ShopPage() {
       {filtered.length > 0 ? (
         <ProductGrid products={filtered} eagerCount={3} />
       ) : (
-        <div className="gutter bg-peach-soft py-20 text-center">
-          <h2 className="font-display text-3xl text-orange-deep">
-            Nothing matches
-          </h2>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => setFilters(NO_FILTERS)}
-              className="btn btn-primary"
-            >
-              Show all outfits
-            </button>
-            <Link href="/customize" className="btn btn-outline">
-              Customize
-            </Link>
-          </div>
-        </div>
+        <EmptyState title="Nothing matches">
+          <button
+            type="button"
+            onClick={() => setFilters(NO_FILTERS)}
+            className="btn btn-primary"
+          >
+            Show all outfits
+          </button>
+          <Link href="/customize" className="btn btn-outline">
+            Customize
+          </Link>
+        </EmptyState>
       )}
     </>
   );

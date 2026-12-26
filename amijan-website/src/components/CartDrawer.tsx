@@ -87,7 +87,7 @@ export function CartDrawer() {
   return (
     <Overlay open={isCartOpen} onClose={close} label="Shopping bag" placement="right">
       <div className="flex h-full flex-col">
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-5">
+        <div className="flex h-16 shrink-0 items-center justify-between thread-b px-5">
           <h2 className="font-display text-2xl text-orange-deep">Your bag</h2>
           <button
             type="button"
@@ -113,7 +113,7 @@ export function CartDrawer() {
                 {detailedItems.map(({ product, size, quantity }) => (
                   <li
                     key={`${product.id}-${size}`}
-                    className="flex gap-4 border-b border-line py-5"
+                    className="flex gap-4 thread-b py-5"
                   >
                     <Link
                       href={`/products/${product.slug}`}
@@ -199,7 +199,7 @@ export function CartDrawer() {
                 <>
                   <fieldset className="space-y-2.5 py-5">
                     <legend className="mb-3 float-left w-full font-semibold">
-                      Delivery <span className="font-normal text-muted">(optional)</span>
+                      Deliver to <span className="font-normal text-muted">(optional)</span>
                     </legend>
                     <input
                       type="text"
@@ -244,7 +244,8 @@ export function CartDrawer() {
               )}
             </div>
 
-            <div className="shrink-0 space-y-3 border-t border-line bg-peach-soft px-5 py-4">
+            <div className="shrink-0 relative space-y-3 bg-peach-soft px-5 pt-6 pb-4">
+              <div className="seam-x absolute inset-x-0 top-1.5 text-orange" aria-hidden />
               {orderItems.length > 0 ? (
                 <>
                   <dl className="space-y-1.5 text-[0.9375rem] tabular-nums">
@@ -253,7 +254,7 @@ export function CartDrawer() {
                       <dd>{formatPkr(subtotal)}</dd>
                     </div>
                     <div className="flex justify-between text-muted">
-                      <dt>Shipping</dt>
+                      <dt>Delivery</dt>
                       <dd>{shippingCost === 0 ? "Free" : formatPkr(shippingCost)}</dd>
                     </div>
                     <div className="flex justify-between text-lg font-semibold">
@@ -277,10 +278,10 @@ export function CartDrawer() {
                   )}
                 </>
               ) : (
-                <p className="leading-relaxed">
-                  Everything in your bag has sold out.{" "}
+                <p className="flex items-baseline justify-between gap-4">
+                  All sold out.
                   <Link href="/shop" onClick={close} className="text-link">
-                    See what’s in stock
+                    Shop outfits
                   </Link>
                 </p>
               )}
@@ -298,7 +299,7 @@ export function CartDrawer() {
               )}
 
               <div className="flex items-center justify-between text-sm text-muted">
-                <span>Draft prices and shipping</span>
+                <span>Draft prices and delivery</span>
                 <button
                   type="button"
                   onClick={() => {

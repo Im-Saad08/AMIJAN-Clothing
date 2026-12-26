@@ -6,7 +6,7 @@ import { SIZE_CHART } from "@/data/site-config";
 const HAS_SHIRT_LENGTHS = new Set(SIZE_CHART.map((row) => row.shirtLength)).size > 1;
 
 const HEADINGS = [
-  "Trouser",
+  "Size",
   "Age (draft)",
   ...(HAS_SHIRT_LENGTHS ? ["Shirt length"] : []),
   "Chest",
@@ -18,7 +18,7 @@ const HEADINGS = [
 export function SizeGuideTable() {
   return (
     <div>
-      {/* Too wide for a phone, so the first column stays put while the rest scroll. */}
+      {/* On the narrowest phones the first column stays put while the rest scroll. */}
       <div
         role="region"
         aria-label="Children’s size chart"
@@ -32,7 +32,7 @@ export function SizeGuideTable() {
                 <th
                   key={heading}
                   scope="col"
-                  className="px-4 py-3 text-sm font-semibold first:sticky first:left-0 first:bg-peach"
+                  className="px-1.5 py-3 align-bottom text-[0.8125rem] font-semibold whitespace-normal first:sticky sm:px-4 sm:text-sm first:left-0 first:bg-peach"
                 >
                   {heading}
                 </th>
@@ -41,26 +41,26 @@ export function SizeGuideTable() {
           </thead>
           <tbody className="tabular-nums">
             {SIZE_CHART.map((row) => (
-              <tr key={row.trouserLength} className="border-b border-line">
+              <tr key={row.trouserLength} className="thread-b">
                 <th
                   scope="row"
-                  className="sticky left-0 bg-white px-4 py-3 font-semibold"
+                  className="sticky left-0 bg-white thread-b px-1.5 py-3 font-semibold sm:px-4"
                 >
                   {row.trouserLength}&quot;
                 </th>
-                <td className="px-4 py-3">{row.approxAgeDraft}</td>
-                {HAS_SHIRT_LENGTHS && <td className="px-4 py-3">{row.shirtLength}</td>}
-                <td className="px-4 py-3">{row.chest}&quot;</td>
-                <td className="px-4 py-3">{row.shoulder}&quot;</td>
-                <td className="px-4 py-3">{row.armhole}&quot;</td>
-                <td className="px-4 py-3">{row.sleeves}&quot;</td>
+                <td className="px-1.5 py-3 sm:px-4">{row.approxAgeDraft.replace(/^~| yrs$/g, "")}</td>
+                {HAS_SHIRT_LENGTHS && <td className="px-1.5 py-3 sm:px-4">{row.shirtLength}</td>}
+                <td className="px-1.5 py-3 sm:px-4">{row.chest}&quot;</td>
+                <td className="px-1.5 py-3 sm:px-4">{row.shoulder}&quot;</td>
+                <td className="px-1.5 py-3 sm:px-4">{row.armhole}&quot;</td>
+                <td className="px-1.5 py-3 sm:px-4">{row.sleeves}&quot;</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <p className="mt-4 max-w-[70ch] text-sm leading-relaxed text-muted">
-        In inches. Shirt length varies by style. Size 18 to be confirmed.
+        In inches. Size is the trouser length. Shirt length varies by style. Size 18 to confirm.
       </p>
     </div>
   );

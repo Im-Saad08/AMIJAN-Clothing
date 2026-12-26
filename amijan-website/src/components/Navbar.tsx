@@ -46,9 +46,6 @@ function CountBadge({ count }: { count: number }) {
   );
 }
 
-// Phones have room for one message, so they show the one the strip links to.
-const ANNOUNCEMENTS = SITE_CONFIG.announcementText.split(" · ");
-
 export function Navbar() {
   const pathname = usePathname();
   const { cartCount, wishlist, setIsCartOpen, setIsSearchOpen } = useStore();
@@ -61,15 +58,14 @@ export function Navbar() {
     <>
       <div className="on-brand bg-yellow text-ink">
         <Link
-          href="/customize"
+          href="/shop"
           className="gutter flex min-h-9 items-center justify-center py-2 text-center text-[0.8125rem] leading-tight font-medium underline-offset-4 -outline-offset-4 hover:underline"
         >
-          <span className="sm:hidden">{ANNOUNCEMENTS.at(-1)}</span>
-          <span className="hidden sm:inline">{SITE_CONFIG.announcementText}</span>
+          {SITE_CONFIG.announcementText}
         </Link>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-line bg-white">
+      <header className="sticky top-0 z-40 bg-white">
         <div className="gutter grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-2 lg:h-19">
           <div className="flex items-center">
             <button
@@ -87,7 +83,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
-                  className="relative py-2 text-[0.9375rem] font-medium whitespace-nowrap text-ink transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-orange-deep after:transition-[scale] after:duration-300 after:ease-soft hover:text-orange-deep hover:after:scale-x-100 aria-[current=page]:text-orange-deep aria-[current=page]:after:scale-x-100"
+                  className="relative py-2 text-[0.9375rem] font-medium whitespace-nowrap text-ink transition-colors after:seam-x after:absolute after:inset-x-0 after:bottom-0.5 after:[clip-path:inset(0_100%_0_0)] after:transition-[clip-path] after:duration-300 after:ease-soft hover:text-orange-deep hover:after:[clip-path:inset(0)] aria-[current=page]:text-orange-deep aria-[current=page]:after:[clip-path:inset(0)]"
                 >
                   {link.label}
                 </Link>
@@ -131,6 +127,7 @@ export function Navbar() {
             </button>
           </div>
         </div>
+        <div className="seam-x absolute inset-x-0 bottom-0 text-orange" aria-hidden />
       </header>
 
       <Overlay
@@ -140,7 +137,7 @@ export function Navbar() {
         placement="left"
       >
         <div className="flex min-h-full flex-col">
-          <div className="flex h-16 items-center justify-between border-b border-line px-4">
+          <div className="flex h-16 items-center justify-between thread-b px-4">
             <Logo className="h-10 w-auto" />
             <button
               type="button"

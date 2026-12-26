@@ -73,7 +73,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <StoreProvider>
-          <Suspense fallback={<div className="h-25 border-b lg:h-28 border-line bg-white" />}>
+          <Suspense fallback={<div className="h-25 bg-white lg:h-28" />}>
             <Navbar />
           </Suspense>
           <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>

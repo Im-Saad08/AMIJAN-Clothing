@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useStore } from "@/context/StoreContext";
 import { PRODUCTS } from "@/data/products";
+import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
 import { ProductGrid } from "@/components/ProductGrid";
 
@@ -12,20 +13,16 @@ export default function WishlistPage() {
 
   return (
     <>
-      <PageHeader title="Your wishlist" />
+      <PageHeader title="Wishlist" />
 
       {saved.length > 0 ? (
         <ProductGrid products={saved} />
       ) : (
-        <div className="gutter bg-peach-soft py-20 text-center">
-          <h2 className="font-display text-3xl text-orange-deep">No outfits saved yet</h2>
-          <p className="mx-auto mt-3 max-w-[52ch] leading-relaxed text-muted">
-            Tap the heart on an outfit to save it.
-          </p>
-          <Link href="/shop" className="btn btn-primary mt-7">
+        <EmptyState title="Tap the heart to save an outfit">
+          <Link href="/shop" className="btn btn-primary">
             Shop outfits
           </Link>
-        </div>
+        </EmptyState>
       )}
     </>
   );

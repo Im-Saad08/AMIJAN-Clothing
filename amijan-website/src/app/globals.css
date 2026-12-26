@@ -28,6 +28,19 @@
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* ---------------------------------------------------------------------------
+   The stitch, AMIJAN's signature
+   It only goes where a line is needed anyway, never as decoration:
+   thread-*   fine stitches between rows, in place of a hairline
+   seam-*     bold stitches where two surfaces join, in the text colour
+   dashed     underlines, the ring inside a chosen option, unfinished (draft) work
+--------------------------------------------------------------------------- */
+:root {
+  --stitch-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='4'%3E%3Cpath d='M2 2h12' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --stitch-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='22'%3E%3Cpath d='M2 2v12' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --thread: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='2'%3E%3Cpath d='M1 1h6' stroke='%23e0a67f' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
 @theme inline {
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-yeseva), Georgia, "Times New Roman", serif;
@@ -76,6 +89,12 @@
     cursor: pointer;
   }
 
+  a,
+  a span,
+  button {
+    text-decoration-style: dashed;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-orange-deep);
     outline-offset: 3px;
@@ -110,9 +129,36 @@
   }
 }
 
+/* --- The stitch --------------------------------------------------------- */
+
+@utility thread-t {
+  background-image: var(--thread);
+  background-position: left top;
+  background-repeat: repeat-x;
+}
+
+@utility thread-b {
+  background-image: var(--thread);
+  background-position: left bottom;
+  background-repeat: repeat-x;
+}
+
+@utility seam-x {
+  height: 4px;
+  background-color: currentColor;
+  mask: var(--stitch-x) left center / auto 4px repeat-x;
+}
+
+@utility seam-y {
+  width: 4px;
+  background-color: currentColor;
+  mask: var(--stitch-y) center top / 4px auto repeat-y;
+}
+
 /* --- Controls ----------------------------------------------------------- */
 
 @utility btn {
+  position: relative;
   display: inline-flex;
   min-height: 3rem;
   align-items: center;
@@ -132,6 +178,22 @@
 
   &:active {
     scale: 0.98;
+  }
+
+  /* Pointing at a button sews it on. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1.5px dashed currentColor;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 200ms;
+    pointer-events: none;
+  }
+
+  &:hover::after {
+    opacity: 0.55;
   }
 }
 
@@ -173,7 +235,7 @@
   font-weight: 600;
   text-decoration-line: underline;
   text-decoration-color: var(--color-orange);
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.3em;
   transition: text-decoration-color 200ms;
 
@@ -211,6 +273,7 @@
 
 /* A single choice in a group: sizes, filters, occasion */
 @utility choice {
+  position: relative;
   display: inline-flex;
   min-height: 2.75rem;
   min-width: 2.75rem;
@@ -238,6 +301,16 @@
     border-color: var(--color-ink);
     background-color: var(--color-orange);
     font-weight: 600;
+  }
+
+  &[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1.5px dashed currentColor;
+    border-radius: inherit;
+    opacity: 0.55;
+    pointer-events: none;
   }
 
   &:disabled {
@@ -304,6 +377,25 @@
 /* Deep orange disappears on the brand colours, so focus turns to ink there. */
 .on-brand :focus-visible {
   outline-color: var(--color-ink);
+}
+
+/* --- Measuring lines ---------------------------------------------------- */
+
+/* A white tape under each stitched line keeps it readable over print and fur alike. */
+.measure-tape,
+.measure-stitch {
+  vector-effect: non-scaling-stroke;
+}
+
+.measure-tape {
+  stroke: #fff;
+  stroke-width: 8px;
+}
+
+.measure-stitch {
+  stroke: var(--color-orange-deep);
+  stroke-width: 2.5px;
+  stroke-dasharray: 9 7;
 }
 
 /* --- The footer --------------------------------------------------------- */

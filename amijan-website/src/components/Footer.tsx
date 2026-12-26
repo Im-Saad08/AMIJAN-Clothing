@@ -22,7 +22,7 @@ const COLUMNS = [
     links: [
       { href: "/size-guide", label: "Size guide" },
       { href: "/faq", label: "Questions" },
-      { href: "/policies/shipping", label: "Shipping" },
+      { href: "/policies/shipping", label: "Delivery" },
       { href: "/policies/returns", label: "Returns" },
       { href: "/contact", label: "Contact" },
     ],
@@ -122,19 +122,10 @@ export function Footer() {
       </div>
 
       <div className="footer-hem bg-orange">
-        <svg className="footer-stitch block h-4 w-full text-white" aria-hidden>
-          <line
-            x1="0"
-            x2="100%"
-            y1="65%"
-            y2="65%"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeDasharray="13 9"
-          />
-        </svg>
-        <div className="gutter flex flex-col gap-x-8 pt-1 pb-4 text-[0.9375rem] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-3">
+        <div className="pt-2">
+          <div className="footer-stitch seam-x text-white" aria-hidden />
+        </div>
+        <div className="gutter flex flex-col gap-x-8 pt-2 pb-4 text-[0.9375rem] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-3">
           <nav aria-label="AMIJAN">
             <ul className="flex flex-wrap gap-x-6">
               {HEM_LINKS.map((link) => (
@@ -146,7 +137,7 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <p className="flex min-h-11 items-center gap-x-6">
+          <p className="flex min-h-11 flex-wrap items-center gap-x-6">
             {SITE_CONFIG.shipping.codEnabled && <span>Cash on delivery</span>}
             <span>© 2026 {SITE_CONFIG.brandName}</span>
           </p>
