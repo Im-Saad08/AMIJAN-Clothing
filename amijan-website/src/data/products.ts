@@ -37,8 +37,11 @@ export interface Product {
   fabric: string;
   stitchingType: string;
   pieces: string;
+  /** Print and colours, for searching and for describing the photos. */
   colorDetails: string;
+  /** Only used by the search box. */
   tagline: string;
+  /** One short sentence, shown under the price. Say what a parent can see. */
   description: string;
   /** Verified images for this exact outfit only (Model first, then Flat-Lay / Hanger). */
   images: string[];
@@ -94,7 +97,7 @@ function draftMeasurements(
 export const PRODUCTS: Product[] = [
   {
     id: "amj-001",
-    name: "Marigold & Midnight Floral Ruffle Frock",
+    name: "Marigold Ruffle Frock",
     slug: "marigold-midnight-floral-ruffle-frock",
     pricePkr: 3600,
     isPlaceholderPrice: true,
@@ -103,12 +106,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["22"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (Ruffle-Collar Frock + Solid Marigold Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Frock and trouser",
     colorDetails: "Midnight floral print paired with marigold collar, sleeves & hem lace",
     tagline: "Playful ruffled collar and contrast marigold hem flounce finished with black lace.",
     description:
-      "Bright and cheerful home-stitched Khaddar dress pairing a vivid floral bodice and skirt with solid marigold sleeves, waistband, ruffled neckline, and matching trouser.",
+      "Dark floral print with marigold sleeves, a ruffled neck and a black lace hem.",
     images: [
       "/images/22.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.30_1.jpeg",
@@ -127,7 +130,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-002",
-    name: "Emerald Botanical Vine Yoke Frock",
+    name: "Emerald Vine Frock",
     slug: "emerald-botanical-vine-yoke-frock",
     pricePkr: 3550,
     isPlaceholderPrice: true,
@@ -136,12 +139,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["22"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (Gathered Yoke Frock + Printed Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Frock and trouser",
     colorDetails: "Emerald green botanical vine print with crochet lace placket & hem",
     tagline: "Softly gathered emerald yoke frock paired with a contrasting green motif trouser.",
     description:
-      "Home-stitched in warm Khaddar, this emerald green frock features a neat front button placket framed in delicate lace, gathered skirt flair, and matching patterned trousers.",
+      "Gathered vine-print frock with a lace-edged button front.",
     images: [
       "/images/22-1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.33.2.jpeg",
@@ -160,7 +163,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-003",
-    name: "Sage Geometric & Black Collar Kurta",
+    name: "Sage Black-Collar Kurta",
     slug: "sage-geometric-black-collar-kurta",
     pricePkr: 3450,
     isPlaceholderPrice: true,
@@ -169,12 +172,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 0,
     measurements: draftMeasurements(["24"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (Mandarin Collar Kurta + Solid Black Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Kurta and trouser",
     colorDetails: "Sage geometric print with solid black collar, cuff bands & trouser",
     tagline: "Crisp mandarin collar and contrast black sleeve cuffs with fine hem lace.",
     description:
-      "A smart everyday Khaddar two-piece featuring a soft sage geometric print balanced with solid black collar, wide cuff bands, side-slit lace, and straight black trousers.",
+      "Sage print with a black collar, black cuffs and a plain black trouser.",
     images: [
       "/images/24.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.35.jpeg",
@@ -188,7 +191,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-004",
-    name: "Mustard Mirror-Work Frill Collar Set",
+    name: "Mustard Mirror-Work Set",
     slug: "mustard-mirror-work-frill-collar-set",
     pricePkr: 3950,
     isPlaceholderPrice: true,
@@ -197,12 +200,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 0,
     measurements: draftMeasurements(["24"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (Box-Pleated Kurta + Straight Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Kurta and trouser",
     colorDetails: "Warm mustard yellow with silver mirror-lace horizontal trim",
     tagline: "Ruffled mandarin collar and box-pleated front accented with delicate mirror-work borders.",
     description:
-      "A festive mustard Khaddar two-piece featuring a gathered frill neckline, neat chest pleats, and double-row mirror-trim detailing along the hemline and sleeve cuffs.",
+      "Frilled neck, pleated front and two rows of mirror-work at the hem.",
     images: [
       "/images/24-1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.31.jpeg",
@@ -216,7 +219,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-005",
-    name: "Sage Geometric Circle-Lace Kurta Set",
+    name: "Sage Circle-Lace Kurta",
     slug: "sage-geometric-circle-lace-kurta-set",
     pricePkr: 3500,
     isPlaceholderPrice: true,
@@ -225,12 +228,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["26"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (Frill-Collar Kurta + Straight Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Kurta and trouser",
     colorDetails: "Sage geometric print with cream & maroon circle-lace trim",
     tagline: "Delicate frill collar and matching cream-maroon circle lace across placket, cuffs & hem.",
     description:
-      "Tailored in breathable winter Khaddar, this sage geometric ensemble is elevated with coordinated circle-lace borders along the front placket, sleeves, hem, and trouser cuffs.",
+      "Frilled collar, with cream and maroon circle lace on the front, cuffs and hem.",
     images: [
       "/images/26.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.34.jpeg",
@@ -245,7 +248,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-006",
-    name: "Midnight & Gold Appliqué Kurta Set",
+    name: "Midnight & Gold Kurta",
     slug: "midnight-gold-applique-kurta-set",
     pricePkr: 4100,
     isPlaceholderPrice: true,
@@ -254,12 +257,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["18", "26"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (Square-Neck Kurta + Straight Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Kurta and trouser",
     colorDetails: "Jet black base with antique gold round motifs & gold rickrack trim",
     tagline: "Festive square-neck kurta adorned with gold rosette motifs and wave-lace edging.",
     description:
-      "A formal home-stitched outfit featuring a neat square neckline, scattered antique-gold circular motifs, and delicate gold rickrack borders on sleeves, hem, and trousers.",
+      "Square neck, gold motifs and wavy gold trim on the sleeves, hem and trouser.",
     images: [
       "/images/size 18.jpeg",
       "/images/size 26.jpeg",
@@ -278,7 +281,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-007",
-    name: "Olive & Teal Floral Cropped Jacket Frock",
+    name: "Olive Jacket Frock",
     slug: "olive-teal-floral-cropped-jacket-frock",
     pricePkr: 3850,
     isPlaceholderPrice: true,
@@ -287,12 +290,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["26"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "3-Piece Look (Olive Frock + Floral Teal Jacket + Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Frock, jacket and trouser",
     colorDetails: "Warm olive-mustard solid frock with teal floral collared jacket & black lace",
     tagline: "Three-piece layered styling with a sleeveless flared frock and collared floral jacket.",
     description:
-      "A boutique layered Khaddar ensemble combining a gathered olive-mustard frock edged in black lace, a collared floral-print cropped jacket, and matching solid trousers.",
+      "Olive frock edged in black lace, under a short floral jacket.",
     images: [
       "/images/size 26.2.jpeg",
       "/images/size 26.2.0.jpeg",
@@ -312,7 +315,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-008",
-    name: "Mint Floral Frock & Cropped Jacket Set",
+    name: "Mint Jacket Frock",
     slug: "mint-floral-frock-cropped-jacket",
     pricePkr: 3800,
     isPlaceholderPrice: true,
@@ -321,12 +324,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["30"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "3-Piece Look (Sleeveless Frock + Cropped Jacket + Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Frock, jacket and trouser",
     colorDetails: "Soft mint-sage floral print with magenta & navy border trim",
     tagline: "Pleated sleeveless frock paired with a collared button-up cropped jacket and trouser.",
     description:
-      "A layered Khaddar ensemble featuring a sleeveless pleated frock edged in dark lace, a collared cropped jacket with contrast buttons, and a matching patterned-hem trouser.",
+      "Sleeveless pleated frock, under a short collared jacket.",
     images: [
       "/images/WhatsApp Image 2026-11-24 at 19.23.49.2.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.30.jpeg",
@@ -340,7 +343,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-009",
-    name: "Emerald Geometric Peplum & Wide-Leg Set",
+    name: "Emerald Peplum Set",
     slug: "emerald-geometric-peplum-set",
     pricePkr: 3650,
     isPlaceholderPrice: true,
@@ -349,12 +352,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["30"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (Peplum Shirt + Wide-Leg Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Peplum and wide-leg trouser",
     colorDetails: "Bottle green geometric print with maroon lace trim and patterned hem border",
     tagline: "Flared peplum silhouette with delicate maroon lace edging on sleeves and trouser hems.",
     description:
-      "A graceful deep green Khaddar 2-piece featuring a neat front button placket framed in maroon lace, matching cuff trims, and a patterned border along the flared hem.",
+      "Flared peplum with maroon lace, over a wide-leg trouser.",
     images: [
       "/images/30_1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.33.jpeg",
@@ -367,7 +370,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-010",
-    name: "Crimson Ivory-Buti Kurta & Trouser",
+    name: "Crimson Buti Kurta",
     slug: "crimson-ivory-buti-kurta-set",
     pricePkr: 3450,
     isPlaceholderPrice: true,
@@ -376,12 +379,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["30"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (A-Line Kurta + Straight Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Kurta and trouser",
     colorDetails: "Crimson red base with cream floral motif print and rickrack trim accents",
     tagline: "Warm crimson Khaddar with gathered balloon-cuff sleeves and cream zig-zag borders.",
     description:
-      "Tailored in soft Khaddar for comfortable all-day wear, this crimson floral print kurta pairs gentle elasticated cuffs with coordinated trim detailing on the hem and trousers.",
+      "Cream motifs on crimson, with soft gathered cuffs and zig-zag trim.",
     images: [
       "/images/30_2.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.34.1.jpeg",
@@ -398,7 +401,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-011",
-    name: "Olive Botanical Yoke-Pleated Set",
+    name: "Olive Botanical Kurta",
     slug: "olive-botanical-yoke-pleated-set",
     pricePkr: 3500,
     isPlaceholderPrice: true,
@@ -407,12 +410,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["30"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (Gathered Yoke Kurta + Straight Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Kurta and trouser",
     colorDetails: "Muted olive-charcoal floral print with sage chevron trim",
     tagline: "Softly gathered empire yoke with a notch neckline and coordinated chevron sleeve borders.",
     description:
-      "An understated botanical Khaddar outfit featuring a comfortable notch neckline, gentle front gathers for easy movement, and matching border finishing on cuffs and trousers.",
+      "Notch neck and gathered front, with chevron trim at the cuffs.",
     images: [
       "/images/32_1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.36.jpeg",
@@ -425,7 +428,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-012",
-    name: "Earthy Vine Yoke-Pleated Kurta Set",
+    name: "Earthy Vine Kurta",
     slug: "earthy-vine-yoke-pleated-set",
     pricePkr: 3500,
     isPlaceholderPrice: true,
@@ -434,12 +437,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["30"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (Yoke Kurta + Straight Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Kurta and trouser",
     colorDetails: "Deep olive-brown fine vine print with subtle sage picot lace",
     tagline: "Delicate all-over vine print with fine pleated yoke and tailored trouser cuffs.",
     description:
-      "Stitched from breathable winter Khaddar, this classic two-piece combines a soft notch-neck yoke with delicate vine motifs and neat border accents.",
+      "Fine vine print with a pleated yoke and narrow lace.",
     images: [
       "/images/32_2.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.35.1.jpeg",
@@ -452,7 +455,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-013",
-    name: "Camel & Sage Collared Flared Frock",
+    name: "Camel Collared Frock",
     slug: "camel-sage-collared-flared-frock",
     pricePkr: 3700,
     isPlaceholderPrice: true,
@@ -461,12 +464,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["32"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (Kalidar Collared Frock + Straight Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Frock and trouser",
     colorDetails: "Warm ochre-camel floral print with soft mint-sage geometric border",
     tagline: "Notch neckline and wide flared skirt with mint-sage waistband and cuff borders.",
     description:
-      "Cut for generous twirl and comfort, this warm camel Khaddar frock features a neat notch neckline, coordinated sage-mint waist band, and matching patterned trouser cuffs.",
+      "Wide twirling skirt with a mint waistband and printed cuffs.",
     images: [
       "/images/WhatsApp Image 2026-11-24 at 19.23.49.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.31_2.jpeg",
@@ -480,7 +483,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-014",
-    name: "Turquoise Koti-Overlay Floral Set",
+    name: "Turquoise Koti Frock",
     slug: "turquoise-koti-overlay-floral-set",
     pricePkr: 3550,
     isPlaceholderPrice: true,
@@ -489,12 +492,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["32"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (Attached Koti-Style Frock + Straight Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Frock and trouser",
     colorDetails: "Sea-teal floral block print with deep navy scalloped edging",
     tagline: "Attached curved koti vest front trimmed in navy lace with matching trouser cuffs.",
     description:
-      "A charming turquoise Khaddar frock crafted with a curved vest-style front overlay, crisp navy lace piping, and coordinated floral borders along the hem and sleeves.",
+      "A curved waistcoat front, stitched on and trimmed in navy lace.",
     images: [
       "/images/WhatsApp Image 2026-11-24 at 19.23.49.1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.31_3.jpeg",
@@ -507,7 +510,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-015",
-    name: "Plum & Teal Princess-Panel Kurta Set",
+    name: "Plum Panel Kurta",
     slug: "plum-teal-princess-panel-kurta-set",
     pricePkr: 3400,
     isPlaceholderPrice: true,
@@ -516,12 +519,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["32"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (Paneled A-Line Kurta + Solid Plum Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Kurta and trouser",
     colorDetails: "Deep plum base with teal motif print and teal lace panel seams",
     tagline: "Curved princess-panel seams highlighted with fine teal lace and solid plum trousers.",
     description:
-      "Home-stitched in warm Khaddar, this plum outfit features graceful vertical lace-trimmed panels from yoke to hem, matched with scalloped sleeve and hem lace.",
+      "Long curved panels edged in teal lace, with a plain plum trouser.",
     images: [
       "/images/WhatsApp Image 2026-11-24 at 19.23.48.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.32.jpeg",
@@ -534,7 +537,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-016",
-    name: "Cocoa & Teal Buti Lace Kurta Set",
+    name: "Cocoa Lace Kurta",
     slug: "cocoa-teal-buti-lace-kurta-set",
     pricePkr: 3350,
     isPlaceholderPrice: true,
@@ -543,12 +546,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["32"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (A-Line Lace-Edge Kurta + Solid Cocoa Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Kurta and trouser",
     colorDetails: "Warm cocoa brown with teal floral buti print and teal crochet lace",
     tagline: "Clean A-line silhouette accented with teal crochet lace along side slits, cuffs & hem.",
     description:
-      "An effortless everyday Khaddar two-piece featuring a gentle A-line cut, soft round neckline, and delicate teal crochet lace along the side chalks and bottom hem.",
+      "Simple A-line cut with teal crochet lace at the sides, cuffs and hem.",
     images: [
       "/images/WhatsApp Image 2026-11-24 at 19.23.48.1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.32_1.jpeg",
@@ -561,7 +564,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "amj-017",
-    name: "Emerald Botanical A-Line Kurta Set",
+    name: "Emerald Leaf Kurta",
     slug: "emerald-botanical-aline-kurta-set",
     pricePkr: 3650,
     isPlaceholderPrice: true,
@@ -570,12 +573,12 @@ export const PRODUCTS: Product[] = [
     quantityInStock: 1,
     measurements: draftMeasurements(["34"]),
     fabric: "Khaddar",
-    stitchingType: "Handmade & Home-Stitched",
-    pieces: "2-Piece (A-Line Long Kurta + Printed Trouser)",
+    stitchingType: "By hand, at home",
+    pieces: "Kurta and trouser",
     colorDetails: "Rich emerald green botanical leaf print with delicate green lace trim",
     tagline: "Graceful A-line silhouette with vertical sleeve border panels and patterned trousers.",
     description:
-      "Designed for older girls in Size 34, this emerald green Khaddar two-piece pairs a flowing A-line kurta with fine green lace edging and contrasting patterned trousers.",
+      "Long A-line kurta with green lace, over a patterned trouser.",
     images: [
       "/images/34.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.33.1.jpeg",

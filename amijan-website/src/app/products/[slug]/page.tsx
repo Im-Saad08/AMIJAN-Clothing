@@ -15,7 +15,11 @@ interface ProductPageProps {
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = PRODUCTS.find((p) => p.slug === slug);
-  return product ? { title: product.name, description: product.description } : {};
+  if (!product) return {};
+  return {
+    title: product.name,
+    description: `${product.description} Home-stitched ${product.fabric} for little girls.`,
+  };
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
