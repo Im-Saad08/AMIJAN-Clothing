@@ -1,60 +1,820 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   AMIJAN design tokens
+   Orange  the brand and every main action
+   Yellow  custom stitching, wherever it is offered
+   Peach   quiet surfaces: footer, panels, empty photo frames
+   All three are light colours, so text on them is always ink, never white.
+   Tailwind's own palette is switched off to keep stray colours out.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+
+  --color-orange: #fc9030;
+  --color-orange-deep: #b6460b; /* orange dark enough to read on white */
+  --color-yellow: #ffcf5e;
+  --color-peach: #fed7ba;
+  --color-peach-soft: #fff1e5;
+
+  --color-ink: #3c1f12;
+  --color-muted: #755140;
+  --color-line: #f2dbc9;
+  --color-edge: #bc754c; /* outlines of fields and buttons, 3:1 on white */
+  --color-berry: #9b1c4c; /* sold out and errors */
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   The stitch, AMIJAN's signature
+   It only goes where a line is needed anyway, never as decoration:
+   thread-*   fine stitches between rows, in place of a hairline
+   seam-*     bold stitches where two surfaces join, in the text colour
+   dashed     underlines, the ring inside a chosen option, unfinished (draft) work
+--------------------------------------------------------------------------- */
 :root {
-  --bg-ivory: #fdfbf7;
-  --bg-cream: #f7f2eb;
-  --bg-card: #ffffff;
-  --pastel-lavender: #efeaf6;
-  --pastel-lilac: #8a6aa4;
-  --pastel-blush: #f7dce0;
-  --pastel-peach: #fce8dd;
-  --pastel-mint: #e3f2ec;
-  --pastel-sage: #dce9df;
-  --pastel-yellow: #fdf3d7;
-  --accent-coral: #eb6b73;
-  --accent-orange: #f2995a;
-  --accent-parrot: #6bb36b;
-  --text-dark: #2f2730;
-  --text-muted: #665b68;
-  --border-soft: #eae1d7;
+  --stitch-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='4'%3E%3Cpath d='M2 2h12' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --stitch-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='22'%3E%3Cpath d='M2 2v12' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --thread: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='2'%3E%3Cpath d='M1 1h6' stroke='%23e0a67f' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 @theme inline {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-yeseva), Georgia, "Times New Roman", serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--bg-ivory);
-  color: var(--text-dark);
-  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-.font-serif-brand {
-  font-family: "Cormorant Garamond", var(--font-cormorant), Georgia, Cambria, "Times New Roman", serif;
-}
-
-.stitch-divider {
-  border-top: 1.5px dashed #d6c8e4;
-}
-
-/* Gentle, refined fade-up for sections */
-@keyframes amijan-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+@layer base {
+  html {
+    /* Keeps whatever has focus clear of the sticky header and buying bar */
+    scroll-padding-block: 6rem 5.5rem;
+    scrollbar-color: var(--color-edge) transparent;
   }
-  to {
+
+  body {
+    background-color: #fff;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-yellow);
+    color: var(--color-ink);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-orange-deep);
+  }
+
+  ::placeholder {
+    color: var(--color-muted);
     opacity: 1;
-    transform: translateY(0);
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  a,
+  a span,
+  button {
+    text-decoration-style: dashed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange-deep);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
-.animate-fade-up {
-  animation: amijan-fade-up 0.55s ease-out both;
+/* Colour changes and fades still give feedback; nothing slides, grows or turns. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-property:
+      color, background-color, border-color, text-decoration-color, opacity !important;
+  }
+}
+
+/* --- Layout ------------------------------------------------------------- */
+
+@utility gutter {
+  padding-inline: 1rem;
+  @variant sm {
+    padding-inline: 1.5rem;
+  }
+  @variant lg {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* --- The stitch --------------------------------------------------------- */
+
+@utility thread-t {
+  background-image: var(--thread);
+  background-position: left top;
+  background-repeat: repeat-x;
+}
+
+@utility thread-b {
+  background-image: var(--thread);
+  background-position: left bottom;
+  background-repeat: repeat-x;
+}
+
+@utility seam-x {
+  height: 4px;
+  background-color: currentColor;
+  mask: var(--stitch-x) left center / auto 4px repeat-x;
+}
+
+@utility seam-y {
+  width: 4px;
+  background-color: currentColor;
+  mask: var(--stitch-y) center top / 4px auto repeat-y;
+}
+
+/* --- Controls ----------------------------------------------------------- */
+
+@utility btn {
+  position: relative;
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.625rem 1.625rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    color 200ms,
+    scale 150ms;
+
+  &:active {
+    scale: 0.98;
+  }
+
+  /* Pointing at a button sews it on. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1.5px dashed currentColor;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 200ms;
+    pointer-events: none;
+  }
+
+  &:hover::after {
+    opacity: 0.55;
+  }
+}
+
+@utility btn-primary {
+  background-color: var(--color-orange);
+  color: var(--color-ink);
+
+  &:hover {
+    background-color: var(--color-yellow);
+  }
+}
+
+@utility btn-outline {
+  border: 1px solid var(--color-edge);
+  background-color: #fff;
+  color: var(--color-ink);
+
+  &:hover {
+    border-color: var(--color-ink);
+    background-color: var(--color-peach-soft);
+  }
+}
+
+/* The main action where the surface itself is orange, yellow or peach */
+@utility btn-dark {
+  background-color: var(--color-ink);
+  color: #fff;
+
+  &:hover {
+    background-color: #fff;
+    color: var(--color-ink);
+  }
+}
+
+/* The invisible ::after makes a line of text as easy to tap as a button. */
+@utility text-link {
+  position: relative;
+  color: var(--color-orange-deep);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-orange);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 200ms;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.25rem;
+  }
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* 16px text on phones stops iOS zooming into the field on focus */
+@utility field {
+  width: 100%;
+  min-height: 2.875rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 0.625rem;
+  background-color: #fff;
+  padding: 0.625rem 0.875rem;
+  font-size: 1rem;
+  color: var(--color-ink);
+
+  &:focus-visible {
+    border-color: var(--color-orange-deep);
+    outline-offset: 0;
+  }
+
+  @variant sm {
+    font-size: 0.9375rem;
+  }
+}
+
+/* A single choice in a group: sizes, filters, occasion */
+@utility choice {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-edge);
+  border-radius: 999px;
+  background-color: #fff;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    color 200ms;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-ink);
+    background-color: var(--color-peach-soft);
+  }
+
+  &[aria-pressed="true"],
+  &[aria-pressed="true"]:hover {
+    border-color: var(--color-ink);
+    background-color: var(--color-orange);
+    font-weight: 600;
+  }
+
+  &[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1.5px dashed currentColor;
+    border-radius: inherit;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  &:disabled {
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--color-muted);
+    text-decoration-line: line-through;
+  }
+}
+
+/* A <select> styled as a choice, with a chevron in place of the system arrow */
+@utility choice-select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b6460b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.875rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+}
+
+/* --- Photography -------------------------------------------------------- */
+
+/* The gradient lives on the caption and is measured from the top of the text, so
+   the first line stays readable however many lines a product name runs to. */
+@utility photo-caption {
+  --fade: 3.25rem;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: var(--fade) 0.875rem 0.875rem;
+  color: #fff;
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(0 0 0 / 0.16) calc(var(--fade) * 0.35),
+    rgb(0 0 0 / 0.42) calc(var(--fade) * 0.72),
+    rgb(0 0 0 / 0.57) var(--fade),
+    rgb(0 0 0 / 0.72)
+  );
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.35);
+
+  @variant lg {
+    --fade: 6rem;
+    padding: var(--fade) 1.5rem 1.375rem;
+  }
+}
+
+/* Drawn on a layer above the photograph, which would otherwise cover it. */
+.photo-link:focus-visible {
+  outline: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 4px solid var(--color-ink);
+    outline: 3px solid #fff;
+    outline-offset: -7px;
+    pointer-events: none;
+  }
+}
+
+/* Deep orange disappears on the brand colours, so focus turns to ink there. */
+.on-brand :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* --- Measuring lines ---------------------------------------------------- */
+
+/* A white tape under each stitched line keeps it readable over print and fur alike. */
+.measure-tape,
+.measure-stitch {
+  vector-effect: non-scaling-stroke;
+}
+
+.measure-tape {
+  stroke: #fff;
+  stroke-width: 8px;
+}
+
+.measure-stitch {
+  stroke: var(--color-orange-deep);
+  stroke-width: 2.5px;
+  stroke-dasharray: 9 7;
+}
+
+/* --- The footer --------------------------------------------------------- */
+
+/* The logo file's white is a shade off, which would show as a faint box at this size. */
+.footer-logo {
+  filter: brightness(1.03);
+}
+
+/* As the page reaches its end the logo is sewn on from left to right, then a running
+   stitch closes the hem below it. Both follow the scroll, and both are simply there in
+   browsers without scroll-driven animation. The clip sits on the logo itself: on a parent
+   it would cut the logo off from the peach it is multiplied onto. The zeros matter: left
+   out, the page's scroll-padding counts as part of the timeline and both finish too late. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes sew {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+
+    .footer-logo {
+      animation: sew linear both;
+      animation-timeline: view(0px);
+      animation-range: entry 15% entry 98%;
+    }
+
+    .footer-hem {
+      view-timeline: --hem;
+      view-timeline-inset: 0px;
+    }
+
+    .footer-stitch {
+      animation: sew linear both;
+      animation-timeline: --hem;
+      animation-range: entry 10% entry 95%;
+    }
+  }
+}
+
+/* --- The moving strip --------------------------------------------------- */
+
+/* The gap sits inside each item, so a third of the row is exactly one loop. */
+.strip-track {
+  display: flex;
+  width: max-content;
+}
+
+.strip-item {
+  flex: none;
+  width: 62vw;
+  padding-right: 0.125rem;
+
+  @variant sm {
+    width: 40vw;
+    padding-right: 0.25rem;
+  }
+  @variant lg {
+    width: min(28vw, 30rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes strip-drift {
+    to {
+      translate: calc(-100% / 3) 0;
+    }
+  }
+
+  .strip {
+    overflow: clip;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .strip-track {
+    animation: strip-drift 60s linear infinite;
+  }
+}
+
+/* No drifting: one row that scrolls by hand, and nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .strip-copy,
+  .strip-button {
+    display: none;
+  }
+}
+
+/* --- The clothes rail --------------------------------------------------- */
+
+/* Every picture is drawn with the rail 2.4% from its top and the hook at its centre,
+   so the two views of an outfit swap in place and swing from the same point. */
+.rail {
+  --outfit: clamp(20rem, min(36vw, 62svh), 40rem); /* height of the pictures */
+  --rail-edge: 2.5rem;
+  --aside: 2.5rem; /* how far the others move over */
+  --caption: min(15rem, 23vw);
+  position: relative;
+  overflow: hidden;
+}
+
+.rail-rod {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--outfit) * 0.024);
+  height: calc(var(--outfit) * 0.021);
+  translate: 0 -50%;
+  background-image: linear-gradient(
+    #a97a34,
+    #f6e0a8 28%,
+    #d9ad5f 55%,
+    #8a5d22 92%,
+    #a97a34
+  );
+  box-shadow: 0 0.625rem 0.875rem rgb(60 31 18 / 0.14);
+}
+
+.rail-track {
+  position: relative;
+  display: flex;
+  padding-inline: var(--rail-edge);
+}
+
+.rail-item {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+
+  &[data-facing] {
+    z-index: 1;
+  }
+}
+
+.rail-link {
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible .rail-caption {
+    outline: 2px solid var(--color-orange-deep);
+    outline-offset: 0.375rem;
+    border-radius: 0.25rem;
+  }
+}
+
+/* The slot itself catches the pointer; the pictures overhang it without getting in the way. */
+.rail-outfit {
+  display: block;
+  position: relative;
+  height: var(--outfit);
+  pointer-events: none;
+  transition: translate 620ms var(--ease-soft);
+
+  [data-aside="left"] & {
+    translate: calc(var(--aside) * -1) 0;
+  }
+  [data-aside="right"] & {
+    translate: var(--aside) 0;
+  }
+}
+
+.rail-swing {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 2.4%;
+}
+
+.rail-side,
+.rail-front {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  translate: -50% 0;
+  user-select: none;
+}
+
+/* The turn: the front opens out from the width of the side view, on top of it, and
+   the side view only goes once it is covered, so the outfit is never see-through. */
+.rail-side {
+  transition:
+    opacity 100ms linear 180ms,
+    scale 420ms var(--ease-soft);
+
+  [data-facing] & {
+    opacity: 0;
+    scale: 1.6 1;
+    transition-delay: 90ms, 0ms;
+  }
+}
+
+.rail-front {
+  opacity: 0;
+  scale: 0.38 1;
+  transition:
+    opacity 120ms linear 200ms,
+    scale 420ms var(--ease-soft);
+
+  [data-facing] & {
+    opacity: 1;
+    scale: 1 1;
+    transition-duration: 100ms, 620ms;
+    transition-delay: 0ms;
+  }
+}
+
+/* A price tag tied to the hook, put away once the outfit turns round */
+.rail-tag {
+  position: absolute;
+  top: 6.2%;
+  left: calc(50% + 0.75rem);
+  rotate: 5deg;
+  border-radius: 0.25rem;
+  background-color: #fff;
+  padding: 0.25rem 0.5rem 0.25rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 0.25rem 0.625rem rgb(60 31 18 / 0.14);
+  transition: opacity 200ms 160ms;
+
+  /* punched hole */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.375rem;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    translate: 0 -50%;
+    border-radius: 999px;
+    background-color: var(--color-edge);
+  }
+
+  /* thread */
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(100% - 0.5rem);
+    width: 1.25rem;
+    height: 1px;
+    rotate: 24deg;
+    transform-origin: right;
+    background-color: var(--color-edge);
+  }
+
+  [data-facing] & {
+    opacity: 0;
+    transition-delay: 0ms;
+  }
+}
+
+.rail-caption {
+  display: block;
+  width: var(--caption);
+  min-height: 5.5rem;
+  margin: 0.25rem 0 3.5rem 50%;
+  translate: -50% 0;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  transition: opacity 160ms;
+
+  [data-facing] & {
+    opacity: 1;
+    transition: opacity 260ms 160ms;
+  }
+}
+
+/* Touch screens and narrow windows: swipe the rail, the middle outfit faces you. */
+@media not ((hover: hover) and (min-width: 48rem)) {
+  .rail {
+    --outfit: clamp(22rem, min(108vw, 60svh), 34rem);
+    --slot: clamp(9.5rem, 46vw, 16rem);
+    --aside: 1.75rem;
+    --caption: 15rem;
+  }
+
+  .rail-track {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-inline: calc(50% - var(--slot) / 2);
+  }
+
+  .rail-item {
+    flex: 0 0 var(--slot);
+    scroll-snap-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rail-swing {
+    20% {
+      rotate: -2.4deg;
+    }
+    48% {
+      rotate: 1.5deg;
+    }
+    74% {
+      rotate: -0.6deg;
+    }
+  }
+
+  [data-facing] .rail-swing {
+    animation: rail-swing 1300ms ease-in-out;
+  }
+}
+
+/* Without movement the two views simply cross-fade in place. */
+@media (prefers-reduced-motion: reduce) {
+  .rail-side,
+  .rail-front {
+    scale: 1 !important;
+  }
+  .rail-outfit {
+    translate: none !important;
+  }
+}
+
+/* --- Overlays (native <dialog>) ----------------------------------------- */
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(60 31 18 / 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .overlay {
+    transition:
+      translate 380ms var(--ease-soft),
+      opacity 240ms,
+      overlay 380ms allow-discrete,
+      display 380ms allow-discrete;
+
+    &::backdrop {
+      opacity: 0;
+      transition:
+        opacity 300ms,
+        overlay 380ms allow-discrete,
+        display 380ms allow-discrete;
+    }
+
+    &[open]::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      &[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+
+  .overlay-right:not([open]) {
+    translate: 100% 0;
+  }
+  .overlay-left:not([open]) {
+    translate: -100% 0;
+  }
+  .overlay-top:not([open]) {
+    translate: 0 -100%;
+  }
+  .overlay-center:not([open]) {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+
+  @starting-style {
+    .overlay-right[open] {
+      translate: 100% 0;
+    }
+    .overlay-left[open] {
+      translate: -100% 0;
+    }
+    .overlay-top[open] {
+      translate: 0 -100%;
+    }
+    .overlay-center[open] {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+
+  /* The one entrance on the site: the hero photographs settle into frame. */
+  @keyframes hero-settle {
+    from {
+      scale: 1.07;
+    }
+    to {
+      scale: 1;
+    }
+  }
+
+  .hero-photo {
+    animation: hero-settle 1100ms var(--ease-soft) both;
+  }
+  .hero-photo-2 {
+    animation-delay: 120ms;
+  }
 }

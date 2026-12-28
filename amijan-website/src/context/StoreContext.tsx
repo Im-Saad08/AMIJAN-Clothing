@@ -1,6 +1,12 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { PRODUCTS, type Product } from "@/data/products";
 
 export interface CartItem {
@@ -155,8 +161,25 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function useStore() {
+const subscribeNever = () => () => {};
+
+/** What the server renders: it cannot see the bag or wishlist saved in the browser. */
+const EMPTY_SAVED_STATE = {
+  cart: [],
+  wishlist: [],
+  cartCount: 0,
+  isWishlisted: () => false,
+} satisfies Partial<StoreContextType>;
+
+export function useStore(): StoreContextType {
   const ctx = useContext(StoreContext);
+  // Components inside <Suspense> can hydrate after the saved bag has loaded. Until each one
+  // has hydrated, give it the same empty state the server used so the HTML matches.
+  const isHydrated = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false
+  );
   if (!ctx) throw new Error("useStore must be used inside StoreProvider");
-  return ctx;
+  return isHydrated ? ctx : { ...ctx, ...EMPTY_SAVED_STATE };
 }

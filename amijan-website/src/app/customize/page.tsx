@@ -1,10 +1,70 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Sparkles, Upload, X, MessageCircle, Ruler, CheckCircle2 } from "lucide-react";
-import { ALL_STANDARD_SIZES, SITE_CONFIG } from "@/data/site-config";
+import Image from "next/image";
+import { ChevronDown, MessageCircle, Upload, X } from "lucide-react";
+import { ALL_STANDARD_SIZES, HOMEPAGE, SITE_CONFIG } from "@/data/site-config";
 import { buildWhatsAppUrl } from "@/data/products";
+import { PageHeader } from "@/components/PageHeader";
 import { SizeGuideTable } from "@/components/SizeGuideTable";
+
+function ChoiceField<T extends string>({
+  label,
+  labelHidden = false,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  /** For a group whose section heading already says the same thing. */
+  labelHidden?: boolean;
+  options: { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div role="group" aria-label={label}>
+      {!labelHidden && <p className="mb-2 font-semibold">{label}</p>}
+      <div className="flex flex-wrap gap-1.5">
+        {options.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={value === option.value}
+            onClick={() => onChange(option.value)}
+            className="choice"
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TextField({
+  label,
+  value,
+  onChange,
+  ...input
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+} & Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange">) {
+  return (
+    <label className="block">
+      <span className="mb-2 block font-semibold">{label}</span>
+      <input
+        type="text"
+        {...input}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="field"
+      />
+    </label>
+  );
+}
 
 export default function CustomizePage() {
   const [parentName, setParentName] = useState("");
@@ -58,22 +118,23 @@ export default function CustomizePage() {
       "Assalam-o-Alaikum AMIJAN! I would like to request a CUSTOM-STITCHED outfit for my little girl:",
       "",
       `• Parent Name: ${parentName || "Not specified"}`,
-      city ? `• City: ${city}` : "",
-      childAge ? `• Child Age: ${childAge}` : "",
+      city ? `• City: ${city}` : null,
+      childAge ? `• Child Age: ${childAge}` : null,
       `• Category: ${occasion} · ${season} · ${craft}`,
       `• Base Size: ${baseSize}`,
-      trouserLen ? `• Custom Trouser Length: ${trouserLen}"` : "",
-      shirtLen ? `• Custom Shirt Length: ${shirtLen}"` : "",
-      chestWidth ? `• Custom Chest: ${chestWidth}"` : "",
-      sleevesLen ? `• Custom Sleeves: ${sleevesLen}"` : "",
-      notes ? `• Design / Lace / Colour Notes: ${notes}` : "",
+      trouserLen ? `• Custom Trouser Length: ${trouserLen}"` : null,
+      shirtLen ? `• Custom Shirt Length: ${shirtLen}"` : null,
+      chestWidth ? `• Custom Chest: ${chestWidth}"` : null,
+      sleevesLen ? `• Custom Sleeves: ${sleevesLen}"` : null,
+      notes ? `• Design / Lace / Colour Notes: ${notes}` : null,
       refImages.length > 0
         ? `• Reference Images Selected (${refImages.length}): ${refImages
             .map((r) => r.name)
             .join(", ")} — (I will attach these photos in this WhatsApp chat)`
-        : "",
+        : null,
     ]
-      .filter(Boolean)
+      // null = line not needed; "" = intentional blank line
+      .filter((line) => line !== null)
       .join("\n");
 
     window.open(
@@ -83,287 +144,208 @@ export default function CustomizePage() {
     );
   };
 
+  const sectionTitle = "font-display text-2xl text-orange-deep sm:text-3xl";
+
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
-      {/* Header */}
-      <div className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFEAF6] text-[#6E508A] text-xs font-semibold">
-          <Sparkles className="w-3.5 h-3.5 text-[#EB6B73]" />
-          <span>Home-Stitched to Your Child’s Fit</span>
-        </div>
-        <h1 className="font-serif-brand text-4xl sm:text-5xl font-semibold text-[#2F2730]">
-          Customize an Outfit
-        </h1>
-        <p className="text-sm sm:text-base text-[#665B68] leading-relaxed">
-          Because AMIJAN clothes are stitched by hand at home, we can tailor a little girl’s outfit to your exact measurements, fabric preference, or inspiration photos.
-        </p>
-      </div>
-
-      {/* Form Card */}
-      <form
-        onSubmit={handleSubmit}
-        className="rounded-3xl bg-white border border-[#EAE1D7] p-6 sm:p-10 shadow-2xs space-y-8"
-      >
-        {/* 1. Parent & Child Info */}
-        <div className="space-y-4">
-          <h2 className="font-serif-brand text-2xl font-semibold text-[#2F2730] border-b border-dashed border-[#EAE1D7] pb-2">
-            1. Parent & Child Details
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#2F2730]">Your Name *</label>
-              <input
-                type="text"
-                required
-                value={parentName}
-                onChange={(e) => setParentName(e.target.value)}
-                placeholder="e.g. Sara Ahmed"
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
+    <div className="lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <form onSubmit={handleSubmit} className="pb-20">
+        <PageHeader title="Customize an outfit" />
+        <div className="gutter space-y-14">
+          <section className="space-y-5">
+            <h2 className={sectionTitle}>Outfit</h2>
+            <div className="flex flex-wrap gap-x-10 gap-y-5">
+              <ChoiceField
+                label="Occasion"
+                value={occasion}
+                onChange={setOccasion}
+                options={[
+                  { value: "Casual", label: "Casual" },
+                  { value: "Formal", label: "Formal" },
+                ]}
+              />
+              <ChoiceField
+                label="Season"
+                value={season}
+                onChange={setSeason}
+                options={[
+                  { value: "Winter", label: "Winter" },
+                  { value: "Summer", label: "Summer" },
+                ]}
+              />
+              <ChoiceField
+                label="Style"
+                value={craft}
+                onChange={setCraft}
+                options={[
+                  { value: "Printed (Home-Stitched)", label: "Printed" },
+                  { value: "Hand-Embroidered", label: "Hand-embroidered" },
+                ]}
               />
             </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#2F2730]">City</label>
-              <input
-                type="text"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                placeholder="e.g. Lahore"
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
+          </section>
+
+          <section className="space-y-5">
+            <h2 className={sectionTitle}>Size</h2>
+            <ChoiceField
+              label="Size"
+              labelHidden
+              value={baseSize}
+              onChange={setBaseSize}
+              options={["Custom", ...ALL_STANDARD_SIZES].map((size) => ({
+                value: size,
+                label: size === "Custom" ? "Custom fit" : size,
+              }))}
+            />
+            <p className="text-muted">In inches, if you know them</p>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <TextField
+                label="Trouser"
+                inputMode="decimal"
+                placeholder="26"
+                value={trouserLen}
+                onChange={setTrouserLen}
+              />
+              <TextField
+                label="Shirt"
+                inputMode="decimal"
+                placeholder="24"
+                value={shirtLen}
+                onChange={setShirtLen}
+              />
+              <TextField
+                label="Chest"
+                inputMode="decimal"
+                placeholder="14"
+                value={chestWidth}
+                onChange={setChestWidth}
+              />
+              <TextField
+                label="Sleeves"
+                inputMode="decimal"
+                placeholder="14"
+                value={sleevesLen}
+                onChange={setSleevesLen}
               />
             </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#2F2730]">Girl’s Age</label>
-              <input
-                type="text"
-                value={childAge}
-                onChange={(e) => setChildAge(e.target.value)}
-                placeholder="e.g. 5 years"
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* 2. Outfit Style Selection */}
-        <div className="space-y-4">
-          <h2 className="font-serif-brand text-2xl font-semibold text-[#2F2730] border-b border-dashed border-[#EAE1D7] pb-2">
-            2. Choose Occasion, Season & Craft
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#2F2730]">Occasion</label>
-              <div className="grid grid-cols-2 gap-2">
-                {(["Casual", "Formal"] as const).map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setOccasion(opt)}
-                    className={`py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
-                      occasion === opt
-                        ? "bg-[#8A6AA4] text-white border-[#8A6AA4]"
-                        : "bg-[#FDFBF7] text-[#4D424E] border-[#EAE1D7]"
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
+            <details className="group thread-t">
+              <summary className="flex min-h-12 list-none items-center justify-between gap-4 font-semibold transition-colors hover:text-orange-deep [&::-webkit-details-marker]:hidden">
+                Size chart
+                <ChevronDown
+                  className="size-5 text-orange-deep transition-[rotate] duration-200 group-open:rotate-180"
+                  aria-hidden
+                />
+              </summary>
+              <div className="pb-6">
+                <SizeGuideTable />
               </div>
-            </div>
+            </details>
+          </section>
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#2F2730]">Season</label>
-              <div className="grid grid-cols-2 gap-2">
-                {(["Winter", "Summer"] as const).map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setSeason(opt)}
-                    className={`py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
-                      season === opt
-                        ? "bg-[#8A6AA4] text-white border-[#8A6AA4]"
-                        : "bg-[#FDFBF7] text-[#4D424E] border-[#EAE1D7]"
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#2F2730]">Style / Craft</label>
-              <div className="grid grid-cols-2 gap-2">
-                {(["Printed (Home-Stitched)", "Hand-Embroidered"] as const).map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setCraft(opt)}
-                    className={`py-2.5 px-2 rounded-xl text-[11px] font-semibold border transition-colors ${
-                      craft === opt
-                        ? "bg-[#8A6AA4] text-white border-[#8A6AA4]"
-                        : "bg-[#FDFBF7] text-[#4D424E] border-[#EAE1D7]"
-                    }`}
-                  >
-                    {opt === "Printed (Home-Stitched)" ? "Printed" : "Embroidered"}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 3. Measurements */}
-        <div className="space-y-4">
-          <div className="flex items-center justify-between border-b border-dashed border-[#EAE1D7] pb-2">
-            <h2 className="font-serif-brand text-2xl font-semibold text-[#2F2730]">
-              3. Size & Custom Measurements (Inches)
-            </h2>
-            <span className="inline-flex items-center gap-1 text-xs text-[#8A6AA4]">
-              <Ruler className="w-3.5 h-3.5" />
-              <span>See chart below</span>
-            </span>
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-xs font-semibold text-[#2F2730]">
-              Pick a Standard Size or Choose Custom
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {["Custom", ...ALL_STANDARD_SIZES].map((sz) => (
-                <button
-                  key={sz}
-                  type="button"
-                  onClick={() => setBaseSize(sz)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-                    baseSize === sz
-                      ? "bg-[#8A6AA4] text-white border-[#8A6AA4]"
-                      : "bg-[#FDFBF7] text-[#4D424E] border-[#EAE1D7]"
-                  }`}
-                >
-                  {sz === "Custom" ? "Custom Fit" : `Size ${sz}`}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-            <input
-              type="text"
-              value={trouserLen}
-              onChange={(e) => setTrouserLen(e.target.value)}
-              placeholder='Trouser Length (e.g. 26")'
-              className="px-3.5 py-2.5 text-xs rounded-xl border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
-            />
-            <input
-              type="text"
-              value={shirtLen}
-              onChange={(e) => setShirtLen(e.target.value)}
-              placeholder='Shirt Length (e.g. 24")'
-              className="px-3.5 py-2.5 text-xs rounded-xl border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
-            />
-            <input
-              type="text"
-              value={chestWidth}
-              onChange={(e) => setChestWidth(e.target.value)}
-              placeholder='Chest Width (e.g. 14")'
-              className="px-3.5 py-2.5 text-xs rounded-xl border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
-            />
-            <input
-              type="text"
-              value={sleevesLen}
-              onChange={(e) => setSleevesLen(e.target.value)}
-              placeholder='Sleeves (e.g. 14")'
-              className="px-3.5 py-2.5 text-xs rounded-xl border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
-            />
-          </div>
-        </div>
-
-        {/* 4. Design Notes & Reference Photos */}
-        <div className="space-y-4">
-          <h2 className="font-serif-brand text-2xl font-semibold text-[#2F2730] border-b border-dashed border-[#EAE1D7] pb-2">
-            4. Design Notes & Reference Images
-          </h2>
-
-          <textarea
-            rows={4}
-            required
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder="Describe the design, neckline, lace, colours, or any outfit from our catalogue you'd like stitched in your girl's size..."
-            className="w-full px-4 py-3 text-sm rounded-xl border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
-          />
-
-          <div className="space-y-3">
-            <div className="space-y-1">
-              <label className="block text-xs font-semibold text-[#2F2730]">
-                Attach Reference Pictures (up to 4 photos)
+          <section className="space-y-5">
+            <h2 className={sectionTitle}>Design</h2>
+            <div>
+              <label htmlFor="design-notes" className="mb-2 block font-semibold">
+                Your idea
               </label>
-              <p className="text-xs text-[#665B68]">
-                Note: WhatsApp links can’t upload photos automatically, so your selections are previewed here and listed by name—simply attach them when WhatsApp opens.
-              </p>
-            </div>
-            <label className="flex flex-col items-center justify-center gap-2 p-6 rounded-2xl border-2 border-dashed border-[#D6C8E4] bg-[#FDFBF7] hover:bg-[#EFEAF6]/35 cursor-pointer transition-colors">
-              <Upload className="w-5 h-5 text-[#8A6AA4]" />
-              <span className="text-xs font-medium text-[#4D424E]">
-                Click to select inspiration photos from your phone or computer
-              </span>
-              <input
-                type="file"
-                accept="image/*"
-                multiple
-                onChange={handleFiles}
-                className="hidden"
+              <textarea
+                id="design-notes"
+                rows={5}
+                required
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Colours, lace, neckline"
+                className="field"
               />
-            </label>
+            </div>
 
-            {refImages.length > 0 && (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                {refImages.map((img, idx) => (
-                  <div
-                    key={`${img.name}-${idx}`}
-                    className="relative rounded-xl overflow-hidden border border-[#EAE1D7] bg-white aspect-square"
-                  >
-                    <img
-                      src={img.preview}
-                      alt={img.name}
-                      className="w-full h-full object-cover"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => removeImage(idx)}
-                      aria-label="Remove reference image"
-                      className="absolute top-1.5 right-1.5 p-1 rounded-full bg-white/90 text-[#EB6B73] shadow-xs"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
+            <div>
+              <p className="mb-2 font-semibold">Photos (optional, up to 4)</p>
+              <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-edge p-6 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-orange-deep hover:bg-peach-soft">
+                <Upload className="size-5 text-orange-deep" aria-hidden />
+                <span className="font-medium">Choose photos</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={handleFiles}
+                  className="sr-only"
+                />
+              </label>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Attach them again in WhatsApp.
+              </p>
 
-        {/* Submit */}
-        <div className="pt-2 space-y-3">
-          <button
-            type="submit"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#6BB36B] text-white text-sm font-semibold hover:bg-[#599d59] transition-colors shadow-xs"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>Send Custom Request via WhatsApp ({SITE_CONFIG.whatsappNumber})</span>
+              {refImages.length > 0 && (
+                <ul className="mt-4 grid grid-cols-2 gap-1 sm:grid-cols-4">
+                  {refImages.map((img, idx) => (
+                    <li key={img.preview} className="relative aspect-square bg-peach">
+                      {/* A local preview of the visitor's own file, so there is nothing to optimise. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={img.preview}
+                        alt={img.name}
+                        className="size-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeImage(idx)}
+                        aria-label={`Remove ${img.name}`}
+                        className="absolute top-1.5 right-1.5 grid size-11 place-items-center rounded-full bg-white transition-colors hover:bg-peach"
+                      >
+                        <X className="size-5" aria-hidden />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+
+          <section className="space-y-5">
+            <h2 className={sectionTitle}>You and her</h2>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <TextField
+                label="Your name"
+                required
+                autoComplete="name"
+                value={parentName}
+                onChange={setParentName}
+              />
+              <TextField
+                label="City (optional)"
+                autoComplete="address-level2"
+                value={city}
+                onChange={setCity}
+              />
+              <TextField
+                label="Her age (optional)"
+                placeholder="5 years"
+                value={childAge}
+                onChange={setChildAge}
+              />
+            </div>
+          </section>
+
+          <button type="submit" className="btn btn-primary w-full sm:w-auto">
+            <MessageCircle className="size-[1.125rem]" aria-hidden />
+            Send on WhatsApp
           </button>
-
-          <div className="flex items-start gap-2 text-xs text-[#665B68]">
-            <CheckCircle2 className="w-4 h-4 text-[#6BB36B] shrink-0 mt-0.5" />
-            <span>
-              Submitting opens WhatsApp with all your measurements and notes pre-filled. If you selected reference photos above, simply attach them in the WhatsApp chat!
-            </span>
-          </div>
         </div>
       </form>
 
-      {/* Size Chart Reference */}
-      <SizeGuideTable />
+      <div className="relative hidden bg-peach lg:block">
+        <div className="sticky top-19">
+          <div className="relative h-[calc(100svh-4.75rem)]">
+            <Image
+              src={HOMEPAGE.customizeImage}
+              alt="A finished AMIJAN outfit on its hanger"
+              fill
+              sizes="42vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

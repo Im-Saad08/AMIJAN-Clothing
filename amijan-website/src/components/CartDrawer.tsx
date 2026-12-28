@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { X, Plus, Minus, Trash2, Gift, MessageCircle, ShoppingBag, Banknote, CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Gift, MessageCircle, Minus, Plus, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { PRODUCTS, formatPkr, buildWhatsAppUrl } from "@/data/products";
 import { SITE_CONFIG } from "@/data/site-config";
+import { Overlay } from "@/components/Overlay";
 
 export function CartDrawer() {
   const { cart, isCartOpen, setIsCartOpen, updateCartQty, removeFromCart, clearCart } =
@@ -16,16 +18,28 @@ export function CartDrawer() {
   const [customerAddress, setCustomerAddress] = useState("");
   const [orderSent, setOrderSent] = useState(false);
 
-  if (!isCartOpen) return null;
+  const close = () => setIsCartOpen(false);
 
   const detailedItems = cart
     .map((item) => {
       const product = PRODUCTS.find((p) => p.id === item.productId);
-      return product ? { ...item, product } : null;
+      if (!product) return null;
+      // The bag is saved in the browser, so stock may have changed since the item was added.
+      const isAvailable =
+        product.inStock &&
+        (product.availableSizes.length === 0 ||
+          product.availableSizes.includes(item.size));
+      const quantity = isAvailable
+        ? Math.min(item.quantity, product.quantityInStock)
+        : 0;
+      return { ...item, product, quantity };
     })
     .filter((x): x is NonNullable<typeof x> => x !== null);
 
-  const subtotal = detailedItems.reduce(
+  // Sold-out items stay visible in the bag but are never charged or ordered.
+  const orderItems = detailedItems.filter((item) => item.quantity > 0);
+
+  const subtotal = orderItems.reduce(
     (sum, item) => sum + item.product.pricePkr * item.quantity,
     0
   );
@@ -33,14 +47,14 @@ export function CartDrawer() {
   const qualifiesFreeShipping =
     subtotal >= SITE_CONFIG.shipping.freeShippingThresholdPkr;
   const shippingCost =
-    detailedItems.length === 0
+    orderItems.length === 0
       ? 0
       : qualifiesFreeShipping
       ? 0
       : SITE_CONFIG.shipping.flatRatePkr;
   const total = subtotal + shippingCost;
 
-  const lines = detailedItems.map(
+  const lines = orderItems.map(
     (item, idx) =>
       `${idx + 1}. ${item.product.name} — Size ${item.size} × ${item.quantity} (${formatPkr(
         item.product.pricePkr * item.quantity
@@ -55,13 +69,14 @@ export function CartDrawer() {
     `Subtotal: ${formatPkr(subtotal)}`,
     `Shipping (Draft estimate): ${shippingCost === 0 ? "Free" : formatPkr(shippingCost)}`,
     `Estimated Total: ${formatPkr(total)}`,
-    SITE_CONFIG.mysteryGift.enabled ? "Mystery Gift: Included (Complimentary)" : "",
-    SITE_CONFIG.shipping.codEnabled ? "Payment Method: Cash on Delivery (COD)" : "",
-    customerName ? `Name: ${customerName}` : "",
-    customerCity ? `City: ${customerCity}` : "",
-    customerAddress ? `Address: ${customerAddress}` : "",
+    SITE_CONFIG.mysteryGift.enabled ? "Mystery Gift: Included (Complimentary)" : null,
+    SITE_CONFIG.shipping.codEnabled ? "Payment Method: Cash on Delivery (COD)" : null,
+    customerName ? `Name: ${customerName}` : null,
+    customerCity ? `City: ${customerCity}` : null,
+    customerAddress ? `Address: ${customerAddress}` : null,
   ]
-    .filter(Boolean)
+    // null = line not needed; "" = intentional blank line
+    .filter((line) => line !== null)
     .join("\n");
 
   const whatsappOrderUrl = buildWhatsAppUrl(
@@ -70,240 +85,236 @@ export function CartDrawer() {
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-[#2F2730]/35 backdrop-blur-xs"
-        onClick={() => setIsCartOpen(false)}
-      />
-
-      {/* Drawer */}
-      <aside
-        aria-label="Shopping Bag"
-        className="relative z-10 w-full max-w-md bg-[#FDFBF7] h-full flex flex-col shadow-2xl border-l border-[#EAE1D7]"
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#EAE1D7] bg-white">
-          <div className="flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-[#8A6AA4]" />
-            <h2 className="font-serif-brand text-xl font-semibold text-[#2F2730]">
-              Your Shopping Bag
-            </h2>
-          </div>
+    <Overlay open={isCartOpen} onClose={close} label="Shopping bag" placement="right">
+      <div className="flex h-full flex-col">
+        <div className="flex h-16 shrink-0 items-center justify-between thread-b px-5">
+          <h2 className="font-display text-2xl text-orange-deep">Your bag</h2>
           <button
             type="button"
-            onClick={() => setIsCartOpen(false)}
+            onClick={close}
             aria-label="Close shopping bag"
-            className="p-2 rounded-full hover:bg-[#F7F2EB] text-[#4D424E]"
+            className="-mr-2.5 grid size-11 place-items-center rounded-full transition-colors hover:bg-peach"
           >
-            <X className="w-5 h-5" />
+            <X className="size-6" aria-hidden />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
-          {detailedItems.length === 0 ? (
-            <div className="text-center py-14 space-y-4">
-              <div className="w-14 h-14 mx-auto rounded-full bg-[#EFEAF6] flex items-center justify-center text-[#8A6AA4]">
-                <ShoppingBag className="w-6 h-6" />
-              </div>
-              <p className="font-serif-brand text-xl text-[#2F2730]">
-                Your bag is currently empty
-              </p>
-              <p className="text-sm text-[#665B68]">
-                Explore our home-stitched Khaddar outfits for little girls.
-              </p>
-              <Link
-                href="/shop"
-                onClick={() => setIsCartOpen(false)}
-                className="inline-block px-5 py-2.5 rounded-full bg-[#8A6AA4] text-white text-sm font-medium hover:bg-[#775890] transition-colors"
-              >
-                Shop the Collection
-              </Link>
-            </div>
-          ) : (
-            <>
-              <div className="space-y-3">
+        {detailedItems.length === 0 ? (
+          <div className="flex flex-1 flex-col items-center justify-center px-8 pb-16 text-center">
+            <p className="font-display text-3xl text-orange-deep">Your bag is empty</p>
+            <Link href="/shop" onClick={close} className="btn btn-primary mt-7">
+              Shop outfits
+            </Link>
+          </div>
+        ) : (
+          <>
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5">
+              <ul>
                 {detailedItems.map(({ product, size, quantity }) => (
-                  <div
+                  <li
                     key={`${product.id}-${size}`}
-                    className="flex gap-3 p-3 rounded-xl bg-white border border-[#EAE1D7]"
+                    className="flex gap-4 thread-b py-5"
                   >
-                    <img
-                      src={product.images[0]}
-                      alt={product.name}
-                      className="w-20 h-24 object-cover object-top rounded-lg bg-[#F7F2EB] shrink-0"
-                    />
-                    <div className="flex-1 min-w-0 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-start justify-between gap-2">
-                          <Link
-                            href={`/products/${product.slug}`}
-                            onClick={() => setIsCartOpen(false)}
-                            className="font-serif-brand text-base font-semibold text-[#2F2730] hover:text-[#8A6AA4] line-clamp-1"
-                          >
-                            {product.name}
-                          </Link>
-                          <button
-                            type="button"
-                            onClick={() => removeFromCart(product.id, size)}
-                            aria-label="Remove item"
-                            className="text-[#665B68] hover:text-[#EB6B73]"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                        <p className="text-xs text-[#665B68]">Size {size} · {product.fabric}</p>
-                      </div>
+                    <Link
+                      href={`/products/${product.slug}`}
+                      onClick={close}
+                      tabIndex={-1}
+                      aria-hidden
+                      className="relative block h-32 w-24 shrink-0 bg-peach"
+                    >
+                      <Image
+                        src={product.images[0]}
+                        alt=""
+                        fill
+                        sizes="96px"
+                        className={`object-cover ${quantity === 0 ? "opacity-50" : ""}`}
+                      />
+                    </Link>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <Link
+                        href={`/products/${product.slug}`}
+                        onClick={close}
+                        className="font-display text-lg leading-tight underline-offset-4 hover:underline"
+                      >
+                        {product.name}
+                      </Link>
+                      {quantity === 0 ? (
+                        <p className="mt-1 text-sm font-semibold text-berry">
+                          Sold out. Not in your order.
+                        </p>
+                      ) : (
+                        <p className="mt-1 text-sm text-muted">
+                          Size {size}
+                          {product.quantityInStock === 1 && ", only 1 piece"}
+                        </p>
+                      )}
 
-                      <div className="flex items-center justify-between mt-2">
-                        <div className="flex items-center gap-2">
-                          <div className="inline-flex items-center border border-[#EAE1D7] rounded-lg bg-[#FDFBF7]">
+                      <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+                        {quantity > 0 ? (
+                          <div className="-ml-2 flex items-center">
                             <button
                               type="button"
                               onClick={() => updateCartQty(product.id, size, quantity - 1)}
-                              aria-label="Decrease quantity"
-                              className="p-1.5 text-[#4D424E] hover:text-[#8A6AA4]"
+                              aria-label={`Decrease quantity of ${product.name}`}
+                              className="grid size-11 place-items-center rounded-full transition-colors hover:bg-peach"
                             >
-                              <Minus className="w-3.5 h-3.5" />
+                              <Minus className="size-4" aria-hidden />
                             </button>
-                            <span className="px-2.5 text-xs font-medium">{quantity}</span>
+                            <span className="min-w-6 text-center font-semibold tabular-nums">
+                              {quantity}
+                            </span>
                             <button
                               type="button"
                               disabled={quantity >= product.quantityInStock}
                               onClick={() => updateCartQty(product.id, size, quantity + 1)}
-                              aria-label="Increase quantity"
-                              title={
-                                quantity >= product.quantityInStock
-                                  ? `Only ${product.quantityInStock} ready piece in stock`
-                                  : "Increase quantity"
-                              }
-                              className="p-1.5 text-[#4D424E] hover:text-[#8A6AA4] disabled:opacity-35 disabled:cursor-not-allowed"
+                              aria-label={`Increase quantity of ${product.name}`}
+                              className="grid size-11 place-items-center rounded-full transition-colors hover:bg-peach disabled:bg-transparent disabled:opacity-35"
                             >
-                              <Plus className="w-3.5 h-3.5" />
+                              <Plus className="size-4" aria-hidden />
                             </button>
                           </div>
-                          {product.quantityInStock === 1 && (
-                            <span className="text-[11px] text-[#8A4D2A]">Only 1 piece</span>
-                          )}
-                        </div>
-
-                        <span className="text-sm font-semibold text-[#2F2730]">
-                          {formatPkr(product.pricePkr * quantity)}
-                        </span>
+                        ) : (
+                          <span />
+                        )}
+                        {quantity > 0 && (
+                          <span className="font-semibold tabular-nums">
+                            {formatPkr(product.pricePkr * quantity)}
+                          </span>
+                        )}
                       </div>
+                      <button
+                        type="button"
+                        onClick={() => removeFromCart(product.id, size)}
+                        aria-label={`Remove ${product.name}`}
+                        className="-mb-3 flex min-h-11 w-fit items-center text-sm text-muted underline underline-offset-4 hover:text-berry"
+                      >
+                        Remove
+                      </button>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
-              {/* Mystery Gift Notice */}
-              {SITE_CONFIG.mysteryGift.enabled && (
-                <div className="p-3.5 rounded-xl bg-gradient-to-r from-[#EFEAF6] to-[#FCE8DD] border border-[#EAE1D7] flex items-start gap-3">
-                  <Gift className="w-5 h-5 text-[#EB6B73] shrink-0 mt-0.5" />
-                  <div className="text-xs text-[#4D424E] leading-relaxed">
-                    <p className="font-semibold text-[#2F2730]">
-                      Complimentary Mystery Gift Included (PKR 0)
+              {orderItems.length > 0 && (
+                <>
+                  <fieldset className="space-y-2.5 py-5">
+                    <legend className="mb-3 float-left w-full font-semibold">
+                      Deliver to <span className="font-normal text-muted">(optional)</span>
+                    </legend>
+                    <input
+                      type="text"
+                      aria-label="Your name"
+                      placeholder="Your name"
+                      autoComplete="name"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      className="field clear-both"
+                    />
+                    <input
+                      type="text"
+                      aria-label="City"
+                      placeholder="City"
+                      autoComplete="address-level2"
+                      value={customerCity}
+                      onChange={(e) => setCustomerCity(e.target.value)}
+                      className="field"
+                    />
+                    <input
+                      type="text"
+                      aria-label="Street address"
+                      placeholder="Street address"
+                      autoComplete="street-address"
+                      value={customerAddress}
+                      onChange={(e) => setCustomerAddress(e.target.value)}
+                      className="field"
+                    />
+                  </fieldset>
+
+                  {SITE_CONFIG.mysteryGift.enabled && (
+                    <p className="flex items-center gap-3 pb-6 text-sm text-muted">
+                      <Gift
+                        className="size-5 shrink-0 text-orange-deep"
+                        strokeWidth={1.75}
+                        aria-hidden
+                      />
+                      {SITE_CONFIG.mysteryGift.note}
                     </p>
-                    <p>{SITE_CONFIG.mysteryGift.cartNote}</p>
-                  </div>
-                </div>
+                  )}
+                </>
               )}
+            </div>
 
-              {/* Optional Delivery Details for WhatsApp Checkout */}
-              <div className="p-3.5 rounded-xl bg-white border border-[#EAE1D7] space-y-2.5">
-                <p className="text-xs font-semibold text-[#2F2730]">
-                  Delivery Details (Optional — pre-fills WhatsApp order)
+            <div className="shrink-0 relative space-y-3 bg-peach-soft px-5 pt-6 pb-4">
+              <div className="seam-x absolute inset-x-0 top-1.5 text-orange" aria-hidden />
+              {orderItems.length > 0 ? (
+                <>
+                  <dl className="space-y-1.5 text-[0.9375rem] tabular-nums">
+                    <div className="flex justify-between text-muted">
+                      <dt>Subtotal</dt>
+                      <dd>{formatPkr(subtotal)}</dd>
+                    </div>
+                    <div className="flex justify-between text-muted">
+                      <dt>Delivery</dt>
+                      <dd>{shippingCost === 0 ? "Free" : formatPkr(shippingCost)}</dd>
+                    </div>
+                    <div className="flex justify-between text-lg font-semibold">
+                      <dt>Estimated total</dt>
+                      <dd>{formatPkr(total)}</dd>
+                    </div>
+                  </dl>
+
+                  <a
+                    href={whatsappOrderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOrderSent(true)}
+                    className="btn btn-primary w-full"
+                  >
+                    <MessageCircle className="size-[1.125rem]" aria-hidden />
+                    Order on WhatsApp
+                  </a>
+                  {SITE_CONFIG.shipping.codEnabled && (
+                    <p className="text-center text-sm text-muted">Cash on delivery</p>
+                  )}
+                </>
+              ) : (
+                <p className="flex items-baseline justify-between gap-4">
+                  All sold out.
+                  <Link href="/shop" onClick={close} className="text-link">
+                    Shop outfits
+                  </Link>
                 </p>
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  value={customerName}
-                  onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
-                />
-                <input
-                  type="text"
-                  placeholder="City (e.g. Lahore, Karachi, Islamabad)"
-                  value={customerCity}
-                  onChange={(e) => setCustomerCity(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
-                />
-                <input
-                  type="text"
-                  placeholder="Street Address"
-                  value={customerAddress}
-                  onChange={(e) => setCustomerAddress(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-[#EAE1D7] bg-[#FDFBF7] focus:outline-none focus:border-[#8A6AA4]"
-                />
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* Footer Totals & WhatsApp Checkout */}
-        {detailedItems.length > 0 && (
-          <div className="border-t border-[#EAE1D7] bg-white px-5 py-4 space-y-3">
-            <div className="space-y-1.5 text-sm">
-              <div className="flex justify-between text-[#665B68]">
-                <span>Subtotal</span>
-                <span>{formatPkr(subtotal)}</span>
-              </div>
-              <div className="flex justify-between text-[#665B68]">
-                <span>Shipping (Draft estimate)</span>
-                <span>{shippingCost === 0 ? "Free" : formatPkr(shippingCost)}</span>
-              </div>
-              {SITE_CONFIG.shipping.codEnabled && (
-                <div className="flex justify-between items-center text-xs text-[#2F5E44] bg-[#E3F2EC]/65 px-2.5 py-1.5 rounded-lg">
-                  <span className="inline-flex items-center gap-1.5 font-medium">
-                    <Banknote className="w-3.5 h-3.5" />
-                    <span>Cash on Delivery (COD) available</span>
-                  </span>
-                  <span>Pakistan-wide</span>
-                </div>
               )}
-              <div className="flex justify-between font-semibold text-base text-[#2F2730] pt-1.5 border-t border-dashed border-[#EAE1D7]">
-                <span>Estimated Total</span>
-                <span>{formatPkr(total)}</span>
+
+              {orderSent && (
+                <p role="status" className="flex items-start gap-2 text-sm leading-relaxed">
+                  <CheckCircle2
+                    className="mt-0.5 size-[1.125rem] shrink-0 text-orange-deep"
+                    aria-hidden
+                  />
+                  <span>
+                    Now tap <strong>Send</strong> in WhatsApp to confirm.
+                  </span>
+                </p>
+              )}
+
+              <div className="flex items-center justify-between text-sm text-muted">
+                <span>Draft prices and delivery</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearCart();
+                    setOrderSent(false);
+                  }}
+                  className="min-h-11 underline underline-offset-4 hover:text-berry"
+                >
+                  Clear bag
+                </button>
               </div>
             </div>
-
-            <a
-              href={whatsappOrderUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOrderSent(true)}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#6BB36B] text-white text-sm font-semibold hover:bg-[#599d59] transition-colors shadow-xs"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>Order via WhatsApp</span>
-            </a>
-
-            {orderSent && (
-              <div className="flex items-start gap-2 text-xs text-[#2F5E44] bg-[#E3F2EC]/70 px-3 py-2 rounded-lg">
-                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>
-                  WhatsApp is opening with your order summary — please tap <strong>Send</strong> in the chat to confirm with AMIJAN.
-                </span>
-              </div>
-            )}
-
-            <div className="flex items-center justify-between text-xs text-[#665B68]">
-              <span>Prices & shipping are editable drafts.</span>
-              <button
-                type="button"
-                onClick={() => {
-                  clearCart();
-                  setOrderSent(false);
-                }}
-                className="underline hover:text-[#EB6B73]"
-              >
-                Clear bag
-              </button>
-            </div>
-          </div>
+          </>
         )}
-      </aside>
-    </div>
+      </div>
+    </Overlay>
   );
 }

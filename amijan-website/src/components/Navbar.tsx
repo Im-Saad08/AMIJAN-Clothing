@@ -3,161 +3,183 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search, Heart, ShoppingBag, Menu, X, Sparkles } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { SITE_CONFIG } from "@/data/site-config";
+import { Logo } from "@/components/Logo";
+import { Overlay } from "@/components/Overlay";
 
-const NAV_LINKS = [
-  { href: "/", label: "Home" },
+const SHOP_LINKS = [
   { href: "/shop", label: "Shop" },
+  { href: "/collections/casual", label: "Casual" },
+  { href: "/collections/formal", label: "Formal" },
+  { href: "/customize", label: "Customize" },
+  { href: "/about", label: "About" },
+];
+
+const MENU_SHOP_LINKS = [
+  { href: "/shop", label: "Shop" },
+  { href: "/collections/casual", label: "Casual" },
+  { href: "/collections/formal", label: "Formal" },
+  { href: "/new-arrivals", label: "New arrivals" },
   { href: "/collections", label: "Collections" },
   { href: "/customize", label: "Customize" },
-  { href: "/about", label: "About Us" },
+];
+
+const MENU_HELP_LINKS = [
+  { href: "/size-guide", label: "Size guide" },
+  { href: "/about", label: "About" },
+  { href: "/craftsmanship", label: "How we make them" },
+  { href: "/faq", label: "Questions" },
   { href: "/contact", label: "Contact" },
 ];
+
+function CountBadge({ count }: { count: number }) {
+  if (count === 0) return null;
+  return (
+    <span
+      aria-hidden
+      className="absolute top-0.5 right-0.5 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-orange px-1 text-[0.6875rem] leading-none font-bold text-ink tabular-nums"
+    >
+      {count}
+    </span>
+  );
+}
 
 export function Navbar() {
   const pathname = usePathname();
   const { cartCount, wishlist, setIsCartOpen, setIsSearchOpen } = useStore();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const iconButton =
+    "relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-peach hover:text-orange-deep";
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FDFBF7]/95 backdrop-blur-md border-b border-[#EAE1D7]">
-      {/* Calm Boutique Announcement Strip */}
-      <div className="bg-gradient-to-r from-[#EFEAF6] via-[#FDF6EE] to-[#E3F2EC] text-[#2F2730] text-xs py-2 px-4 border-b border-[#EAE1D7] text-center">
+    <>
+      <div className="on-brand bg-yellow text-ink">
         <Link
-          href="/customize"
-          className="inline-flex items-center justify-center gap-1.5 font-medium hover:text-[#8A6AA4] transition-colors"
+          href="/shop"
+          className="gutter flex min-h-9 items-center justify-center py-2 text-center text-[0.8125rem] leading-tight font-medium underline-offset-4 -outline-offset-4 hover:underline"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#EB6B73] shrink-0" />
-          <span>{SITE_CONFIG.announcementText}</span>
+          {SITE_CONFIG.announcementText}
         </Link>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
-          {/* Mobile menu button */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle navigation menu"
-            className="md:hidden p-2 -ml-2 rounded-lg text-[#4D424E] hover:bg-[#F7F2EB] transition-colors"
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+      <header className="sticky top-0 z-40 bg-white">
+        <div className="gutter grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-2 lg:h-19">
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+              className={`${iconButton} -ml-2.5 lg:hidden`}
+            >
+              <Menu className="size-6" aria-hidden />
+            </button>
 
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <img
-              src="/images/logo_inspo.jpeg"
-              alt="AMIJAN Logo"
-              className="h-11 sm:h-14 w-auto object-contain mix-blend-multiply"
-            />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Main navigation">
-            {NAV_LINKS.map((link) => {
-              const active =
-                link.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.href);
-              return (
+            <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
+              {SHOP_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-sm font-medium transition-colors relative py-1 ${
-                    active
-                      ? "text-[#8A6AA4]"
-                      : "text-[#4D424E] hover:text-[#8A6AA4]"
-                  }`}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className="relative py-2 text-[0.9375rem] font-medium whitespace-nowrap text-ink transition-colors after:seam-x after:absolute after:inset-x-0 after:bottom-0.5 after:[clip-path:inset(0_100%_0_0)] after:transition-[clip-path] after:duration-300 after:ease-soft hover:text-orange-deep hover:after:[clip-path:inset(0)] aria-[current=page]:text-orange-deep aria-[current=page]:after:[clip-path:inset(0)]"
                 >
                   {link.label}
-                  {active && (
-                    <span className="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-[#EB6B73] rounded-full" />
-                  )}
                 </Link>
-              );
-            })}
-          </nav>
+              ))}
+            </nav>
+          </div>
 
-          {/* Utility Icons: Search, Wishlist, Shopping Bag */}
-          <div className="flex items-center gap-1 sm:gap-2">
+          <Link href="/" aria-label="AMIJAN home" className="block">
+            <Logo className="h-10 w-auto lg:h-15" preload />
+          </Link>
+
+          <div className="-mr-2.5 flex items-center justify-end">
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search outfits"
-              className="p-2.5 rounded-full text-[#4D424E] hover:bg-[#EFEAF6] hover:text-[#8A6AA4] transition-colors"
+              className={iconButton}
             >
-              <Search className="w-5 h-5" />
+              <Search className="size-[1.375rem]" aria-hidden />
             </button>
-
             <Link
               href="/wishlist"
-              aria-label="Wishlist"
-              className="relative p-2.5 rounded-full text-[#4D424E] hover:bg-[#F7DCE0]/60 hover:text-[#EB6B73] transition-colors"
+              aria-label={
+                wishlist.length > 0 ? `Wishlist, ${wishlist.length} saved` : "Wishlist"
+              }
+              className={iconButton}
             >
-              <Heart className="w-5 h-5" />
-              {wishlist.length > 0 && (
-                <span className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#EB6B73] text-white text-[10px] font-semibold flex items-center justify-center">
-                  {wishlist.length}
-                </span>
-              )}
+              <Heart className="size-[1.375rem]" aria-hidden />
+              <CountBadge count={wishlist.length} />
             </Link>
-
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              aria-label="Open shopping bag"
-              className="relative p-2.5 rounded-full text-[#4D424E] hover:bg-[#E3F2EC] hover:text-[#3A7D5C] transition-colors"
+              aria-label={
+                cartCount > 0 ? `Shopping bag, ${cartCount} in bag` : "Shopping bag"
+              }
+              className={iconButton}
             >
-              <ShoppingBag className="w-5 h-5" />
-              {cartCount > 0 && (
-                <span className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#6BB36B] text-white text-[10px] font-semibold flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
+              <ShoppingBag className="size-[1.375rem]" aria-hidden />
+              <CountBadge count={cartCount} />
             </button>
           </div>
         </div>
-      </div>
+        <div className="seam-x absolute inset-x-0 bottom-0 text-orange" aria-hidden />
+      </header>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="md:hidden bg-[#FDFBF7] border-t border-[#EAE1D7] px-4 py-4 space-y-1">
-          {NAV_LINKS.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={`block px-3 py-2.5 rounded-lg text-base font-medium ${
-                  active
-                    ? "bg-[#EFEAF6] text-[#8A6AA4]"
-                    : "text-[#4D424E] hover:bg-[#F7F2EB]"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-          <div className="pt-2 mt-2 border-t border-dashed border-[#D6C8E4] flex flex-wrap gap-3 px-3 text-sm text-[#665B68]">
-            <Link href="/new-arrivals" onClick={() => setMobileOpen(false)} className="hover:text-[#8A6AA4]">
-              New Arrivals
-            </Link>
-            <Link href="/craftsmanship" onClick={() => setMobileOpen(false)} className="hover:text-[#8A6AA4]">
-              Craftsmanship
-            </Link>
-            <Link href="/size-guide" onClick={() => setMobileOpen(false)} className="hover:text-[#8A6AA4]">
-              Size Guide
-            </Link>
+      <Overlay
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        label="Menu"
+        placement="left"
+      >
+        <div className="flex min-h-full flex-col">
+          <div className="flex h-16 items-center justify-between thread-b px-4">
+            <Logo className="h-10 w-auto" />
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close menu"
+              className={`${iconButton} -mr-2.5`}
+            >
+              <X className="size-6" aria-hidden />
+            </button>
           </div>
+
+          <nav aria-label="Menu" className="flex flex-1 flex-col justify-between">
+            <ul className="px-4 py-5">
+              {MENU_SHOP_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className="block py-2.5 font-display text-[1.75rem] leading-tight text-ink hover:text-orange-deep aria-[current=page]:text-orange-deep"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="on-brand grid grid-cols-2 gap-x-4 bg-peach px-4 py-5">
+              {MENU_HELP_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex min-h-11 items-center text-[0.9375rem] font-medium text-ink underline-offset-4 hover:underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-      )}
-    </header>
+      </Overlay>
+    </>
   );
 }

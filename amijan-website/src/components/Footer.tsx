@@ -1,242 +1,146 @@
-"use client";
-
-import React, { useState } from "react";
 import Link from "next/link";
-import { MapPin, MessageCircle, Check } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
 import { buildWhatsAppUrl } from "@/data/products";
+import { Logo } from "@/components/Logo";
+import { NewsletterForm } from "@/components/NewsletterForm";
+import { FacebookIcon, InstagramIcon } from "@/components/SocialIcons";
+
+const COLUMNS = [
+  {
+    title: "Shop",
+    links: [
+      { href: "/shop", label: "All outfits" },
+      { href: "/new-arrivals", label: "New arrivals" },
+      { href: "/collections", label: "Collections" },
+      { href: "/customize", label: "Customize" },
+      { href: "/wishlist", label: "Wishlist" },
+    ],
+  },
+  {
+    title: "Help",
+    links: [
+      { href: "/size-guide", label: "Size guide" },
+      { href: "/faq", label: "Questions" },
+      { href: "/policies/shipping", label: "Delivery" },
+      { href: "/policies/returns", label: "Returns" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+];
+
+const HEM_LINKS = [
+  { href: "/about", label: "About" },
+  { href: "/craftsmanship", label: "How we make them" },
+  { href: "/policies/privacy", label: "Privacy" },
+];
+
+const SOCIALS = [
+  { label: "AMIJAN on Instagram", url: SITE_CONFIG.socials.instagram.url, Icon: InstagramIcon },
+  { label: "AMIJAN on Facebook", url: SITE_CONFIG.socials.facebook.url, Icon: FacebookIcon },
+].filter((social) => social.url);
+
+const footerLink =
+  "inline-flex min-h-11 items-center gap-2.5 text-[0.9375rem] underline decoration-transparent underline-offset-4 transition-colors hover:decoration-ink";
 
 export function Footer() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleNewsletter = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
-  };
-
   return (
-    <footer className="bg-[#F7F2EB] border-t border-[#EAE1D7] text-[#4D424E] mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand Column */}
-          <div className="space-y-4">
-            <Link href="/" className="inline-block">
-              <img
-                src="/images/logo_inspo.jpeg"
-                alt="AMIJAN Logo"
-                className="h-12 w-auto object-contain mix-blend-multiply"
-              />
-            </Link>
-            <p className="font-serif-brand text-lg italic text-[#8A6AA4]">
-              “{SITE_CONFIG.tagline}”
-            </p>
-            <p className="text-sm text-[#665B68] leading-relaxed">
-              Home-stitched Khaddar ethnic wear for little girls, crafted with care, comfort, and thoughtful details.
-            </p>
-            <div className="flex items-center gap-2 text-xs text-[#665B68]">
-              <MapPin className="w-4 h-4 text-[#EB6B73]" />
-              <span>{SITE_CONFIG.location}</span>
-            </div>
-          </div>
-
-          {/* Shopping & Collections */}
-          <div>
-            <h3 className="font-serif-brand text-lg font-semibold text-[#2F2730] mb-4">
-              Shop & Collections
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/shop" className="hover:text-[#8A6AA4] transition-colors">
-                  Shop All Outfits
-                </Link>
-              </li>
-              <li>
-                <Link href="/new-arrivals" className="hover:text-[#8A6AA4] transition-colors">
-                  New Arrivals
-                </Link>
-              </li>
-              <li>
-                <Link href="/collections" className="hover:text-[#8A6AA4] transition-colors">
-                  Available Collections
-                </Link>
-              </li>
-              <li>
-                <Link href="/customize" className="hover:text-[#8A6AA4] transition-colors">
-                  Customize an Outfit
-                </Link>
-              </li>
-              <li>
-                <Link href="/size-guide" className="hover:text-[#8A6AA4] transition-colors">
-                  Children’s Size Guide
-                </Link>
-              </li>
-              <li>
-                <Link href="/wishlist" className="hover:text-[#8A6AA4] transition-colors">
-                  Saved Wishlist
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Brand & Customer Support */}
-          <div>
-            <h3 className="font-serif-brand text-lg font-semibold text-[#2F2730] mb-4">
-              AMIJAN & Support
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/about" className="hover:text-[#8A6AA4] transition-colors">
-                  About AMIJAN
-                </Link>
-              </li>
-              <li>
-                <Link href="/craftsmanship" className="hover:text-[#8A6AA4] transition-colors">
-                  Our Craftsmanship
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="hover:text-[#8A6AA4] transition-colors">
-                  Frequently Asked Questions
-                </Link>
-              </li>
-              <li>
-                <Link href="/policies/shipping" className="hover:text-[#8A6AA4] transition-colors">
-                  Shipping & Delivery Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/policies/returns" className="hover:text-[#8A6AA4] transition-colors">
-                  Returns & Exchange Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/policies/privacy" className="hover:text-[#8A6AA4] transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact & Newsletter */}
-          <div className="space-y-4">
-            <h3 className="font-serif-brand text-lg font-semibold text-[#2F2730] mb-4">
-              Connect With Us
-            </h3>
-            <div className="space-y-2 text-sm">
+    <footer className="on-brand bg-peach text-ink">
+      <div className="gutter grid grid-cols-2 gap-x-6 gap-y-9 pt-12 md:grid-cols-[1.8fr_1fr_1fr] md:gap-x-10 lg:grid-cols-[1.7fr_0.75fr_0.75fr_1.3fr] lg:pt-20">
+        <section aria-labelledby="footer-contact" className="col-span-2 md:col-span-1">
+          <h2 id="footer-contact" className="font-display text-3xl leading-tight lg:text-4xl">
+            Get in touch
+          </h2>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <a
+              href={buildWhatsAppUrl(
+                SITE_CONFIG.whatsappNumber,
+                "Assalam-o-Alaikum AMIJAN! I would like to inquire about your little girls' outfits."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-dark max-sm:px-5"
+            >
+              <MessageCircle className="size-[1.125rem]" aria-hidden />
+              WhatsApp {SITE_CONFIG.displayPhone}
+            </a>
+            {SOCIALS.map(({ label, url, Icon }) => (
               <a
-                href={buildWhatsAppUrl(
-                  SITE_CONFIG.whatsappNumber,
-                  "Assalam-o-Alaikum AMIJAN! I would like to inquire about your little girls' outfits."
-                )}
+                key={label}
+                href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E3F2EC] text-[#2F5E44] font-medium hover:bg-[#d2ebdf] transition-colors"
+                aria-label={label}
+                className="grid size-12 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-orange"
               >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp: {SITE_CONFIG.whatsappNumber}</span>
+                <Icon />
               </a>
-              {SITE_CONFIG.whatsappNumber === "123456789" && (
-                <p className="text-xs text-[#665B68]">
-                  Placeholder WhatsApp number — editable in site config.
-                </p>
-              )}
-            </div>
-
-            <div className="flex items-center gap-3 pt-1">
-              {SITE_CONFIG.socials.instagram ? (
-                <a
-                  href={SITE_CONFIG.socials.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="p-2 rounded-full bg-white border border-[#EAE1D7] text-[#8A6AA4] hover:bg-[#EFEAF6] transition-colors"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                  </svg>
-                </a>
-              ) : (
-                <Link
-                  href="/contact"
-                  aria-label="Instagram (coming soon)"
-                  className="p-2 rounded-full bg-white border border-[#EAE1D7] text-[#8A6AA4] hover:bg-[#EFEAF6] transition-colors"
-                  title="Instagram link editable in site config"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                  </svg>
-                </Link>
-              )}
-
-              {SITE_CONFIG.socials.facebook ? (
-                <a
-                  href={SITE_CONFIG.socials.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  className="p-2 rounded-full bg-white border border-[#EAE1D7] text-[#8A6AA4] hover:bg-[#EFEAF6] transition-colors"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                  </svg>
-                </a>
-              ) : (
-                <Link
-                  href="/contact"
-                  aria-label="Facebook (coming soon)"
-                  className="p-2 rounded-full bg-white border border-[#EAE1D7] text-[#8A6AA4] hover:bg-[#EFEAF6] transition-colors"
-                  title="Facebook link editable in site config"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                  </svg>
-                </Link>
-              )}
-            </div>
-
-            {/* Optional Newsletter Sign-up */}
-            <div className="pt-2">
-              <p className="text-xs font-medium text-[#2F2730] mb-2">
-                New Arrivals Updates (Preview)
-              </p>
-              {subscribed ? (
-                <div className="flex items-center gap-2 text-xs text-[#3A7D5C] bg-[#E3F2EC] px-3 py-2 rounded-lg">
-                  <Check className="w-4 h-4" />
-                  <span>Thank you! Demo sign-up recorded locally.</span>
-                </div>
-              ) : (
-                <form onSubmit={handleNewsletter} className="flex gap-2">
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Your email address"
-                    className="flex-1 min-w-0 px-3 py-2 text-xs rounded-lg bg-white border border-[#EAE1D7] focus:outline-none focus:border-[#8A6AA4]"
-                  />
-                  <button
-                    type="submit"
-                    className="px-3 py-2 text-xs font-medium rounded-lg bg-[#8A6AA4] text-white hover:bg-[#775890] transition-colors shrink-0"
-                  >
-                    Join
-                  </button>
-                </form>
-              )}
-            </div>
+            ))}
           </div>
-        </div>
+          <ul className="mt-3">
+            <li>
+              <a href={`mailto:${SITE_CONFIG.email}`} className={footerLink}>
+                <Mail className="size-[1.125rem] shrink-0" aria-hidden />
+                {SITE_CONFIG.email}
+              </a>
+            </li>
+            <li className="flex min-h-11 items-center gap-2.5 text-[0.9375rem]">
+              <MapPin className="size-[1.125rem] shrink-0" aria-hidden />
+              {SITE_CONFIG.location}
+            </li>
+          </ul>
+        </section>
 
-        {/* Bottom Copyright */}
-        <div className="mt-12 pt-6 border-t border-dashed border-[#D6C8E4] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#665B68]">
-          <p>© 2026 AMIJAN. All rights reserved.</p>
-          <p>Handmade & Home-Stitched Ethnic Wear · {SITE_CONFIG.location}</p>
+        {COLUMNS.map((column) => (
+          <nav key={column.title} aria-label={column.title} className="md:row-span-2 lg:row-span-1">
+            <h2 className="font-display text-lg leading-snug">{column.title}</h2>
+            <ul className="mt-2">
+              {column.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={footerLink}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+
+        <div className="col-span-2 max-w-md md:col-span-1 md:col-start-1 lg:col-start-4 lg:row-start-1">
+          <NewsletterForm />
+        </div>
+      </div>
+
+      <div className="gutter pt-11 pb-8 lg:pt-16 lg:pb-12">
+        <Link
+          href="/"
+          aria-label="AMIJAN home"
+          className="mx-auto block w-full max-w-[56rem]"
+        >
+          <Logo className="footer-logo w-full" sizes="(min-width: 976px) 896px, 100vw" />
+        </Link>
+      </div>
+
+      <div className="footer-hem bg-orange">
+        <div className="pt-2">
+          <div className="footer-stitch seam-x text-white" aria-hidden />
+        </div>
+        <div className="gutter flex flex-col gap-x-8 pt-2 pb-4 text-[0.9375rem] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-3">
+          <nav aria-label="AMIJAN">
+            <ul className="flex flex-wrap gap-x-6">
+              {HEM_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={footerLink}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <p className="flex min-h-11 flex-wrap items-center gap-x-6">
+            {SITE_CONFIG.shipping.codEnabled && <span>Cash on delivery</span>}
+            <span>© 2026 {SITE_CONFIG.brandName}</span>
+          </p>
         </div>
       </div>
     </footer>
