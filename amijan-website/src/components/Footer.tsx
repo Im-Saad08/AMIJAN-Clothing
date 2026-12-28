@@ -125,7 +125,7 @@ export function Footer() {
         <div className="pt-2">
           <div className="footer-stitch seam-x text-white" aria-hidden />
         </div>
-        <div className="gutter flex flex-col gap-x-8 pt-2 pb-4 text-[0.9375rem] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-3">
+        <div className="gutter flex flex-col gap-x-8 pt-2 pb-[calc(var(--tabbar)+1rem)] text-[0.9375rem] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-[calc(var(--tabbar)+0.75rem)]">
           <nav aria-label="AMIJAN">
             <ul className="flex flex-wrap gap-x-6">
               {HEM_LINKS.map((link) => (

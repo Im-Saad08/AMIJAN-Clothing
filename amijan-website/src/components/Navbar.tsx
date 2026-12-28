@@ -1,11 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowLeft, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { SITE_CONFIG } from "@/data/site-config";
+import { getCollectionProducts, PRODUCTS } from "@/data/products";
+import { COLLECTIONS, SITE_CONFIG } from "@/data/site-config";
+import { CountBadge } from "@/components/CountBadge";
 import { Logo } from "@/components/Logo";
 import { Overlay } from "@/components/Overlay";
 
@@ -17,46 +20,76 @@ const SHOP_LINKS = [
   { href: "/about", label: "About" },
 ];
 
-const MENU_SHOP_LINKS = [
-  { href: "/shop", label: "Shop" },
-  { href: "/collections/casual", label: "Casual" },
-  { href: "/collections/formal", label: "Formal" },
-  { href: "/new-arrivals", label: "New arrivals" },
-  { href: "/collections", label: "Collections" },
+const MENU_LINKS = [
+  { href: "/shop", label: "All outfits" },
   { href: "/customize", label: "Customize" },
-];
-
-const MENU_HELP_LINKS = [
   { href: "/size-guide", label: "Size guide" },
-  { href: "/about", label: "About" },
   { href: "/craftsmanship", label: "How we make them" },
   { href: "/faq", label: "Questions" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+  { href: "/collections", label: "Collections" },
 ];
 
-function CountBadge({ count }: { count: number }) {
-  if (count === 0) return null;
-  return (
-    <span
-      aria-hidden
-      className="absolute top-0.5 right-0.5 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-orange px-1 text-[0.6875rem] leading-none font-bold text-ink tabular-nums"
-    >
-      {count}
-    </span>
-  );
+/** Only what is in stock, so no picture in the menu leads to an empty page. */
+const MENU_PHOTOS = [
+  {
+    href: "/new-arrivals",
+    label: "New arrivals",
+    image: PRODUCTS.find((p) => p.isNew && p.inStock)?.images[0],
+  },
+  ...COLLECTIONS.filter((c) => getCollectionProducts(c.slug).length > 0).map((c) => ({
+    href: `/collections/${c.slug}`,
+    label: c.name,
+    image: c.coverImage,
+  })),
+];
+
+const ICON_BUTTON =
+  "relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-peach hover:text-orange-deep active:bg-peach";
+
+/** On the way down the bar tucks away to leave the screen to the photographs; it returns on the way up. */
+function useTuckedHeader(pathname: string) {
+  useEffect(() => {
+    const root = document.documentElement;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      if (Math.abs(y - last) < 8) return;
+      root.toggleAttribute("data-header-away", y > last && y > 160);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      root.removeAttribute("data-header-away");
+    };
+  }, [pathname]);
 }
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { cartCount, wishlist, setIsCartOpen, setIsSearchOpen } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
+  const isOutfit = pathname.startsWith("/products/");
 
-  const iconButton =
-    "relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-peach hover:text-orange-deep";
+  useTuckedHeader(pathname);
+
+  // Back returns to the list exactly where it was left. Someone who arrived straight on an
+  // outfit, from a shared link, has no list to return to and is taken to the shop.
+  const pagesSeen = useRef(0);
+  useEffect(() => {
+    pagesSeen.current += 1;
+  }, [pathname]);
+  const goBack = () => {
+    if (pagesSeen.current > 1) router.back();
+    else router.push("/shop");
+  };
 
   return (
     <>
-      <div className="on-brand bg-yellow text-ink">
+      <div className="on-brand bg-yellow pt-[env(safe-area-inset-top)] text-ink">
         <Link
           href="/shop"
           className="gutter flex min-h-9 items-center justify-center py-2 text-center text-[0.8125rem] leading-tight font-medium underline-offset-4 -outline-offset-4 hover:underline"
@@ -65,17 +98,29 @@ export function Navbar() {
         </Link>
       </div>
 
-      <header className="sticky top-0 z-40 bg-white">
-        <div className="gutter grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-2 lg:h-19">
+      <header className="site-header sticky top-0 z-40 bg-white">
+        <div className="gutter grid h-(--header) grid-cols-[1fr_auto_1fr] items-center gap-2">
           <div className="flex items-center">
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
-              className={`${iconButton} -ml-2.5 lg:hidden`}
-            >
-              <Menu className="size-6" aria-hidden />
-            </button>
+            {isOutfit ? (
+              <button
+                type="button"
+                onClick={goBack}
+                aria-label="Back"
+                className={`${ICON_BUTTON} -ml-2.5 lg:hidden`}
+              >
+                <ArrowLeft className="size-6" aria-hidden />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setMenuOpen(true)}
+                aria-label="Open menu"
+                aria-haspopup="dialog"
+                className={`${ICON_BUTTON} -ml-2.5 lg:hidden`}
+              >
+                <Menu className="size-6" aria-hidden />
+              </button>
+            )}
 
             <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
               {SHOP_LINKS.map((link) => (
@@ -100,19 +145,22 @@ export function Navbar() {
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search outfits"
-              className={iconButton}
+              aria-haspopup="dialog"
+              className={ICON_BUTTON}
             >
               <Search className="size-[1.375rem]" aria-hidden />
             </button>
+            {/* The tab bar holds the wishlist and bag on small screens, except on an outfit's
+                page, where the buying bar takes its place. */}
             <Link
               href="/wishlist"
               aria-label={
                 wishlist.length > 0 ? `Wishlist, ${wishlist.length} saved` : "Wishlist"
               }
-              className={iconButton}
+              className={`${ICON_BUTTON} max-lg:hidden`}
             >
               <Heart className="size-[1.375rem]" aria-hidden />
-              <CountBadge count={wishlist.length} />
+              <CountBadge count={wishlist.length} className="top-0.5 right-0.5 bg-orange text-ink" />
             </Link>
             <button
               type="button"
@@ -120,10 +168,11 @@ export function Navbar() {
               aria-label={
                 cartCount > 0 ? `Shopping bag, ${cartCount} in bag` : "Shopping bag"
               }
-              className={iconButton}
+              aria-haspopup="dialog"
+              className={`${ICON_BUTTON} ${isOutfit ? "" : "max-lg:hidden"}`}
             >
               <ShoppingBag className="size-[1.375rem]" aria-hidden />
-              <CountBadge count={cartCount} />
+              <CountBadge count={cartCount} className="top-0.5 right-0.5 bg-orange text-ink" />
             </button>
           </div>
         </div>
@@ -136,49 +185,65 @@ export function Navbar() {
         label="Menu"
         placement="left"
       >
-        <div className="flex min-h-full flex-col">
-          <div className="flex h-16 items-center justify-between thread-b px-4">
-            <Logo className="h-10 w-auto" />
-            <button
-              type="button"
-              onClick={() => setMenuOpen(false)}
-              aria-label="Close menu"
-              className={`${iconButton} -mr-2.5`}
-            >
-              <X className="size-6" aria-hidden />
-            </button>
-          </div>
-
-          <nav aria-label="Menu" className="flex flex-1 flex-col justify-between">
-            <ul className="px-4 py-5">
-              {MENU_SHOP_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    aria-current={pathname === link.href ? "page" : undefined}
-                    className="block py-2.5 font-display text-[1.75rem] leading-tight text-ink hover:text-orange-deep aria-[current=page]:text-orange-deep"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="on-brand grid grid-cols-2 gap-x-4 bg-peach px-4 py-5">
-              {MENU_HELP_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="flex min-h-11 items-center text-[0.9375rem] font-medium text-ink underline-offset-4 hover:underline"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        <div
+          data-sheet-drag
+          className="flex h-14 shrink-0 items-center justify-between thread-b px-4 max-md:h-12"
+        >
+          <Logo className="h-9 w-auto" />
+          <button
+            type="button"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close menu"
+            className={`${ICON_BUTTON} -mr-2.5`}
+          >
+            <X className="size-6" aria-hidden />
+          </button>
         </div>
+
+        <nav
+          aria-label="Menu"
+          className="flex min-h-0 flex-1 flex-col justify-between overflow-y-auto overscroll-contain"
+        >
+          <ul className="grid grid-cols-3 gap-x-1 gap-y-3 pt-4 pb-6 md:grid-cols-2">
+            {MENU_PHOTOS.map(({ href, label, image }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={pathname === href ? "page" : undefined}
+                  className="group block text-center text-[0.8125rem] leading-tight font-semibold aria-[current=page]:text-orange-deep"
+                >
+                  <span className="relative mb-2 block aspect-[4/5] overflow-hidden bg-peach">
+                    {image && (
+                      <Image
+                        src={image}
+                        alt=""
+                        fill
+                        sizes="(min-width: 48rem) 13rem, 33vw"
+                        className="object-cover object-top transition-[scale] duration-500 ease-soft group-hover:scale-[1.03] group-active:scale-[1.03]"
+                      />
+                    )}
+                  </span>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="on-brand grid grid-cols-2 gap-x-4 bg-peach px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            {MENU_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className="flex min-h-11 items-center text-[0.9375rem] font-medium text-ink underline-offset-4 hover:underline aria-[current=page]:underline"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Overlay>
     </>
   );

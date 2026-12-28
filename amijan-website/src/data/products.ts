@@ -182,6 +182,10 @@ export const PRODUCTS: Product[] = [
       "/images/24.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.35.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/sage-black-collar-side.webp",
+      front: "/images/rail/sage-black-collar-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
@@ -210,6 +214,10 @@ export const PRODUCTS: Product[] = [
       "/images/24-1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.31.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/mustard-mirror-side.webp",
+      front: "/images/rail/mustard-mirror-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "formal",
     season: "winter",
@@ -238,6 +246,10 @@ export const PRODUCTS: Product[] = [
       "/images/26.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.34.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/sage-circle-lace-side.webp",
+      front: "/images/rail/sage-circle-lace-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
@@ -334,6 +346,10 @@ export const PRODUCTS: Product[] = [
       "/images/WhatsApp Image 2026-11-24 at 19.23.49.2.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.30.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/mint-jacket-side.webp",
+      front: "/images/rail/mint-jacket-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "formal",
     season: "winter",
@@ -362,6 +378,10 @@ export const PRODUCTS: Product[] = [
       "/images/30_1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.33.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/emerald-peplum-side.webp",
+      front: "/images/rail/emerald-peplum-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
@@ -420,6 +440,10 @@ export const PRODUCTS: Product[] = [
       "/images/32_1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.36.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/olive-botanical-side.webp",
+      front: "/images/rail/olive-botanical-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
@@ -447,6 +471,10 @@ export const PRODUCTS: Product[] = [
       "/images/32_2.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.35.1.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/earthy-vine-side.webp",
+      front: "/images/rail/earthy-vine-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
@@ -474,6 +502,10 @@ export const PRODUCTS: Product[] = [
       "/images/WhatsApp Image 2026-11-24 at 19.23.49.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.31_2.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/camel-collared-side.webp",
+      front: "/images/rail/camel-collared-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
@@ -502,6 +534,10 @@ export const PRODUCTS: Product[] = [
       "/images/WhatsApp Image 2026-11-24 at 19.23.49.1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.31_3.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/turquoise-koti-side.webp",
+      front: "/images/rail/turquoise-koti-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
@@ -529,6 +565,10 @@ export const PRODUCTS: Product[] = [
       "/images/WhatsApp Image 2026-11-24 at 19.23.48.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.32.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/plum-panel-side.webp",
+      front: "/images/rail/plum-panel-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
@@ -556,6 +596,10 @@ export const PRODUCTS: Product[] = [
       "/images/WhatsApp Image 2026-11-24 at 19.23.48.1.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.32_1.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/cocoa-lace-side.webp",
+      front: "/images/rail/cocoa-lace-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
@@ -583,6 +627,10 @@ export const PRODUCTS: Product[] = [
       "/images/34.jpeg",
       "/images/WhatsApp Image 2026-11-24 at 19.23.33.1.jpeg",
     ],
+    hanging: {
+      side: "/images/rail/emerald-leaf-side.webp",
+      front: "/images/rail/emerald-leaf-front.webp",
+    },
     imageLabels: ["Model View", "Flat-Lay View"],
     occasion: "casual",
     season: "winter",
@@ -606,6 +654,13 @@ export function pickInStock(ids: string[], count = ids.length): Product[] {
   const chosen = ids.flatMap((id) => inStock.find((p) => p.id === id) ?? []);
   const rest = inStock.filter((p) => !chosen.includes(p));
   return [...chosen, ...rest].slice(0, count);
+}
+
+/** Every outfit with hanger pictures: the chosen order first, then any that were not listed. */
+export function hangOnRail(order: string[]): Product[] {
+  const hangable = PRODUCTS.filter((p) => p.hanging);
+  const chosen = order.flatMap((id) => hangable.find((p) => p.id === id) ?? []);
+  return [...chosen, ...hangable.filter((p) => !chosen.includes(p))];
 }
 
 export function formatPkr(amount: number): string {

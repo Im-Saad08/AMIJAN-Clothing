@@ -38,7 +38,23 @@
 :root {
   --stitch-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='4'%3E%3Cpath d='M2 2h12' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
   --stitch-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='22'%3E%3Cpath d='M2 2v12' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  /* What stays on screen while the page scrolls. Below 64rem the menu bar tucks away on the
+     way down and the tab bar (or an outfit's buying bar) holds the bottom edge. */
+  --header: 3.5rem;
+  --tabbar: calc(3.875rem + env(safe-area-inset-bottom, 0px));
   --thread: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='2'%3E%3Cpath d='M1 1h6' stroke='%23e0a67f' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+@media (width >= 64rem) {
+  :root {
+    --header: 4.75rem;
+    --tabbar: 0px;
+  }
+}
+
+/* An outfit's page has a buying bar in its own flow, so nothing covers the footer there. */
+:root:has(.buy-dock) {
+  --tabbar: env(safe-area-inset-bottom, 0px);
 }
 
 @theme inline {
@@ -48,8 +64,8 @@
 
 @layer base {
   html {
-    /* Keeps whatever has focus clear of the sticky header and buying bar */
-    scroll-padding-block: 6rem 5.5rem;
+    /* Keeps whatever has focus clear of the header and the bar at the bottom */
+    scroll-padding-block: calc(var(--header) + 1.5rem) 5.5rem;
     scrollbar-color: var(--color-edge) transparent;
   }
 
@@ -57,6 +73,15 @@
     background-color: #fff;
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* No double-tap zoom, so a tap acts at once. Pinching still zooms. */
+  a,
+  button,
+  label,
+  summary {
+    touch-action: manipulation;
   }
 
   h1,
@@ -119,14 +144,34 @@
 
 /* --- Layout ------------------------------------------------------------- */
 
+/* On a phone held sideways the notch can be wider than the margin. */
 @utility gutter {
-  padding-inline: 1rem;
+  --gutter: 1rem;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
   @variant sm {
-    padding-inline: 1.5rem;
+    --gutter: 1.5rem;
   }
   @variant lg {
-    padding-inline: 2.5rem;
+    --gutter: 2.5rem;
   }
+}
+
+/* A row that scrolls sideways under the thumb, to the very edges of the screen */
+@utility swipe-row {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+/* Section headings: one step for a phone, growing with the screen */
+@utility heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.2rem + 2.9vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--color-orange-deep);
 }
 
 /* --- The stitch --------------------------------------------------------- */
@@ -192,7 +237,14 @@
     pointer-events: none;
   }
 
-  &:hover::after {
+  @media (hover: hover) {
+    &:hover::after {
+      opacity: 0.55;
+    }
+  }
+
+  /* A finger covers the button it presses, so the stitches answer the press instead. */
+  &:active::after {
     opacity: 0.55;
   }
 }
@@ -201,8 +253,10 @@
   background-color: var(--color-orange);
   color: var(--color-ink);
 
-  &:hover {
-    background-color: var(--color-yellow);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-yellow);
+    }
   }
 }
 
@@ -211,9 +265,11 @@
   background-color: #fff;
   color: var(--color-ink);
 
-  &:hover {
-    border-color: var(--color-ink);
-    background-color: var(--color-peach-soft);
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--color-ink);
+      background-color: var(--color-peach-soft);
+    }
   }
 }
 
@@ -222,9 +278,11 @@
   background-color: var(--color-ink);
   color: #fff;
 
-  &:hover {
-    background-color: #fff;
-    color: var(--color-ink);
+  @media (hover: hover) {
+    &:hover {
+      background-color: #fff;
+      color: var(--color-ink);
+    }
   }
 }
 
@@ -245,8 +303,10 @@
     inset: -0.75rem -0.25rem;
   }
 
-  &:hover {
-    text-decoration-color: currentColor;
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: currentColor;
+    }
   }
 }
 
@@ -291,9 +351,11 @@
     border-color 200ms,
     color 200ms;
 
-  &:hover:not(:disabled) {
-    border-color: var(--color-ink);
-    background-color: var(--color-peach-soft);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      border-color: var(--color-ink);
+      background-color: var(--color-peach-soft);
+    }
   }
 
   &[aria-pressed="true"],
@@ -329,6 +391,77 @@
   background-position: right 0.875rem center;
   background-repeat: no-repeat;
   background-size: 1rem;
+}
+
+/* --- What stays on screen ------------------------------------------------ */
+
+/* Each keeps its place while a photo travels between pages, and passes in front of it. */
+.site-header {
+  view-transition-name: site-header;
+}
+.tab-bar {
+  view-transition-name: tab-bar;
+}
+::view-transition-group(site-header),
+::view-transition-group(tab-bar) {
+  z-index: 2;
+}
+
+::view-transition-group(.outfit) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-soft);
+}
+/* The two crops differ, so each fills the travelling frame instead of stretching to it. */
+::view-transition-old(.outfit),
+::view-transition-new(.outfit) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (width < 64rem) {
+  .site-header,
+  .under-header {
+    transition: translate 320ms var(--ease-soft);
+  }
+  [data-header-away] .site-header:not(:focus-within) {
+    translate: 0 -100%;
+  }
+  [data-header-away] .under-header {
+    translate: 0 calc(var(--header) * -1);
+  }
+}
+
+/* A phone held sideways has no height to spare, so the header simply scrolls away. */
+@media (width < 64rem) and (height < 30rem) {
+  .site-header {
+    position: relative;
+  }
+  .under-header {
+    top: 0 !important;
+    translate: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes badge-pop {
+    from {
+      scale: 0.4;
+    }
+    60% {
+      scale: 1.25;
+    }
+  }
+  .count-badge {
+    animation: badge-pop 320ms var(--ease-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 /* --- Photography -------------------------------------------------------- */
@@ -379,6 +512,345 @@
   outline-color: var(--color-ink);
 }
 
+/* --- The opening -------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  timeline-scope: --reel;
+}
+
+.hero-reel {
+  display: flex;
+  gap: 0.125rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  scroll-timeline: --reel inline;
+  background-color: #fff;
+}
+
+/* The words and buttons below need about 16rem, the bars above and below them the rest.
+   What is left goes to the photograph, so the first screen is always whole. */
+.hero-slide {
+  flex: 0 0 86%;
+  height: clamp(17rem, calc(100svh - var(--header) - var(--tabbar) - 18.5rem), 34rem);
+  scroll-snap-align: start;
+}
+
+.hero-frame {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* A price tag */
+.hero-tag {
+  position: absolute;
+  bottom: 0.875rem;
+  left: 0.875rem;
+  display: flex;
+  gap: 0.75rem;
+  border-radius: 0.25rem;
+  background-color: #fff;
+  padding: 0.4375rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: 0 0.25rem 0.625rem rgb(60 31 18 / 0.14);
+
+  & .font-display {
+    font-weight: 400;
+  }
+}
+
+/* The seam between photographs and words, sewn as far as you have swiped */
+.hero-seam {
+  position: relative;
+  height: 0.875rem;
+
+  & .seam-x {
+    position: absolute;
+    inset-inline: 0;
+    top: 0.625rem;
+  }
+}
+
+.hero-title {
+  padding: 1.125rem 1rem 0;
+  font-size: min(10.6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.hero-actions {
+  padding: 0.625rem 1rem 1.5rem;
+}
+
+@media (width >= 40rem) {
+  .hero-slide {
+    flex-basis: 46%;
+  }
+  .hero-title,
+  .hero-actions {
+    padding-inline: 1.5rem;
+  }
+  .hero-actions {
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* Twelve columns: the title runs across seven, a tall photograph holds the other five from
+   top to bottom, and a second stands on the lower edge between the title and the words. */
+@media (width >= 64rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto minmax(0, 1fr);
+    height: clamp(35rem, calc(100svh - 7rem), 56rem);
+    overflow: clip;
+  }
+  .hero-reel {
+    display: contents;
+  }
+  .hero-slide {
+    height: auto;
+    min-height: 0;
+
+    &:nth-child(1) {
+      grid-area: 1 / 8 / 3 / 13;
+    }
+    &:nth-child(2) {
+      /* The words to its left keep 22rem */
+      grid-area: 1 / 1 / 3 / 8;
+      place-self: end;
+      width: min(100% - 22rem, 27rem);
+      aspect-ratio: 3 / 4;
+      max-height: 62%;
+      margin-right: clamp(2.25rem, 3.6vw, 3.25rem);
+    }
+    &:nth-child(n + 3) {
+      display: none;
+    }
+  }
+  .hero-seam {
+    grid-area: 1 / 8 / 3 / 13;
+    width: 0;
+    height: auto;
+
+    & .seam-y {
+      position: absolute;
+      inset-block: 0;
+      right: 0.625rem;
+    }
+  }
+  .hero-title {
+    grid-area: 1 / 1 / 2 / 8;
+    z-index: 1;
+    max-width: 9em;
+    padding: clamp(2rem, 6svh, 4.5rem) 1.5rem 0 2.5rem;
+    font-size: clamp(3.5rem, min(6.6vw, 13svh), 6rem);
+  }
+  .hero-actions {
+    grid-area: 2 / 1 / 3 / 5;
+    align-self: end;
+    padding: 0 1.5rem clamp(2rem, 7svh, 4rem) 2.5rem;
+  }
+  /* The tags wait for a hand here, where the photographs are large enough to speak alone. */
+  .hero-tag {
+    font-size: 1rem;
+    opacity: 0;
+    translate: 0 0.5rem;
+    transition:
+      opacity 200ms,
+      translate 400ms var(--ease-soft);
+
+    .hero-frame:is(:hover, :focus-visible) & {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes hero-sew {
+      from {
+        clip-path: inset(0 75% 0 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    .hero-sewn {
+      animation: hero-sew linear both;
+      animation-timeline: --reel;
+    }
+
+    /* Leaving the page's opening, the tall photograph lags a little and the small one more. */
+    @media (width >= 64rem) {
+      @keyframes hero-lag {
+        to {
+          translate: 0 var(--lag);
+        }
+      }
+      .hero {
+        view-timeline: --hero;
+        view-timeline-inset: 0px;
+      }
+      .hero-slide {
+        animation: hero-lag linear both;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 100%;
+
+        &:nth-child(1) {
+          --lag: 5rem;
+        }
+        &:nth-child(2) {
+          --lag: 11rem;
+        }
+      }
+    }
+  }
+}
+
+/* --- Our outfits, on wide screens ---------------------------------------- */
+
+/* The two right-hand columns start low and rise past the large photograph at their own
+   speeds, like hangers pushed along a rail. Everywhere else it is a plain, still grid. */
+@media (width >= 64rem) {
+  .lookbook {
+    padding-bottom: 5.5rem;
+
+    & > :nth-child(even) {
+      --drop: 4.5rem;
+      translate: 0 2.25rem;
+    }
+    & > :nth-child(odd):not(:first-child) {
+      --drop: 11rem;
+      translate: 0 5.5rem;
+    }
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry) {
+  @media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
+    @keyframes lookbook-rise {
+      from {
+        translate: 0 var(--drop);
+      }
+      to {
+        translate: 0 0;
+      }
+    }
+    .lookbook {
+      padding-bottom: 1.5rem;
+      view-timeline: --lookbook;
+      view-timeline-inset: 0px;
+
+      & > :not(:first-child) {
+        animation: lookbook-rise linear both;
+        animation-timeline: --lookbook;
+        animation-range: entry 0% exit 30%;
+      }
+    }
+  }
+}
+
+/* --- An outfit's photos -------------------------------------------------- */
+
+.gallery {
+  timeline-scope: --gallery;
+}
+.gallery-reel {
+  scroll-timeline: --gallery inline;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes gallery-sew {
+    from {
+      clip-path: inset(0 calc(100% - 100% / var(--photos)) 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .gallery-sewn {
+    animation: gallery-sew linear both;
+    animation-timeline: --gallery;
+  }
+}
+
+@media (hover: hover) and (width >= 48rem) {
+  .look-closer {
+    cursor: zoom-in;
+
+    & img {
+      transform-origin: var(--x, 50%) var(--y, 50%);
+      transition: scale 500ms var(--ease-soft);
+    }
+    &:hover img {
+      scale: 2;
+    }
+  }
+}
+
+/* --- The tagline -------------------------------------------------------- */
+
+.tagline {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Drawn in the picture's own units, so a phone needs a heavier hand than a wide screen. */
+.tagline-tacked {
+  display: none;
+  fill: none;
+  stroke: var(--color-orange-deep);
+  stroke-width: 2.6;
+  stroke-dasharray: 9 6;
+
+  @variant sm {
+    stroke-width: 1.4;
+    stroke-dasharray: 6 4;
+  }
+}
+
+.tagline-sewn {
+  fill: var(--color-orange-deep);
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes unpick {
+      from {
+        clip-path: inset(-5%);
+      }
+      to {
+        clip-path: inset(-5% -5% -5% 100%);
+      }
+    }
+    .tagline {
+      view-timeline: --tagline;
+      view-timeline-inset: 0px;
+    }
+    /* The tacking comes out where the sewing goes in, one row after another. */
+    .tagline-tacked {
+      display: inline;
+      animation: unpick linear both;
+    }
+    .tagline-sewn {
+      animation: sew linear both;
+    }
+    .tagline-tacked,
+    .tagline-sewn {
+      animation-timeline: --tagline;
+      animation-range: cover calc(22% + var(--from) * 36%) cover calc(22% + var(--to) * 36%);
+    }
+  }
+}
+
 /* --- Measuring lines ---------------------------------------------------- */
 
 /* A white tape under each stitched line keeps it readable over print and fur alike. */
@@ -396,6 +868,48 @@
   stroke: var(--color-orange-deep);
   stroke-width: 2.5px;
   stroke-dasharray: 9 7;
+}
+
+.measure-draw {
+  stroke: #fff;
+  stroke-width: 48;
+  stroke-dasharray: 1;
+}
+
+/* One measurement after another, each named once it is drawn */
+@supports (animation-timeline: view()) and (animation-range: entry) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes measure-draw {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    @keyframes measure-name {
+      from {
+        opacity: 0;
+        scale: 0.7;
+      }
+    }
+    .measure-sew {
+      view-timeline: --measure;
+      view-timeline-inset: 0px;
+
+      & .measure-draw,
+      & .measure-name {
+        --at: calc(26% + var(--n) * 5%);
+        animation: measure-draw linear both;
+        animation-timeline: --measure;
+        animation-range: cover var(--at) cover calc(var(--at) + 9%);
+      }
+      & .measure-name {
+        animation-name: measure-name;
+        animation-range: cover calc(var(--at) + 4%) cover calc(var(--at) + 9%);
+      }
+    }
+  }
 }
 
 /* --- The footer --------------------------------------------------------- */
@@ -497,12 +1011,13 @@
 /* Every picture is drawn with the rail 2.4% from its top and the hook at its centre,
    so the two views of an outfit swap in place and swing from the same point. */
 .rail {
-  --outfit: clamp(20rem, min(36vw, 62svh), 40rem); /* height of the pictures */
-  --rail-edge: 2.5rem;
-  --aside: 2.5rem; /* how far the others move over */
-  --caption: min(15rem, 23vw);
+  --outfit: clamp(20rem, min(41vw, 66svh), 46rem); /* height of the pictures */
+  --rail-edge: 3.5rem;
+  --aside: calc(var(--outfit) * 0.2); /* the room made either side of the one facing you */
+  --caption: min(17rem, 23vw);
+  container-type: inline-size;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .rail-rod {
@@ -522,6 +1037,13 @@
 }
 
 .rail-track {
+  /* Where the outfit facing you hangs, and how far it must come in to clear the screen's edge */
+  --slot: calc((100cqw - 2 * var(--rail-edge)) / var(--count));
+  --at: calc(var(--rail-edge) + (var(--facing) + 0.5) * var(--slot));
+  --half: calc(var(--outfit) * 0.36);
+  --inward: calc(
+    max(0px, var(--half) - var(--at)) + min(0px, 100cqw - var(--half) - var(--at))
+  );
   position: relative;
   display: flex;
   padding-inline: var(--rail-edge);
@@ -559,11 +1081,19 @@
   pointer-events: none;
   transition: translate 620ms var(--ease-soft);
 
+  /* The others close up towards their own end of the rail, so the last one stays put. */
   [data-aside="left"] & {
-    translate: calc(var(--aside) * -1) 0;
+    translate: calc((var(--inward) - var(--aside)) * var(--index) / var(--facing)) 0;
   }
   [data-aside="right"] & {
-    translate: var(--aside) 0;
+    translate: calc(
+        (var(--inward) + var(--aside)) * (var(--count) - 1 - var(--index)) /
+          (var(--count) - 1 - var(--facing))
+      )
+      0;
+  }
+  [data-facing] & {
+    translate: var(--inward) 0;
   }
 }
 
@@ -592,7 +1122,7 @@
     opacity 100ms linear 180ms,
     scale 420ms var(--ease-soft);
 
-  [data-facing] & {
+  [data-turned] & {
     opacity: 0;
     scale: 1.6 1;
     transition-delay: 90ms, 0ms;
@@ -606,59 +1136,10 @@
     opacity 120ms linear 200ms,
     scale 420ms var(--ease-soft);
 
-  [data-facing] & {
+  [data-turned] & {
     opacity: 1;
     scale: 1 1;
     transition-duration: 100ms, 620ms;
-    transition-delay: 0ms;
-  }
-}
-
-/* A price tag tied to the hook, put away once the outfit turns round */
-.rail-tag {
-  position: absolute;
-  top: 6.2%;
-  left: calc(50% + 0.75rem);
-  rotate: 5deg;
-  border-radius: 0.25rem;
-  background-color: #fff;
-  padding: 0.25rem 0.5rem 0.25rem 1rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  box-shadow: 0 0.25rem 0.625rem rgb(60 31 18 / 0.14);
-  transition: opacity 200ms 160ms;
-
-  /* punched hole */
-  &::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 0.375rem;
-    width: 0.3125rem;
-    height: 0.3125rem;
-    translate: 0 -50%;
-    border-radius: 999px;
-    background-color: var(--color-edge);
-  }
-
-  /* thread */
-  &::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: calc(100% - 0.5rem);
-    width: 1.25rem;
-    height: 1px;
-    rotate: 24deg;
-    transform-origin: right;
-    background-color: var(--color-edge);
-  }
-
-  [data-facing] & {
-    opacity: 0;
     transition-delay: 0ms;
   }
 }
@@ -667,8 +1148,9 @@
   display: block;
   width: var(--caption);
   min-height: 5.5rem;
-  margin: 0.25rem 0 3.5rem 50%;
-  translate: -50% 0;
+  margin: 0.25rem 0 3rem 50%;
+  translate: calc(-50% + var(--inward)) 0;
+  pointer-events: none;
   text-align: center;
   text-wrap: balance;
   opacity: 0;
@@ -683,13 +1165,13 @@
 /* Touch screens and narrow windows: swipe the rail, the middle outfit faces you. */
 @media not ((hover: hover) and (min-width: 48rem)) {
   .rail {
-    --outfit: clamp(22rem, min(108vw, 60svh), 34rem);
-    --slot: clamp(9.5rem, 46vw, 16rem);
-    --aside: 1.75rem;
+    --outfit: clamp(22rem, min(112vw, 58svh), 36rem);
     --caption: 15rem;
   }
 
   .rail-track {
+    --slot: calc(var(--outfit) * 0.17);
+    --inward: 0px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -700,6 +1182,41 @@
   .rail-item {
     flex: 0 0 var(--slot);
     scroll-snap-align: center;
+  }
+
+  /* The one facing you is wider than its slot; a tap anywhere on it is meant for it. */
+  [data-facing] .rail-link::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--slot) / 2 - var(--half));
+  }
+
+  /* The rail runs on past both edges here, so everyone makes the same room. */
+  [data-aside="left"] .rail-outfit {
+    translate: calc(var(--aside) * -1) 0;
+  }
+  [data-aside="right"] .rail-outfit {
+    translate: var(--aside) 0;
+  }
+}
+
+/* The hangers arrive bunched in the middle and are pushed apart as the rail scrolls in. */
+@supports (animation-timeline: view()) and (animation-range: entry) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 48rem) {
+    @keyframes rail-spread {
+      from {
+        translate: calc((var(--index) - (var(--count) - 1) / 2) * var(--slot) * -0.72) 0;
+      }
+    }
+    .rail {
+      view-timeline: --rail;
+      view-timeline-inset: 0px;
+    }
+    .rail-item {
+      animation: rail-spread linear both;
+      animation-timeline: --rail;
+      animation-range: entry 15% entry 85%;
+    }
   }
 }
 
@@ -716,7 +1233,7 @@
     }
   }
 
-  [data-facing] .rail-swing {
+  [data-turned] .rail-swing {
     animation: rail-swing 1300ms ease-in-out;
   }
 }
@@ -728,7 +1245,7 @@
     scale: 1 !important;
   }
   .rail-outfit {
-    translate: none !important;
+    transition: none;
   }
 }
 
@@ -742,6 +1259,37 @@ dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
   background-color: rgb(60 31 18 / 0.55);
+}
+
+/* A phone's sheet: a grip and title that can be pulled down, over a body that scrolls. */
+.overlay-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sheet-grip {
+  display: none;
+  height: 1.25rem;
+  flex: none;
+  place-items: end center;
+}
+
+@media (width < 48rem) {
+  .sheet-grip {
+    display: grid;
+  }
+
+  [data-sheet-drag] {
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+}
+
+/* While it is held, a sheet moves with the hand and not on a clock. */
+.overlay[data-dragging] {
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -777,6 +1325,11 @@ dialog::backdrop {
   .overlay-left:not([open]) {
     translate: -100% 0;
   }
+  @media (width < 48rem) {
+    .overlay-sheet:not([open]) {
+      translate: 0 100%;
+    }
+  }
   .overlay-top:not([open]) {
     translate: 0 -100%;
   }
@@ -791,6 +1344,11 @@ dialog::backdrop {
     }
     .overlay-left[open] {
       translate: -100% 0;
+    }
+    @media (width < 48rem) {
+      .overlay-sheet[open] {
+        translate: 0 100%;
+      }
     }
     .overlay-top[open] {
       translate: 0 -100%;

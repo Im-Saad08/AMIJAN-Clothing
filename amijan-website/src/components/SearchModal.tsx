@@ -26,16 +26,17 @@ export function SearchModal() {
 
   return (
     <Overlay open={isSearchOpen} onClose={close} label="Search outfits" placement="top">
-      <div className="mx-auto max-w-5xl px-4 pb-8 sm:px-6">
+      <div className="mx-auto max-w-5xl px-4 pt-[env(safe-area-inset-top)] pb-8 sm:px-6">
         <div className="sticky top-0 z-10 flex items-center gap-3 bg-white">
           <Search className="size-5 shrink-0 text-orange-deep" aria-hidden />
           <input
             type="search"
+            enterKeyHint="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search by name, colour or size"
             placeholder="Name, colour or size"
-            className="h-18 min-w-0 flex-1 bg-transparent text-lg outline-none [&::-webkit-search-cancel-button]:hidden"
+            className="h-16 min-w-0 flex-1 bg-transparent text-lg outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           <button
             type="button"

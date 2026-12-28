@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,7 +26,15 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
   };
 }
 
-export default async function CollectionDetailPage({ params }: CollectionPageProps) {
+export default function CollectionDetailPage({ params }: CollectionPageProps) {
+  return (
+    <Suspense fallback={<div className="min-h-svh" aria-hidden />}>
+      <Collection params={params} />
+    </Suspense>
+  );
+}
+
+async function Collection({ params }: CollectionPageProps) {
   const { slug } = await params;
   const collection = COLLECTIONS.find((c) => c.slug === slug);
   if (!collection) notFound();
