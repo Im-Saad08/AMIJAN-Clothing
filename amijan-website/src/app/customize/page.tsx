@@ -14,6 +14,7 @@ function ChoiceField<T extends string>({
   options,
   value,
   onChange,
+  className = "flex flex-wrap gap-1.5 max-sm:*:flex-auto",
 }: {
   label: string;
   /** For a group whose section heading already says the same thing. */
@@ -21,11 +22,12 @@ function ChoiceField<T extends string>({
   options: { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  className?: string;
 }) {
   return (
-    <div role="group" aria-label={label}>
+    <div role="group" aria-label={label} className="max-sm:w-full">
       {!labelHidden && <p className="mb-2 font-semibold">{label}</p>}
-      <div className="flex flex-wrap gap-1.5">
+      <div className={className}>
         {options.map((option) => (
           <button
             key={option.value}
@@ -148,9 +150,9 @@ export default function CustomizePage() {
 
   return (
     <div className="lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-      <form onSubmit={handleSubmit} className="pb-20">
+      <form onSubmit={handleSubmit} className="pb-14 sm:pb-20">
         <PageHeader title="Customize an outfit" />
-        <div className="gutter space-y-14">
+        <div className="gutter space-y-11 sm:space-y-14">
           <section className="space-y-5">
             <h2 className={sectionTitle}>Outfit</h2>
             <div className="flex flex-wrap gap-x-10 gap-y-5">
@@ -191,6 +193,7 @@ export default function CustomizePage() {
               labelHidden
               value={baseSize}
               onChange={setBaseSize}
+              className="flex flex-wrap gap-1.5 max-sm:grid max-sm:grid-cols-6 max-sm:gap-1 max-sm:*:px-0 max-sm:*:first:col-span-3"
               options={["Custom", ...ALL_STANDARD_SIZES].map((size) => ({
                 value: size,
                 label: size === "Custom" ? "Custom fit" : size,

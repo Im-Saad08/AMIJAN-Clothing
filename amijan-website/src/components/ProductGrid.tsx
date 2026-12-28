@@ -6,8 +6,8 @@ import { ProductTile } from "@/components/ProductTile";
 
 const LAYOUT = {
   catalogue: {
-    grid: "grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4",
-    sizes: "(min-width: 1536px) 25vw, (min-width: 1024px) 33vw, 50vw",
+    grid: "grid-cols-2 lg:grid-cols-4",
+    sizes: "(min-width: 1024px) 25vw, 50vw",
   },
   row: {
     grid: "grid-cols-2 lg:grid-cols-4",
@@ -21,9 +21,15 @@ const LAYOUT = {
  */
 const REMAINING = {
   two: ["col-span-2", "col-span-1"],
-  three: ["lg:col-span-3", "lg:col-span-2", "lg:col-span-1"],
-  four: ["2xl:col-span-4", "2xl:col-span-3", "2xl:col-span-2", "2xl:col-span-1"],
+  four: ["lg:col-span-4", "lg:col-span-3", "lg:col-span-2", "lg:col-span-1"],
 };
+
+/**
+ * On wide screens a long list opens with one outfit at four times the size, and turns to
+ * another further down on the opposite side. These are the places in the list where the
+ * photos after it exactly fill the space beside it.
+ */
+const featuresFor = (count: number) => (count >= 14 ? [0, 11] : count >= 5 ? [0] : []);
 
 interface ProductGridProps {
   products: Product[];
@@ -46,6 +52,9 @@ export function ProductGrid({
 }: ProductGridProps) {
   const { grid, sizes } = LAYOUT[layout];
   const count = products.length;
+  const features = layout === "catalogue" ? featuresFor(count) : [];
+  /** Grid cells filled on wide screens, where a feature takes four. */
+  const cells = count + features.length * 3;
 
   return (
     <div className={`grid gap-0.5 sm:gap-1 ${grid}`}>
@@ -53,7 +62,9 @@ export function ProductGrid({
         <ProductTile
           key={product.id}
           product={product}
-          sizes={sizes}
+          scale={features.includes(index) ? "feature" : "regular"}
+          sizes={features.includes(index) ? "50vw" : sizes}
+          className={features.includes(index) ? "lg:col-span-2 lg:row-span-2" : ""}
           headingAs={headingAs}
           eager={index < eagerCount}
         />
@@ -62,7 +73,7 @@ export function ProductGrid({
       {layout === "catalogue" && (
         <Link
           href="/customize"
-          className={`photo-link group @container flex min-h-60 bg-yellow text-ink transition-colors hover:bg-orange ${REMAINING.two[count % 2]} ${REMAINING.three[count % 3]} ${REMAINING.four[count % 4]}`}
+          className={`photo-link group @container flex min-h-60 bg-yellow text-ink transition-colors hover:bg-orange ${REMAINING.two[count % 2]} ${REMAINING.four[cells % 4]}`}
         >
           <div className="flex flex-1 flex-col justify-end p-3.5 lg:p-6">
             <p className="font-display text-2xl leading-tight sm:text-3xl lg:text-4xl">

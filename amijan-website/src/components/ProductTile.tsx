@@ -6,10 +6,24 @@ import Link from "next/link";
 import { Eye, Heart } from "lucide-react";
 import { type Product, formatPkr } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
+import { OutfitPhoto } from "@/components/OutfitPhoto";
 
 /** A small mark inside a full 44px touch target, so it never crowds the photo. */
 const ACTION_ICON =
   "grid size-8 place-items-center rounded-full transition-colors group-hover/action:bg-white group-hover/action:text-orange-deep lg:size-11";
+
+/** Type on the photo. `feature` is a tile that only grows on wide screens. */
+const SCALE = {
+  regular: {
+    name: "text-[0.9375rem] sm:text-lg lg:text-xl",
+    price: "text-sm lg:text-base",
+  },
+  feature: {
+    name: "text-[0.9375rem] sm:text-lg lg:text-4xl",
+    price: "text-sm lg:text-lg",
+  },
+  lead: { name: "text-2xl lg:text-5xl", price: "text-base lg:text-xl" },
+} as const;
 
 interface ProductTileProps {
   product: Product;
@@ -17,7 +31,7 @@ interface ProductTileProps {
   sizes: string;
   headingAs?: "h2" | "h3";
   /** Larger type for a tile that spans several columns. */
-  lead?: boolean;
+  scale?: keyof typeof SCALE;
   /** Wishlist and quick view. Off on the homepage, where the photo does the work. */
   actions?: boolean;
   /** Load straight away because the tile is on screen at first paint. */
@@ -29,7 +43,7 @@ export function ProductTile({
   product,
   sizes,
   headingAs: Heading = "h3",
-  lead = false,
+  scale = "regular",
   actions = true,
   eager = false,
   className = "",
@@ -50,16 +64,19 @@ export function ProductTile({
     >
       <Link
         href={`/products/${product.slug}`}
+        prefetch
         className="photo-link absolute inset-0 block"
       >
-        <Image
-          src={photo}
-          alt={product.colorDetails}
-          fill
-          sizes={sizes}
-          loading={eager ? "eager" : "lazy"}
-          className="object-cover object-[50%_35%] transition-[scale] duration-700 ease-soft group-hover:scale-[1.03]"
-        />
+        <OutfitPhoto id={product.id}>
+          <Image
+            src={photo}
+            alt={product.colorDetails}
+            fill
+            sizes={sizes}
+            loading={eager ? "eager" : "lazy"}
+            className="object-cover object-[50%_35%] transition-[scale] duration-700 ease-soft group-hover:scale-[1.03] group-active:scale-[1.03]"
+          />
+        </OutfitPhoto>
         {wantsAlternate && alternate && (
           <Image
             src={alternate}
@@ -74,20 +91,17 @@ export function ProductTile({
         )}
 
         <div className="photo-caption">
-          <Heading
-            className={`font-display leading-[1.15] ${
-              lead ? "text-2xl lg:text-4xl" : "text-[0.9375rem] sm:text-lg lg:text-xl"
-            }`}
-          >
+          <Heading className={`font-display leading-[1.15] ${SCALE[scale].name}`}>
             {product.name}
           </Heading>
+          {/* Each outfit comes in one size, so a parent can rule it in or out from here. */}
           <p
-            className={`mt-1.5 font-medium tabular-nums ${
-              lead ? "text-base lg:text-lg" : "text-sm lg:text-base"
-            }`}
+            className={`mt-1.5 flex flex-wrap justify-between gap-x-3 font-medium tabular-nums ${SCALE[scale].price}`}
           >
             {formatPkr(product.pricePkr)}
-            {!product.inStock && <span className="ml-2 font-semibold">Sold out</span>}
+            <span className={product.inStock ? "" : "font-semibold"}>
+              {product.inStock ? `Size ${product.availableSizes.join(", ")}` : "Sold out"}
+            </span>
           </p>
         </div>
       </Link>

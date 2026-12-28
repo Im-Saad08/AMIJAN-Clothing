@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Gift, Heart, MessageCircle, ShoppingBag } from "lucide-react";
 import { type Product, buildWhatsAppUrl, formatPkr } from "@/data/products";
@@ -9,6 +8,7 @@ import { SITE_CONFIG } from "@/data/site-config";
 import { useStore } from "@/context/StoreContext";
 import { DetailRow } from "@/components/DetailRow";
 import { ItemMeasurementsCard } from "@/components/ItemMeasurementsCard";
+import { OutfitGallery } from "@/components/OutfitGallery";
 import { ProductGrid } from "@/components/ProductGrid";
 import { SizePicker } from "@/components/SizePicker";
 
@@ -25,22 +25,9 @@ export function ProductDetailClient({
   const [selectedSize, setSelectedSize] = useState(
     product.availableSizes[0] || "Standard"
   );
-  const actionsRef = useRef<HTMLDivElement>(null);
-  const [actionsVisible, setActionsVisible] = useState(true);
 
   const wishlisted = isWishlisted(product.id);
   const { shipping, mysteryGift, whatsappNumber } = SITE_CONFIG;
-
-  // Small screens get a buying bar whenever the main buttons are scrolled away.
-  useEffect(() => {
-    const actions = actionsRef.current;
-    if (!actions) return;
-    const observer = new IntersectionObserver(([entry]) =>
-      setActionsVisible(entry.isIntersecting)
-    );
-    observer.observe(actions);
-    return () => observer.disconnect();
-  }, []);
 
   const whatsappUrl = buildWhatsAppUrl(
     whatsappNumber,
@@ -49,47 +36,27 @@ export function ProductDetailClient({
       : `Assalam-o-Alaikum AMIJAN! I saw "${product.name}" (marked Sold Out) and would like to inquire about custom-stitching a similar outfit.`
   );
 
-  const threePhotos = product.images.length > 2;
-
   return (
     <div>
-      <div className="lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(22rem,1fr)] lg:grid-rows-[auto_1fr]">
-        {/* Swipeable on phones, side by side from tablets up. This outfit's photos only. */}
-        <div
-          role="region"
-          aria-label={`Photos of ${product.name}`}
-          tabIndex={0}
-          className={`flex snap-x snap-mandatory gap-0.5 overflow-x-auto [scrollbar-width:none] sm:gap-1 md:grid md:overflow-visible ${
-            threePhotos ? "md:grid-cols-[2fr_1fr]" : "md:grid-cols-2"
-          }`}
-        >
-          {product.images.map((src, index) => (
-            <div
-              key={src}
-              className={`relative aspect-[3/4] shrink-0 snap-start bg-peach md:w-auto ${
-                product.images.length > 1 ? "w-[88%]" : "w-full"
-              } ${threePhotos && index === 0 ? "md:row-span-2" : ""}`}
-            >
-              <Image
-                src={src}
-                alt={`${product.name}, ${(product.imageLabels[index] ?? `view ${index + 1}`).toLowerCase()}`}
-                fill
-                sizes={
-                  threePhotos && index === 0
-                    ? "(min-width: 1024px) 41vw, (min-width: 768px) 67vw, 88vw"
-                    : "(min-width: 1024px) 31vw, (min-width: 768px) 50vw, 88vw"
-                }
-                loading={index < 2 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : undefined}
-                className="object-cover"
-              />
-            </div>
-          ))}
+      <div className="lg:grid lg:grid-cols-[minmax(0,1.9fr)_minmax(23rem,1fr)] lg:grid-rows-[auto_1fr]">
+        <div className="relative">
+          <OutfitGallery product={product} />
+          {/* On phones the heart sits on the photo, as it does on every tile. */}
+          <button
+            type="button"
+            onClick={() => toggleWishlist(product.id)}
+            aria-pressed={wishlisted}
+            aria-label={`Save ${product.name} to wishlist`}
+            className="absolute top-3 right-3 grid size-11 place-items-center rounded-full bg-white text-orange-deep transition-[scale] active:scale-90 lg:hidden"
+          >
+            <Heart className={`size-5 ${wishlisted ? "fill-current" : ""}`} aria-hidden />
+          </button>
         </div>
 
-        <div className="gutter pt-6 pb-12 lg:row-span-2 lg:px-10 lg:pt-10">
+        <div className="gutter pt-5 pb-10 lg:row-span-2 lg:px-10 lg:pt-10 lg:pb-12">
           <div className="lg:sticky lg:top-24">
-            <nav aria-label="Breadcrumb" className="text-sm text-muted">
+            {/* Small screens have a back arrow in the header instead. */}
+            <nav aria-label="Breadcrumb" className="text-sm text-muted max-lg:hidden">
               <ol className="-my-3 flex items-center gap-2">
                 <li>
                   <Link href="/shop" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
@@ -108,19 +75,19 @@ export function ProductDetailClient({
               </ol>
             </nav>
 
-            <h1 className="mt-3 font-display text-3xl leading-[1.12] text-orange-deep lg:text-[2.5rem]">
+            <h1 className="font-display text-3xl leading-[1.08] text-orange-deep sm:text-4xl lg:mt-4 lg:text-[clamp(2.5rem,3.6vw,3.75rem)]">
               {product.name}
             </h1>
-            <p className="mt-3 flex flex-wrap items-baseline gap-x-3 text-xl font-semibold tabular-nums">
+            <p className="mt-2 flex flex-wrap items-baseline gap-x-3 text-xl font-semibold tabular-nums lg:mt-4">
               {formatPkr(product.pricePkr)}
               {!product.inStock && <span className="text-base text-berry">Sold out</span>}
               {product.isPlaceholderPrice && (
                 <span className="text-sm font-normal text-muted">Draft price</span>
               )}
             </p>
-            <p className="mt-4 max-w-[42ch] text-lg leading-snug">{product.description}</p>
+            <p className="mt-3 max-w-[42ch] text-lg leading-snug lg:mt-4">{product.description}</p>
 
-            <div className="mt-7 space-y-3">
+            <div className="mt-6 space-y-3 lg:mt-7">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="font-semibold">
                   Size
@@ -144,10 +111,12 @@ export function ProductDetailClient({
               />
             </div>
 
-            <div ref={actionsRef} className="mt-7 space-y-2.5">
-              {product.inStock && product.quantityInStock === 1 && (
-                <p className="text-sm font-semibold">Only one piece</p>
-              )}
+            {product.inStock && product.quantityInStock === 1 && (
+              <p className="mt-4 text-sm font-semibold lg:mt-7">Only one piece</p>
+            )}
+
+            {/* Small screens have these in the bar along the bottom edge instead. */}
+            <div className="mt-2.5 space-y-2.5 max-lg:hidden">
               <div className="flex gap-2.5">
                 {product.inStock ? (
                   <button
@@ -187,7 +156,7 @@ export function ProductDetailClient({
               </a>
             </div>
 
-            <dl className="mt-8 thread-t">
+            <dl className="mt-7 thread-t lg:mt-8">
               <DetailRow label="Includes">{product.pieces}</DetailRow>
               <DetailRow label="Fabric">
                 {product.fabric}, for {product.season}
@@ -218,7 +187,7 @@ export function ProductDetailClient({
 
         <section
           id="item-measurements"
-          className="gutter pb-16 lg:pt-14 lg:pb-20"
+          className="gutter pb-14 lg:pt-14 lg:pb-20"
         >
           <ItemMeasurementsCard
             measurements={product.measurements}
@@ -236,7 +205,7 @@ export function ProductDetailClient({
         <section aria-labelledby="related-heading">
           <h2
             id="related-heading"
-            className="gutter pb-6 font-display text-3xl text-orange-deep lg:text-4xl"
+            className="heading gutter pb-6 lg:pt-10 lg:pb-10"
           >
             You may also like
           </h2>
@@ -244,38 +213,32 @@ export function ProductDetailClient({
         </section>
       )}
 
-      <div
-        inert={actionsVisible}
-        className={`sticky bottom-0 z-30 flex items-center gap-2.5 bg-white px-4 pt-3.5 pb-2.5 transition-[translate,visibility] duration-300 ease-soft lg:hidden ${
-          actionsVisible ? "invisible translate-y-full" : ""
-        }`}
-      >
+      {/* The buying bar: always under the thumb, and gone once the footer takes over. */}
+      <div className="buy-dock sticky bottom-0 z-30 flex gap-2 bg-white px-4 pt-3.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:px-6 lg:hidden">
         <div className="seam-x absolute inset-x-0 top-0 text-orange" aria-hidden />
-        <p className="min-w-0 flex-1 text-sm leading-tight tabular-nums">
-          <span className="block font-semibold">{formatPkr(product.pricePkr)}</span>
-          <span className="text-muted">
-            {product.inStock ? `Size ${selectedSize}` : "Sold out"}
-          </span>
-        </p>
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={product.inStock ? "Order on WhatsApp" : "Ask on WhatsApp"}
-          className="btn btn-outline w-12 px-0"
+          className="btn btn-outline min-h-13 px-4"
         >
           <MessageCircle className="size-5" aria-hidden />
+          WhatsApp
         </a>
         {product.inStock ? (
           <button
             type="button"
             onClick={() => addToCart(product.id, selectedSize, 1)}
-            className="btn btn-primary"
+            className="btn btn-primary min-h-13 flex-1 flex-col gap-0 px-4 py-1.5"
           >
             Add to bag
+            <span className="text-[0.8125rem] font-medium tabular-nums">
+              Size {selectedSize}, {formatPkr(product.pricePkr)}
+            </span>
           </button>
         ) : (
-          <Link href="/customize" className="btn btn-primary">
+          <Link href="/customize" className="btn btn-primary min-h-13 flex-1 px-4">
             Customize
           </Link>
         )}

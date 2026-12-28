@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SearchModal } from "@/components/SearchModal";
 import { QuickViewModal } from "@/components/QuickViewModal";
+import { TabBar } from "@/components/TabBar";
 
 const yeseva = Yeseva_One({
   subsets: ["latin"],
@@ -52,6 +53,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#ffcf5e",
+  // Colour runs to the edges of the glass; bars and margins add the safe areas back themselves.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -73,11 +76,14 @@ export default function RootLayout({
           Skip to content
         </a>
         <StoreProvider>
-          <Suspense fallback={<div className="h-25 bg-white lg:h-28" />}>
+          <Suspense fallback={<div className="h-[calc(2.25rem+var(--header))] bg-white" />}>
             <Navbar />
           </Suspense>
           <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
           <Footer />
+          <Suspense fallback={null}>
+            <TabBar />
+          </Suspense>
           <CartDrawer />
           <SearchModal />
           <QuickViewModal />

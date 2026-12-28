@@ -49,15 +49,36 @@ export const SITE_CONFIG = {
  * visitors see first. Sold-out outfits are skipped and replaced automatically.
  */
 export const HOMEPAGE = {
-  /** Two tall photographs beside the opening headline. */
-  heroProductIds: ["amj-001", "amj-010"],
-  /** Outfits hanging on the rail, left to right. Each needs `hanging` pictures. */
-  railProductIds: ["amj-006", "amj-002", "amj-001", "amj-010", "amj-007"],
+  /** Opening photographs. Phones swipe through all of them; wide screens show the first two. */
+  heroProductIds: ["amj-001", "amj-010", "amj-014", "amj-017"],
+  /**
+   * The order outfits hang on the rail, left to right, running from dark to warm to green.
+   * Every outfit with `hanging` pictures hangs, listed or not. The middle one faces you first.
+   */
+  railProductIds: [
+    "amj-015",
+    "amj-016",
+    "amj-006",
+    "amj-012",
+    "amj-011",
+    "amj-007",
+    "amj-013",
+    "amj-004",
+    "amj-001",
+    "amj-010",
+    "amj-003",
+    "amj-005",
+    "amj-008",
+    "amj-014",
+    "amj-002",
+    "amj-017",
+    "amj-009",
+  ],
   /** The first id gets the large tile, the other four sit beside it. */
   featuredProductIds: ["amj-002", "amj-013", "amj-005", "amj-009", "amj-015"],
   /** Collections in the moving strip, in order. Any without outfits yet are left out. */
   collectionSlugs: ["casual", "hand-embroidered", "printed", "formal", "winter", "summer"],
-  /** Photograph beside the custom-stitching invitations, here and in the shop. */
+  /** Photograph beside the custom-stitching invitations in the shop and on Customize. */
   customizeImage: "/images/size 26.2.0.jpeg",
 };
 

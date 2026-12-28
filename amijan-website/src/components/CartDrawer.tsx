@@ -86,8 +86,11 @@ export function CartDrawer() {
 
   return (
     <Overlay open={isCartOpen} onClose={close} label="Shopping bag" placement="right">
-      <div className="flex h-full flex-col">
-        <div className="flex h-16 shrink-0 items-center justify-between thread-b px-5">
+      <div className="flex min-h-0 flex-1 flex-col">
+        <div
+          data-sheet-drag
+          className="flex h-16 shrink-0 items-center justify-between thread-b px-5 max-md:h-13"
+        >
           <h2 className="font-display text-2xl text-orange-deep">Your bag</h2>
           <button
             type="button"
@@ -100,7 +103,7 @@ export function CartDrawer() {
         </div>
 
         {detailedItems.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center px-8 pb-16 text-center">
+          <div className="flex flex-1 flex-col items-center justify-center px-8 py-16 text-center">
             <p className="font-display text-3xl text-orange-deep">Your bag is empty</p>
             <Link href="/shop" onClick={close} className="btn btn-primary mt-7">
               Shop outfits
@@ -108,7 +111,7 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
-            <div className="flex-1 overflow-y-auto overscroll-contain px-5">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5">
               <ul>
                 {detailedItems.map(({ product, size, quantity }) => (
                   <li
@@ -244,7 +247,7 @@ export function CartDrawer() {
               )}
             </div>
 
-            <div className="shrink-0 relative space-y-3 bg-peach-soft px-5 pt-6 pb-4">
+            <div className="relative shrink-0 space-y-3 bg-peach-soft px-5 pt-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] max-md:space-y-2">
               <div className="seam-x absolute inset-x-0 top-1.5 text-orange" aria-hidden />
               {orderItems.length > 0 ? (
                 <>

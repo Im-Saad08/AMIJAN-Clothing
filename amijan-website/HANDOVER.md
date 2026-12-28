@@ -6,12 +6,17 @@ Next.js + React + Tailwind CSS storefront for **AMIJAN** (little girls' home-sti
 - **Brand, Announcement Bar, WhatsApp, Socials, Mystery Gift, Shipping, Collections & FAQs:** `src/data/site-config.ts`
 - **Product Catalogue (PKR Prices, Sizes, Stock Count, Per-Item Measurements, Paired Photos):** `src/data/products.ts`
 - **Homepage Photos & Featured Outfits:** `HOMEPAGE` in `src/data/site-config.ts` (product ids; sold-out outfits are replaced automatically)
+- **Homepage Opening:** `HOMEPAGE.heroProductIds`, in order. Phones swipe through all four. Large screens show the first two, so put the strongest photos first.
+- **Phone Layout:** below 1024px wide the site has a bottom tab bar (`src/components/TabBar.tsx`), and product pages swap it for a bar with WhatsApp and Add to bag (`.buy-dock` in `src/components/ProductDetailClient.tsx`). Below 768px the menu, bag and filters open as sheets that pull down to close (`src/components/Overlay.tsx`).
+- **Menu Photos & Links:** `MENU_PHOTOS` and `MENU_LINKS` in `src/components/Navbar.tsx`.
+- **Outfit Photos on a Product Page:** `src/components/OutfitGallery.tsx`. Phones swipe; a mouse zooms.
+- **"Home stitched, with a mother's love." (homepage):** `src/components/SewnTagline.tsx`. The line is drawn, not typed as page text, so its rows are set by hand for phones and for wider screens.
 - **Footer:** links live at the top of `Footer.tsx`; phone, email, city and social links come from `SITE_CONFIG`. "Cash on delivery" shows while `shipping.codEnabled` is true.
 - **Moving Collection Strip (homepage):** `HOMEPAGE.collectionSlugs` sets the order. A collection with no outfits is left out, so Summer joins by itself once it has some. Each photo is the `coverImage` of that collection in `COLLECTIONS`.
-- **Clothes Rail (homepage):** `HOMEPAGE.railProductIds` sets which outfits hang and in what order. Only outfits with `hanging` pictures in `src/data/products.ts` appear, and sold-out ones drop off. The pictures are in `public/images/rail/`, two per outfit: `-side.webp` (440 × 1340) and `-front.webp` (1000 × 1340), transparent background, hook in the centre, rail 32px from the top. Keep those sizes when replacing them.
+- **Clothes Rail (homepage):** all 17 outfits hang here, sold-out ones included (marked "sold out"). `HOMEPAGE.railProductIds` sets the order; the middle one faces the visitor first. A new outfit joins by itself once it has `hanging` pictures in `src/data/products.ts`, and one without them stays off the rail. The pictures are in `public/images/rail/`, two per outfit: `-side.webp` (440 × 1340) and `-front.webp` (1000 × 1340), transparent background, hook in the centre, rail 32px from the top. Keep those sizes when replacing them. The front views of 15 outfits and all the side views were made on a computer from the shop's own photos.
 - **Brand Colours, Fonts, Buttons & Photo Captions:** the tokens at the top of `src/app/globals.css` (fonts are loaded in `src/app/layout.tsx`)
 - **The Stitch (AMIJAN's signature line):** `src/app/globals.css`. Use it only where a line is needed anyway: `thread-t` / `thread-b` between rows, `seam-x` / `seam-y` where two surfaces join. Links, chosen sizes, button hover and draft notes get their dashes automatically. Do not add stitched borders round photos.
-- **Measuring Picture (Size guide):** `src/components/MeasureGuide.tsx`. The lines are positions on that one photo, so move them if the photo changes.
+- **Measuring Picture (Size guide):** `src/components/MeasureGuide.tsx`. The lines are positions on that one photo, so move them if the photo changes. `sew` makes the lines sew themselves in on scroll, as on the homepage.
 - **How We Make Them:** three close-ups cropped from product photos in `src/app/craftsmanship/page.tsx`. Replace them with real sewing photos when there are some.
 - **Product Photo Tile & Grid:** `src/components/ProductTile.tsx`, `src/components/ProductGrid.tsx`
 - **Per-Item Measurement Card:** `src/components/ItemMeasurementsCard.tsx`
@@ -51,7 +56,8 @@ measurements: draftMeasurements(["26"], {
 6. **Fabric Care Instructions & Authenticity Photos:** Add wash/care notes, founder story (`src/app/about/page.tsx`), and real behind-the-scenes sewing/packaging photos (`src/app/craftsmanship/page.tsx`).
 7. **Shipping, COD, Mystery Gift & Policies:** Confirm shipping rate/free-shipping threshold, delivery window, Cash on Delivery terms, Mystery Gift wording, and approve the Shipping, Returns & Exchange, and Privacy policies.
 8. **Photography Still Needed:** Every outfit currently has one model photo and one or two product photos. These would strengthen the site:
-   - A real side-on photo of each outfit on its hanger. The side views on the homepage rail were made on a computer from the front photos.
+   - A real front and side-on photo of each outfit on its hanger, to replace the computer-made ones on the homepage rail.
+   - A new flat photo of the Plum Panel Kurta (`amj-015`). In the current one its flower print looks like small skulls up close. The Cocoa Lace Kurta (`amj-016`) has a similar print.
    - Wide (landscape) photos of children wearing the clothes, for the homepage opening on large screens.
    - Close-ups of lace, buttons, embroidery and fabric for each product page.
    - A back view of each outfit.
