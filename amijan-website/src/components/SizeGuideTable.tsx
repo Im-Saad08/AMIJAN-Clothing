@@ -41,10 +41,10 @@ export function SizeGuideTable() {
           </thead>
           <tbody className="tabular-nums">
             {SIZE_CHART.map((row) => (
-              <tr key={row.trouserLength} className="thread-b">
+              <tr key={row.trouserLength} className="rule-b">
                 <th
                   scope="row"
-                  className="sticky left-0 bg-white thread-b px-1.5 py-3 font-semibold sm:px-4 lg:max-xl:px-2.5 lg:max-xl:py-2"
+                  className="sticky left-0 bg-white rule-b px-1.5 py-3 font-semibold sm:px-4 lg:max-xl:px-2.5 lg:max-xl:py-2"
                 >
                   {row.trouserLength}&quot;
                 </th>

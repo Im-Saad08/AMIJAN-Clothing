@@ -105,7 +105,7 @@ export function Overlay({ open, onClose, label, placement, children }: OverlayPr
     >
       {isSheet && (
         <div data-sheet-drag className="sheet-grip" aria-hidden>
-          <span className="seam-x block w-15 text-edge" />
+          <span className="block h-1 w-11 rounded-full bg-peach" />
         </div>
       )}
       {children}

@@ -30,19 +30,16 @@
 
 /* ---------------------------------------------------------------------------
    The stitch, AMIJAN's signature
-   It only goes where a line is needed anyway, never as decoration:
-   thread-*   fine stitches between rows, in place of a hairline
-   seam-*     bold stitches where two surfaces join, in the text colour
-   dashed     underlines, the ring inside a chosen option, unfinished (draft) work
+   It means something because it is rare. It belongs in three places and nowhere else:
+   the tagline as it is sewn, the measuring lines on the size photo, and the hem that
+   closes the footer. Everything else that needs a line gets a plain, quiet one.
 --------------------------------------------------------------------------- */
 :root {
   --stitch-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='4'%3E%3Cpath d='M2 2h12' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
-  --stitch-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='22'%3E%3Cpath d='M2 2v12' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
   /* What stays on screen while the page scrolls. Below 64rem the menu bar tucks away on the
      way down and the tab bar (or an outfit's buying bar) holds the bottom edge. */
   --header: 3.5rem;
   --tabbar: calc(3.875rem + env(safe-area-inset-bottom, 0px));
-  --thread: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='2'%3E%3Cpath d='M1 1h6' stroke='%23e0a67f' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 @media (width >= 64rem) {
@@ -114,12 +111,6 @@
     cursor: pointer;
   }
 
-  a,
-  a span,
-  button {
-    text-decoration-style: dashed;
-  }
-
   :focus-visible {
     outline: 2px solid var(--color-orange-deep);
     outline-offset: 3px;
@@ -146,14 +137,14 @@
 
 /* On a phone held sideways the notch can be wider than the margin. */
 @utility gutter {
-  --gutter: 1rem;
+  --gutter: 1.25rem;
   padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
   padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
   @variant sm {
-    --gutter: 1.5rem;
+    --gutter: 2rem;
   }
   @variant lg {
-    --gutter: 2.5rem;
+    --gutter: 4rem;
   }
 }
 
@@ -174,30 +165,21 @@
   color: var(--color-orange-deep);
 }
 
-/* --- The stitch --------------------------------------------------------- */
+/* --- Lines -------------------------------------------------------------- */
 
-@utility thread-t {
-  background-image: var(--thread);
-  background-position: left top;
-  background-repeat: repeat-x;
+@utility rule-t {
+  border-top: 1px solid var(--color-line);
 }
 
-@utility thread-b {
-  background-image: var(--thread);
-  background-position: left bottom;
-  background-repeat: repeat-x;
+@utility rule-b {
+  border-bottom: 1px solid var(--color-line);
 }
 
+/* The stitch itself, in the text colour. See the note at the top before using it. */
 @utility seam-x {
   height: 4px;
   background-color: currentColor;
   mask: var(--stitch-x) left center / auto 4px repeat-x;
-}
-
-@utility seam-y {
-  width: 4px;
-  background-color: currentColor;
-  mask: var(--stitch-y) center top / 4px auto repeat-y;
 }
 
 /* --- Controls ----------------------------------------------------------- */
@@ -222,30 +204,7 @@
     scale 150ms;
 
   &:active {
-    scale: 0.98;
-  }
-
-  /* Pointing at a button sews it on. */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 4px;
-    border: 1.5px dashed currentColor;
-    border-radius: inherit;
-    opacity: 0;
-    transition: opacity 200ms;
-    pointer-events: none;
-  }
-
-  @media (hover: hover) {
-    &:hover::after {
-      opacity: 0.55;
-    }
-  }
-
-  /* A finger covers the button it presses, so the stitches answer the press instead. */
-  &:active::after {
-    opacity: 0.55;
+    scale: 0.97;
   }
 }
 
@@ -365,16 +324,6 @@
     font-weight: 600;
   }
 
-  &[aria-pressed="true"]::after {
-    content: "";
-    position: absolute;
-    inset: 3px;
-    border: 1.5px dashed currentColor;
-    border-radius: inherit;
-    opacity: 0.55;
-    pointer-events: none;
-  }
-
   &:disabled {
     border-color: transparent;
     background-color: transparent;
@@ -408,6 +357,8 @@
 }
 
 ::view-transition-group(.outfit) {
+  /* Over the page that is fading in, whose empty photo frame would hide it. */
+  z-index: 1;
   animation-duration: 420ms;
   animation-timing-function: var(--ease-soft);
 }
@@ -464,32 +415,19 @@
   }
 }
 
-/* --- Photography -------------------------------------------------------- */
+/* Above the screen until the keyboard reaches it. */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 50;
 
-/* The gradient lives on the caption and is measured from the top of the text, so
-   the first line stays readable however many lines a product name runs to. */
-@utility photo-caption {
-  --fade: 3.25rem;
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  padding: var(--fade) 0.875rem 0.875rem;
-  color: #fff;
-  background-image: linear-gradient(
-    to bottom,
-    transparent,
-    rgb(0 0 0 / 0.16) calc(var(--fade) * 0.35),
-    rgb(0 0 0 / 0.42) calc(var(--fade) * 0.72),
-    rgb(0 0 0 / 0.57) var(--fade),
-    rgb(0 0 0 / 0.72)
-  );
-  text-shadow: 0 1px 10px rgb(0 0 0 / 0.35);
-
-  @variant lg {
-    --fade: 6rem;
-    padding: var(--fade) 1.5rem 1.375rem;
+  &:not(:focus) {
+    translate: 0 calc(-100% - 1rem);
   }
 }
+
+/* --- Photography -------------------------------------------------------- */
 
 /* Drawn on a layer above the photograph, which would otherwise cover it. */
 .photo-link:focus-visible {
@@ -534,7 +472,7 @@
    What is left goes to the photograph, so the first screen is always whole. */
 .hero-slide {
   flex: 0 0 86%;
-  height: clamp(17rem, calc(100svh - var(--header) - var(--tabbar) - 18.5rem), 34rem);
+  height: clamp(17rem, calc(100svh - var(--header) - var(--tabbar) - 19rem), 34rem);
   scroll-snap-align: start;
 }
 
@@ -565,27 +503,15 @@
   }
 }
 
-/* The seam between photographs and words, sewn as far as you have swiped */
-.hero-seam {
-  position: relative;
-  height: 0.875rem;
-
-  & .seam-x {
-    position: absolute;
-    inset-inline: 0;
-    top: 0.625rem;
-  }
-}
-
 .hero-title {
-  padding: 1.125rem 1rem 0;
-  font-size: min(10.6vw, 4.5rem);
+  padding: 1.75rem 1.25rem 0;
+  font-size: min(10.4vw, 4.5rem);
   line-height: 1.02;
   letter-spacing: -0.01em;
 }
 
 .hero-actions {
-  padding: 0.625rem 1rem 1.5rem;
+  padding: 0.75rem 1.25rem 1.75rem;
 }
 
 @media (width >= 40rem) {
@@ -594,68 +520,44 @@
   }
   .hero-title,
   .hero-actions {
-    padding-inline: 1.5rem;
+    padding-inline: 2rem;
   }
   .hero-actions {
     padding-bottom: 2.5rem;
   }
 }
 
-/* Twelve columns: the title runs across seven, a tall photograph holds the other five from
-   top to bottom, and a second stands on the lower edge between the title and the words. */
+/* One photograph, one line of type, and orange left empty between them. */
 @media (width >= 64rem) {
   .hero {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: 7fr 5fr;
     grid-template-rows: auto minmax(0, 1fr);
-    height: clamp(35rem, calc(100svh - 7rem), 56rem);
+    height: clamp(35rem, calc(100svh - 7rem), 58rem);
     overflow: clip;
   }
   .hero-reel {
     display: contents;
   }
   .hero-slide {
+    grid-area: 1 / 2 / 3 / 3;
     height: auto;
     min-height: 0;
 
-    &:nth-child(1) {
-      grid-area: 1 / 8 / 3 / 13;
-    }
-    &:nth-child(2) {
-      /* The words to its left keep 22rem */
-      grid-area: 1 / 1 / 3 / 8;
-      place-self: end;
-      width: min(100% - 22rem, 27rem);
-      aspect-ratio: 3 / 4;
-      max-height: 62%;
-      margin-right: clamp(2.25rem, 3.6vw, 3.25rem);
-    }
-    &:nth-child(n + 3) {
+    &:nth-child(n + 2) {
       display: none;
     }
   }
-  .hero-seam {
-    grid-area: 1 / 8 / 3 / 13;
-    width: 0;
-    height: auto;
-
-    & .seam-y {
-      position: absolute;
-      inset-block: 0;
-      right: 0.625rem;
-    }
-  }
   .hero-title {
-    grid-area: 1 / 1 / 2 / 8;
-    z-index: 1;
-    max-width: 9em;
-    padding: clamp(2rem, 6svh, 4.5rem) 1.5rem 0 2.5rem;
-    font-size: clamp(3.5rem, min(6.6vw, 13svh), 6rem);
+    grid-area: 1 / 1 / 2 / 2;
+    max-width: 8em;
+    padding: clamp(3rem, 11svh, 7rem) 2rem 0 4rem;
+    font-size: clamp(3.75rem, min(7.4vw, 15svh), 7.5rem);
   }
   .hero-actions {
-    grid-area: 2 / 1 / 3 / 5;
+    grid-area: 2 / 1 / 3 / 2;
     align-self: end;
-    padding: 0 1.5rem clamp(2rem, 7svh, 4rem) 2.5rem;
+    padding: 0 2rem clamp(3rem, 9svh, 5.5rem) 4rem;
   }
   /* The tags wait for a hand here, where the photographs are large enough to speak alone. */
   .hero-tag {
@@ -675,24 +577,11 @@
 
 @supports (animation-timeline: view()) and (animation-range: entry) {
   @media (prefers-reduced-motion: no-preference) {
-    @keyframes hero-sew {
-      from {
-        clip-path: inset(0 75% 0 0);
-      }
-      to {
-        clip-path: inset(0);
-      }
-    }
-    .hero-sewn {
-      animation: hero-sew linear both;
-      animation-timeline: --reel;
-    }
-
-    /* Leaving the page's opening, the tall photograph lags a little and the small one more. */
+    /* Leaving the page's opening, the photograph lags a little behind the words. */
     @media (width >= 64rem) {
       @keyframes hero-lag {
         to {
-          translate: 0 var(--lag);
+          translate: 0 6rem;
         }
       }
       .hero {
@@ -703,58 +592,186 @@
         animation: hero-lag linear both;
         animation-timeline: --hero;
         animation-range: exit 0% exit 100%;
-
-        &:nth-child(1) {
-          --lag: 5rem;
-        }
-        &:nth-child(2) {
-          --lag: 11rem;
-        }
       }
     }
   }
 }
 
-/* --- Our outfits, on wide screens ---------------------------------------- */
+/* --- Our outfits --------------------------------------------------------- */
 
-/* The two right-hand columns start low and rise past the large photograph at their own
-   speeds, like hangers pushed along a rail. Everywhere else it is a plain, still grid. */
+.lookbook {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 1.25rem;
+
+  & > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The first outfit stays put and has the screen to itself while the others go by. */
 @media (width >= 64rem) {
   .lookbook {
-    padding-bottom: 5.5rem;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+    gap: 7rem clamp(4rem, 11vw, 12rem);
+    align-items: start;
 
-    & > :nth-child(even) {
-      --drop: 4.5rem;
-      translate: 0 2.25rem;
+    & > :first-child {
+      grid-column: auto;
+      grid-row: 1 / span 2;
+      position: sticky;
+      top: calc(var(--header) + 2rem);
+
+      & .tile-photo {
+        aspect-ratio: auto;
+        height: calc(100svh - var(--header) - 10rem);
+        min-height: 26rem;
+      }
+      /* The frame is squarer than the photo here, so look in on her from the top. */
+      & img {
+        object-position: 50% 0;
+      }
     }
-    & > :nth-child(odd):not(:first-child) {
-      --drop: 11rem;
-      translate: 0 5.5rem;
+    & > :nth-child(2) {
+      margin-top: 9rem;
     }
   }
 }
 
-@supports (animation-timeline: view()) and (animation-range: entry) {
-  @media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
-    @keyframes lookbook-rise {
-      from {
-        translate: 0 var(--drop);
-      }
-      to {
-        translate: 0 0;
-      }
-    }
-    .lookbook {
-      padding-bottom: 1.5rem;
-      view-timeline: --lookbook;
-      view-timeline-inset: 0px;
+/* --- Outfits in a list -------------------------------------------------- */
 
-      & > :not(:first-child) {
-        animation: lookbook-rise linear both;
-        animation-timeline: --lookbook;
-        animation-range: entry 0% exit 30%;
-      }
+.outfit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.75rem 1.25rem;
+
+  & > :nth-child(even) {
+    --wait: 90ms;
+  }
+}
+
+@media (width >= 64rem) {
+  .outfit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5.5rem clamp(2.5rem, 4vw, 4rem);
+
+    & > * {
+      --wait: 0ms;
     }
+    & > :nth-child(3n + 2) {
+      --wait: 90ms;
+    }
+    & > :nth-child(3n) {
+      --wait: 180ms;
+    }
+  }
+}
+
+.tile-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--color-peach);
+}
+
+/* The tallest are taller than the panel behind them, so their heads stand clear of it. */
+.collection-panel {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+}
+
+.collection-girl {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0.5rem 0.5rem rgb(60 31 18 / 0.16));
+  transition: scale 600ms var(--ease-soft);
+
+  .collection-tile:is(:hover, :active) & {
+    scale: 1.04;
+  }
+}
+
+/* --- Coming into view --------------------------------------------------- */
+
+/* `Reveals` marks what is still below the screen, and takes the mark away as it comes up.
+   A photo is let down from its top edge like cloth from a hanger; words follow it. Without
+   scripts, or with reduced motion, nothing is ever marked and everything is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .tile-photo {
+    clip-path: inset(0);
+    transition: clip-path 950ms var(--ease-soft) var(--wait, 0ms);
+
+    [data-waiting] & {
+      clip-path: inset(0 0 100% 0);
+    }
+    & img {
+      transition:
+        scale 950ms var(--ease-soft),
+        opacity 500ms;
+    }
+    [data-waiting] & img {
+      scale: 1.14;
+    }
+  }
+
+  .tile-words,
+  [data-reveal="rise"] {
+    transition:
+      opacity 600ms calc(var(--wait, 0ms) + 220ms),
+      translate 800ms var(--ease-soft) calc(var(--wait, 0ms) + 220ms);
+  }
+  [data-reveal="rise"] {
+    --wait: -220ms;
+  }
+  [data-waiting] .tile-words,
+  [data-reveal="rise"][data-waiting] {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+
+/* Search results that were not there a moment ago */
+@media (prefers-reduced-motion: no-preference) {
+  .found {
+    transition:
+      opacity 320ms,
+      translate 480ms var(--ease-soft);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+}
+
+/* From one page to the next: the old page fades, the new one settles in just after. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      translate: 0 0.875rem;
+    }
+  }
+  /* An outfit seen on only one of the two pages leaves or arrives with that page. */
+  ::view-transition-old(.page-out),
+  ::view-transition-old(.outfit):only-child {
+    animation: page-out 140ms linear both;
+  }
+  ::view-transition-new(.page-in),
+  ::view-transition-new(.outfit):only-child {
+    animation: page-in 420ms var(--ease-soft) 90ms both;
   }
 }
 
@@ -768,16 +785,17 @@
 }
 
 @supports (animation-timeline: scroll()) {
-  @keyframes gallery-sew {
+  @keyframes gallery-progress {
     from {
-      clip-path: inset(0 calc(100% - 100% / var(--photos)) 0 0);
+      scale: calc(1 / var(--photos)) 1;
     }
     to {
-      clip-path: inset(0);
+      scale: 1 1;
     }
   }
-  .gallery-sewn {
-    animation: gallery-sew linear both;
+  .gallery-progress {
+    transform-origin: 0 50%;
+    animation: gallery-progress linear both;
     animation-timeline: --gallery;
   }
 }
@@ -954,55 +972,177 @@
   }
 }
 
-/* --- The moving strip --------------------------------------------------- */
+/* --- The circle of girls ------------------------------------------------ */
 
-/* The gap sits inside each item, so a third of the row is exactly one loop. */
-.strip-track {
-  display: flex;
-  width: max-content;
+/* Each girl is given `--sin` and `--cos`, her place on a circle seen from a little above:
+   sine is how far to the side she stands, cosine how near she is. */
+.circle {
+  /* Her height: what one screen has left beside the heading and the words under her */
+  --girl: clamp(18rem, min(108vw, 100svh - var(--header) - var(--tabbar) - 19.5rem), 28rem);
+  --reach: 43vw; /* from the middle of the circle to its side */
+  --deep: 2.25rem; /* from the middle of the circle to its front edge */
+  overflow: clip;
+  padding-block: 2.5rem 2.25rem;
 }
 
-.strip-item {
-  flex: none;
-  width: 62vw;
-  padding-right: 0.125rem;
+.circle-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
 
-  @variant sm {
-    width: 40vw;
-    padding-right: 0.25rem;
+.circle-stage {
+  isolation: isolate;
+  position: relative;
+  height: calc(var(--girl) + var(--deep) * 0.6);
+  margin-top: 0.75rem;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
   }
-  @variant lg {
-    width: min(28vw, 30rem);
+}
+
+.circle-floor {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--deep) * -0.1);
+  width: calc(var(--reach) * 2.5);
+  height: calc(var(--deep) * 2.75);
+  translate: -50% 0;
+  border-radius: 50%;
+  background-color: var(--color-orange);
+  box-shadow: 0 0.625rem 0 var(--color-orange-deep);
+}
+
+.circle-girl {
+  --near: calc((var(--cos) + 1) / 2);
+  --close: calc(var(--near) * var(--near)); /* falls away faster than the circle does */
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--deep) * 0.55);
+  height: calc(var(--girl) * var(--tall));
+  transform-origin: 50% 100%;
+  transform: translate(
+      calc(-50% + var(--sin) * var(--reach)),
+      calc((var(--cos) - 1) * var(--deep) * 0.8)
+    )
+    scale(calc(0.44 + 0.56 * var(--close)));
+  will-change: transform;
+
+  /* The shadow under her shoes */
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1.5%;
+    width: 74%;
+    height: 6%;
+    translate: -50% 0;
+    background: radial-gradient(closest-side, rgb(60 31 18 / 0.42), transparent);
+  }
+
+  & a {
+    position: relative;
+    display: block;
+    height: 100%;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+      outline-offset: 0.5rem;
+      border-radius: 0.5rem;
+    }
+
+    /* Distance: those further round fade towards the light, in their own outline. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #fff;
+      mask: var(--cutout) center / 100% 100% no-repeat;
+      opacity: calc((1 - var(--close)) * 0.5);
+    }
+  }
+
+  & img {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: 100%;
+  }
+}
+
+.circle-caption {
+  position: relative;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.circle-arrow {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid var(--color-edge);
+  border-radius: 999px;
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    scale 150ms;
+
+  &:active {
+    scale: 0.94;
+  }
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--color-ink);
+      background-color: var(--color-peach-soft);
+    }
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes strip-drift {
-    to {
-      translate: calc(-100% / 3) 0;
+  @keyframes circle-name {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
     }
   }
-
-  .strip {
-    overflow: clip;
-    touch-action: pan-y;
-    user-select: none;
-  }
-
-  .strip-track {
-    animation: strip-drift 60s linear infinite;
+  .circle-name {
+    animation: circle-name 520ms var(--ease-soft);
   }
 }
 
-/* No drifting: one row that scrolls by hand, and nothing to pause. */
-@media (prefers-reduced-motion: reduce) {
-  .strip {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
+/* A phone has room for the girl in front and one either side. The rest wait out of sight
+   and come in as the circle turns. */
+@media (width < 48rem) {
+  .circle-girl {
+    opacity: clamp(0, (var(--cos) + 0.7) * 2, 1);
   }
-  .strip-copy,
-  .strip-button {
-    display: none;
+}
+
+@media (width >= 48rem) {
+  .circle {
+    --girl: clamp(22rem, 100svh - var(--header) - var(--tabbar) - 21.25rem, 46rem);
+    --reach: min(37vw, 42rem);
+    --deep: calc(var(--reach) * 0.12);
+    padding-block: 2.5rem;
+  }
+  /* The girl in front stands taller than the line of words, so they share the space. */
+  .circle-stage {
+    margin-top: -4.5rem;
+  }
+  .circle-top {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+
+    & > div {
+      pointer-events: auto;
+    }
   }
 }
 
@@ -1011,7 +1151,8 @@
 /* Every picture is drawn with the rail 2.4% from its top and the hook at its centre,
    so the two views of an outfit swap in place and swing from the same point. */
 .rail {
-  --outfit: clamp(20rem, min(41vw, 66svh), 46rem); /* height of the pictures */
+  /* Height of the pictures: what one screen has left beside the heading and the name */
+  --outfit: clamp(20rem, min(41vw, 100svh - var(--header) - 18.5rem), 46rem);
   --rail-edge: 3.5rem;
   --aside: calc(var(--outfit) * 0.2); /* the room made either side of the one facing you */
   --caption: min(17rem, 23vw);
@@ -1148,7 +1289,7 @@
   display: block;
   width: var(--caption);
   min-height: 5.5rem;
-  margin: 0.25rem 0 3rem 50%;
+  margin: 0.25rem 0 1.5rem 50%;
   translate: calc(-50% + var(--inward)) 0;
   pointer-events: none;
   text-align: center;
@@ -1165,7 +1306,7 @@
 /* Touch screens and narrow windows: swipe the rail, the middle outfit faces you. */
 @media not ((hover: hover) and (min-width: 48rem)) {
   .rail {
-    --outfit: clamp(22rem, min(112vw, 58svh), 36rem);
+    --outfit: clamp(20rem, min(112vw, 100svh - var(--header) - var(--tabbar) - 15rem), 36rem);
     --caption: 15rem;
   }
 

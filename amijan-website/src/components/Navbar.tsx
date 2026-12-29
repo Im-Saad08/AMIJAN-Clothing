@@ -98,7 +98,7 @@ export function Navbar() {
         </Link>
       </div>
 
-      <header className="site-header sticky top-0 z-40 bg-white">
+      <header className="site-header sticky top-0 z-40 rule-b bg-white">
         <div className="gutter grid h-(--header) grid-cols-[1fr_auto_1fr] items-center gap-2">
           <div className="flex items-center">
             {isOutfit ? (
@@ -122,13 +122,13 @@ export function Navbar() {
               </button>
             )}
 
-            <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
+            <nav aria-label="Main" className="hidden items-center gap-6 lg:flex xl:gap-9">
               {SHOP_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
-                  className="relative py-2 text-[0.9375rem] font-medium whitespace-nowrap text-ink transition-colors after:seam-x after:absolute after:inset-x-0 after:bottom-0.5 after:[clip-path:inset(0_100%_0_0)] after:transition-[clip-path] after:duration-300 after:ease-soft hover:text-orange-deep hover:after:[clip-path:inset(0)] aria-[current=page]:text-orange-deep aria-[current=page]:after:[clip-path:inset(0)]"
+                  className="relative py-2 text-[0.9375rem] font-medium whitespace-nowrap text-ink transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-orange after:transition-[scale] after:duration-300 after:ease-soft hover:text-orange-deep hover:after:scale-x-100 aria-[current=page]:text-orange-deep aria-[current=page]:after:scale-x-100"
                 >
                   {link.label}
                 </Link>
@@ -176,7 +176,6 @@ export function Navbar() {
             </button>
           </div>
         </div>
-        <div className="seam-x absolute inset-x-0 bottom-0 text-orange" aria-hidden />
       </header>
 
       <Overlay
@@ -187,7 +186,7 @@ export function Navbar() {
       >
         <div
           data-sheet-drag
-          className="flex h-14 shrink-0 items-center justify-between thread-b px-4 max-md:h-12"
+          className="flex h-14 shrink-0 items-center justify-between rule-b px-5 max-md:h-12"
         >
           <Logo className="h-9 w-auto" />
           <button
@@ -204,7 +203,7 @@ export function Navbar() {
           aria-label="Menu"
           className="flex min-h-0 flex-1 flex-col justify-between overflow-y-auto overscroll-contain"
         >
-          <ul className="grid grid-cols-3 gap-x-1 gap-y-3 pt-4 pb-6 md:grid-cols-2">
+          <ul className="grid grid-cols-3 gap-x-3 gap-y-6 px-5 pt-5 pb-8 md:grid-cols-2 md:gap-x-4">
             {MENU_PHOTOS.map(({ href, label, image }) => (
               <li key={href}>
                 <Link
@@ -229,7 +228,7 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <ul className="on-brand grid grid-cols-2 gap-x-4 bg-peach px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <ul className="on-brand grid grid-cols-2 gap-x-4 bg-peach-soft px-5 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             {MENU_LINKS.map((link) => (
               <li key={link.href}>
                 <Link

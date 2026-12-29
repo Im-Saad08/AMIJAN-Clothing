@@ -3,7 +3,7 @@
 import type { PointerEvent } from "react";
 import Image from "next/image";
 import type { Product } from "@/data/products";
-import { OutfitPhoto } from "@/components/OutfitPhoto";
+import { OutfitPhoto, TILE_SIZES } from "@/components/OutfitPhoto";
 
 /** Keeps the point under the mouse still while the photo around it grows. */
 function followPointer(e: PointerEvent<HTMLElement>) {
@@ -14,8 +14,8 @@ function followPointer(e: PointerEvent<HTMLElement>) {
 }
 
 /**
- * This outfit's photos only. Phones swipe through them full width, and the seam below is sewn
- * as far as you have come. From tablets up they stand side by side, and a mouse looks closer
+ * This outfit's photos only. Phones swipe through them full width, and the line below shows how
+ * far you have come. From tablets up they stand side by side, and a mouse looks closer
  * at the print and lace.
  */
 export function OutfitGallery({ product }: { product: Product }) {
@@ -41,6 +41,19 @@ export function OutfitGallery({ product }: { product: Product }) {
             }`}
           >
             <OutfitPhoto id={index === 0 ? product.id : undefined}>
+              {/* The copy she was tapped on in the shop is already here, so it holds the place
+                  while the larger one arrives. */}
+              {index === 0 && (
+                <Image
+                  src={src}
+                  alt=""
+                  fill
+                  sizes={TILE_SIZES}
+                  loading="eager"
+                  decoding="sync"
+                  className="object-cover object-[50%_30%]"
+                />
+              )}
               <Image
                 src={src}
                 alt={`${name}, ${(imageLabels[index] ?? `view ${index + 1}`).toLowerCase()}`}
@@ -59,9 +72,10 @@ export function OutfitGallery({ product }: { product: Product }) {
         ))}
       </div>
       {images.length > 1 && (
-        <div className="relative h-3.5 md:hidden" aria-hidden>
-          <div className="seam-x absolute inset-x-0 top-2.5 text-peach" />
-          <div className="gallery-sewn seam-x absolute inset-x-0 top-2.5 text-orange" />
+        <div className="gutter pt-4 md:hidden" aria-hidden>
+          <div className="mx-auto h-0.5 w-24 bg-peach">
+            <div className="gallery-progress h-full bg-orange-deep" />
+          </div>
         </div>
       )}
     </div>

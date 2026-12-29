@@ -61,7 +61,7 @@ export function ItemMeasurementsCard({
         </div>
       )}
 
-      <dl className="mt-4 grid thread-t sm:grid-cols-2 sm:gap-x-10">
+      <dl className="mt-4 grid rule-t sm:grid-cols-2 sm:gap-x-10">
         {rows.map(([label, value]) => (
           <DetailRow key={label} label={label}>
             <span className="font-semibold tabular-nums">{value}</span>

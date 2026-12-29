@@ -156,7 +156,7 @@ export function ProductDetailClient({
               </a>
             </div>
 
-            <dl className="mt-7 thread-t lg:mt-8">
+            <dl className="mt-7 rule-t lg:mt-8">
               <DetailRow label="Includes">{product.pieces}</DetailRow>
               <DetailRow label="Fabric">
                 {product.fabric}, for {product.season}
@@ -205,7 +205,8 @@ export function ProductDetailClient({
         <section aria-labelledby="related-heading">
           <h2
             id="related-heading"
-            className="heading gutter pb-6 lg:pt-10 lg:pb-10"
+            data-reveal="rise"
+            className="heading gutter pt-6 pb-8 lg:pt-20 lg:pb-14"
           >
             You may also like
           </h2>
@@ -215,7 +216,6 @@ export function ProductDetailClient({
 
       {/* The buying bar: always under the thumb, and gone once the footer takes over. */}
       <div className="buy-dock sticky bottom-0 z-30 flex gap-2 bg-white px-4 pt-3.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:px-6 lg:hidden">
-        <div className="seam-x absolute inset-x-0 top-0 text-orange" aria-hidden />
         <a
           href={whatsappUrl}
           target="_blank"

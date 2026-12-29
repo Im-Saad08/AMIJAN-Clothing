@@ -33,29 +33,28 @@ export default function CraftsmanshipPage() {
     <>
       <PageHeader title="Every stitch, made with care" />
 
-      <div className="grid gap-0.5 sm:grid-cols-3 sm:gap-1">
+      <div className="gutter grid gap-x-8 gap-y-14 sm:grid-cols-3 lg:gap-x-16">
         {CRAFT.map((item) => (
-          <div
-            key={item.title}
-            className="relative aspect-square overflow-hidden bg-peach sm:aspect-[3/4]"
-          >
-            <Image
-              src={item.src}
-              alt={item.alt}
-              fill
-              sizes="(min-width: 640px) 67vw, 200vw"
-              loading="eager"
-              className="scale-200 object-cover"
-              style={{ objectPosition: item.focus, transformOrigin: item.focus }}
-            />
-            <div className="photo-caption">
-              <h2 className="font-display text-2xl leading-tight lg:text-4xl">{item.title}</h2>
+          <div key={item.title} data-reveal>
+            <div className="tile-photo">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(min-width: 640px) 60vw, 184vw"
+                loading="eager"
+                className="scale-200 object-cover"
+                style={{ objectPosition: item.focus, transformOrigin: item.focus }}
+              />
             </div>
+            <h2 className="tile-words mt-4 font-display text-2xl leading-tight lg:mt-6 lg:text-3xl xl:text-4xl">
+              {item.title}
+            </h2>
           </div>
         ))}
       </div>
 
-      <div className="gutter flex flex-wrap items-center justify-between gap-6 py-12 lg:py-16">
+      <div className="gutter flex flex-wrap items-center justify-between gap-6 pt-16 pb-24 lg:pt-24 lg:pb-40">
         <Link href="/shop" className="btn btn-primary">
           Shop outfits
         </Link>
