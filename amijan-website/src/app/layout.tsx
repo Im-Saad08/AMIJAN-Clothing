@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SearchModal } from "@/components/SearchModal";
 import { QuickViewModal } from "@/components/QuickViewModal";
+import { Reveals } from "@/components/Reveals";
 import { TabBar } from "@/components/TabBar";
 
 const yeseva = Yeseva_One({
@@ -71,7 +72,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="btn btn-dark sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-6"
+          className="btn btn-dark skip-link"
         >
           Skip to content
         </a>
@@ -83,6 +84,9 @@ export default function RootLayout({
           <Footer />
           <Suspense fallback={null}>
             <TabBar />
+          </Suspense>
+          <Suspense fallback={null}>
+            <Reveals />
           </Suspense>
           <CartDrawer />
           <SearchModal />

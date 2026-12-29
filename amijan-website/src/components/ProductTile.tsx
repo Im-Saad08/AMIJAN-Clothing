@@ -12,17 +12,9 @@ import { OutfitPhoto } from "@/components/OutfitPhoto";
 const ACTION_ICON =
   "grid size-8 place-items-center rounded-full transition-colors group-hover/action:bg-white group-hover/action:text-orange-deep lg:size-11";
 
-/** Type on the photo. `feature` is a tile that only grows on wide screens. */
-const SCALE = {
-  regular: {
-    name: "text-[0.9375rem] sm:text-lg lg:text-xl",
-    price: "text-sm lg:text-base",
-  },
-  feature: {
-    name: "text-[0.9375rem] sm:text-lg lg:text-4xl",
-    price: "text-sm lg:text-lg",
-  },
-  lead: { name: "text-2xl lg:text-5xl", price: "text-base lg:text-xl" },
+const NAME = {
+  regular: "text-base leading-snug sm:text-xl lg:text-2xl",
+  lead: "text-2xl leading-tight sm:text-3xl lg:text-4xl",
 } as const;
 
 interface ProductTileProps {
@@ -30,8 +22,8 @@ interface ProductTileProps {
   /** `sizes` hint for the browser: how wide the tile is at each breakpoint. */
   sizes: string;
   headingAs?: "h2" | "h3";
-  /** Larger type for a tile that spans several columns. */
-  scale?: keyof typeof SCALE;
+  /** Larger type for the outfit that leads a section. */
+  scale?: keyof typeof NAME;
   /** Wishlist and quick view. Off on the homepage, where the photo does the work. */
   actions?: boolean;
   /** Load straight away because the tile is on screen at first paint. */
@@ -39,6 +31,7 @@ interface ProductTileProps {
   className?: string;
 }
 
+/** One outfit: its photo with nothing on it, and its name and price in the space below. */
 export function ProductTile({
   product,
   sizes,
@@ -60,50 +53,51 @@ export function ProductTile({
       onPointerEnter={(e) => {
         if (e.pointerType === "mouse") setWantsAlternate(true);
       }}
-      className={`group relative aspect-[3/4] overflow-hidden bg-peach ${className}`}
+      data-reveal
+      className={`group relative ${className}`}
     >
-      <Link
-        href={`/products/${product.slug}`}
-        prefetch
-        className="photo-link absolute inset-0 block"
-      >
-        <OutfitPhoto id={product.id}>
-          <Image
-            src={photo}
-            alt={product.colorDetails}
-            fill
-            sizes={sizes}
-            loading={eager ? "eager" : "lazy"}
-            className="object-cover object-[50%_35%] transition-[scale] duration-700 ease-soft group-hover:scale-[1.03] group-active:scale-[1.03]"
-          />
-        </OutfitPhoto>
-        {wantsAlternate && alternate && (
-          <Image
-            src={alternate}
-            alt=""
-            fill
-            sizes={sizes}
-            onLoad={() => setAlternateReady(true)}
-            className={`object-cover opacity-0 transition-opacity duration-500 ${
-              alternateReady ? "group-hover:opacity-100" : ""
-            }`}
-          />
-        )}
+      <Link href={`/products/${product.slug}`} prefetch className="block outline-offset-4">
+        <span className="tile-photo">
+          <OutfitPhoto id={product.id}>
+            <Image
+              src={photo}
+              alt={product.colorDetails}
+              fill
+              sizes={sizes}
+              loading={eager ? "eager" : "lazy"}
+              className="object-cover object-[50%_35%] group-hover:scale-[1.03] group-active:scale-[1.03]"
+            />
+          </OutfitPhoto>
+          {wantsAlternate && alternate && (
+            <Image
+              src={alternate}
+              alt=""
+              fill
+              sizes={sizes}
+              onLoad={() => setAlternateReady(true)}
+              className={`object-cover opacity-0 ${
+                alternateReady ? "group-hover:opacity-100" : ""
+              }`}
+            />
+          )}
+        </span>
 
-        <div className="photo-caption">
-          <Heading className={`font-display leading-[1.15] ${SCALE[scale].name}`}>
+        <span className="tile-words mt-4 block lg:mt-5">
+          <Heading
+            className={`font-display text-balance underline decoration-transparent decoration-1 underline-offset-[0.25em] transition-colors group-hover:decoration-orange ${NAME[scale]}`}
+          >
             {product.name}
           </Heading>
           {/* Each outfit comes in one size, so a parent can rule it in or out from here. */}
-          <p
-            className={`mt-1.5 flex flex-wrap justify-between gap-x-3 font-medium tabular-nums ${SCALE[scale].price}`}
-          >
-            {formatPkr(product.pricePkr)}
-            <span className={product.inStock ? "" : "font-semibold"}>
-              {product.inStock ? `Size ${product.availableSizes.join(", ")}` : "Sold out"}
-            </span>
-          </p>
-        </div>
+          <span className="mt-1.5 flex flex-wrap gap-x-4 text-sm text-muted tabular-nums sm:text-[0.9375rem] lg:mt-2 lg:text-base">
+            <span className="text-ink">{formatPkr(product.pricePkr)}</span>
+            {product.inStock ? (
+              <span>Size {product.availableSizes.join(", ")}</span>
+            ) : (
+              <span className="font-medium text-berry">Sold out</span>
+            )}
+          </span>
+        </span>
       </Link>
 
       {actions && (
@@ -121,7 +115,7 @@ export function ProductTile({
           >
             <span
               className={`${ACTION_ICON} ${
-                wishlisted ? "bg-white text-orange-deep" : "bg-black/35 text-white"
+                wishlisted ? "bg-white text-orange-deep" : "bg-white/85 text-ink"
               }`}
             >
               <Heart
@@ -136,7 +130,7 @@ export function ProductTile({
             aria-label={`Quick view of ${product.name}`}
             className="group/action hidden size-11 place-items-center [@media(hover:hover)]:grid"
           >
-            <span className={`${ACTION_ICON} bg-black/35 text-white`}>
+            <span className={`${ACTION_ICON} bg-white/85 text-ink`}>
               <Eye className="size-4 lg:size-5" aria-hidden />
             </span>
           </button>

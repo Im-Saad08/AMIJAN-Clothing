@@ -69,7 +69,7 @@ export default function ContactPage() {
         </form>
 
         <div>
-          <dl className="thread-t">
+          <dl className="rule-t">
             <DetailRow label="Location">{SITE_CONFIG.location}</DetailRow>
             <DetailRow label="WhatsApp">
               <a

@@ -89,7 +89,7 @@ export function CartDrawer() {
       <div className="flex min-h-0 flex-1 flex-col">
         <div
           data-sheet-drag
-          className="flex h-16 shrink-0 items-center justify-between thread-b px-5 max-md:h-13"
+          className="flex h-16 shrink-0 items-center justify-between rule-b px-5 max-md:h-13"
         >
           <h2 className="font-display text-2xl text-orange-deep">Your bag</h2>
           <button
@@ -116,7 +116,7 @@ export function CartDrawer() {
                 {detailedItems.map(({ product, size, quantity }) => (
                   <li
                     key={`${product.id}-${size}`}
-                    className="flex gap-4 thread-b py-5"
+                    className="flex gap-4 rule-b py-5"
                   >
                     <Link
                       href={`/products/${product.slug}`}
@@ -248,7 +248,6 @@ export function CartDrawer() {
             </div>
 
             <div className="relative shrink-0 space-y-3 bg-peach-soft px-5 pt-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] max-md:space-y-2">
-              <div className="seam-x absolute inset-x-0 top-1.5 text-orange" aria-hidden />
               {orderItems.length > 0 ? (
                 <>
                   <dl className="space-y-1.5 text-[0.9375rem] tabular-nums">

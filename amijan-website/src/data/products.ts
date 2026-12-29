@@ -1,6 +1,7 @@
 import { SIZE_CHART } from "@/data/site-config";
 
 export type OccasionType = "casual" | "formal";
+export type ColourId = "red" | "yellow" | "green" | "blue" | "purple" | "brown" | "black";
 export type SeasonType = "summer" | "winter";
 export type CraftType = "hand-embroidered" | "printed";
 
@@ -41,6 +42,8 @@ export interface Product {
   colorDetails: string;
   /** Only used by the search box. */
   tagline: string;
+  /** The colours it is found under in search, the main one first. */
+  colours: ColourId[];
   /** One short sentence, shown under the price. Say what a parent can see. */
   description: string;
   /** Verified images for this exact outfit only (Model first, then Flat-Lay / Hanger). */
@@ -121,6 +124,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/marigold-midnight-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["yellow", "black"],
     occasion: "formal",
     season: "winter",
     craft: "printed",
@@ -154,6 +158,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/emerald-botanical-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["green"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -187,6 +192,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/sage-black-collar-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["green", "black"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -219,6 +225,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/mustard-mirror-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["yellow"],
     occasion: "formal",
     season: "winter",
     craft: "hand-embroidered",
@@ -251,6 +258,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/sage-circle-lace-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["green"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -284,6 +292,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/midnight-gold-front.webp",
     },
     imageLabels: ["Model View (Size 18)", "Hanger View (Size 26)"],
+    colours: ["black"],
     occasion: "formal",
     season: "winter",
     craft: "hand-embroidered",
@@ -318,6 +327,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/olive-teal-front.webp",
     },
     imageLabels: ["Model View", "Hanger View", "Flat-Lay View"],
+    colours: ["green", "blue"],
     occasion: "formal",
     season: "winter",
     craft: "printed",
@@ -351,6 +361,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/mint-jacket-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["green"],
     occasion: "formal",
     season: "winter",
     craft: "printed",
@@ -383,6 +394,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/emerald-peplum-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["green"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -414,6 +426,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/crimson-ivory-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["red"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -445,6 +458,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/olive-botanical-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["green", "black"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -476,6 +490,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/earthy-vine-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["brown", "green"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -507,6 +522,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/camel-collared-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["brown", "yellow"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -539,6 +555,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/turquoise-koti-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["blue"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -570,6 +587,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/plum-panel-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["purple"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -601,6 +619,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/cocoa-lace-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["brown"],
     occasion: "casual",
     season: "winter",
     craft: "printed",
@@ -632,6 +651,7 @@ export const PRODUCTS: Product[] = [
       front: "/images/rail/emerald-leaf-front.webp",
     },
     imageLabels: ["Model View", "Flat-Lay View"],
+    colours: ["green"],
     occasion: "casual",
     season: "winter",
     craft: "printed",

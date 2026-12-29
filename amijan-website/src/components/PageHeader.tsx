@@ -9,7 +9,7 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, aside, children }: PageHeaderProps) {
   return (
-    <header className="gutter pt-6 pb-5 sm:pt-12 sm:pb-9 lg:pt-16 lg:pb-12">
+    <header className="gutter pt-10 pb-8 sm:pt-16 sm:pb-12 lg:pt-28 lg:pb-16">
       <div className="flex items-baseline justify-between gap-4">
         <h1 className="font-display text-[clamp(2.125rem,1.1rem+4.4vw,6rem)] leading-[1.02] tracking-[-0.015em] text-orange-deep">
           {title}

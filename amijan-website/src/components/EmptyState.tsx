@@ -13,7 +13,6 @@ export function EmptyState({
 }) {
   return (
     <div className="gutter relative bg-peach-soft py-24 text-center lg:py-32">
-      <div className="seam-x absolute inset-x-0 top-2.5 text-orange" aria-hidden />
       <Heading className="mx-auto max-w-[18ch] font-display text-3xl leading-tight text-orange-deep sm:text-4xl lg:text-5xl">
         {title}
       </Heading>

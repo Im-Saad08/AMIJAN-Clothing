@@ -3,7 +3,7 @@ import Link from "next/link";
 import { formatPkr, getCollectionProducts, hangOnRail, pickInStock } from "@/data/products";
 import { COLLECTIONS, HOMEPAGE, SITE_CONFIG } from "@/data/site-config";
 import { ClothesRail } from "@/components/ClothesRail";
-import { CollectionStrip } from "@/components/CollectionStrip";
+import { CollectionCircle } from "@/components/CollectionCircle";
 import { MeasureGuide } from "@/components/MeasureGuide";
 import { OutfitPhoto } from "@/components/OutfitPhoto";
 import { ProductTile } from "@/components/ProductTile";
@@ -17,12 +17,12 @@ export default function HomePage() {
   const onTheRail = hangOnRail(HOMEPAGE.railProductIds);
   const collections = HOMEPAGE.collectionSlugs
     .flatMap((slug) => COLLECTIONS.find((c) => c.slug === slug) ?? [])
-    .filter((c) => getCollectionProducts(c.slug).length > 0);
+    .map((c) => ({ ...c, outfits: getCollectionProducts(c.slug).length }))
+    .filter((c) => c.outfits > 0);
 
   return (
     <>
-      {/* Phones: outfits to swipe through, and the seam below sews itself as they go by.
-          Wide screens: two of them set into the orange, one tall and one tucked under the title. */}
+      {/* Phones: outfits to swipe through. Wide screens: the first one, tall, beside the title. */}
       <section className="hero on-brand bg-orange text-ink">
         <ul className="hero-reel" aria-label="Outfits to start with">
           {heroProducts.map((product, index) => (
@@ -33,16 +33,10 @@ export default function HomePage() {
                     src={product.images[0]}
                     alt={product.colorDetails}
                     fill
-                    sizes={
-                      index === 0
-                        ? "(min-width: 1024px) 45vw, 86vw"
-                        : "(min-width: 1024px) 28vw, 86vw"
-                    }
-                    loading={index < 2 ? "eager" : "lazy"}
+                    sizes="(min-width: 1024px) 42vw, 86vw"
+                    loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : undefined}
-                    className={`hero-photo object-cover object-[50%_30%] ${
-                      index === 1 ? "hero-photo-2" : ""
-                    }`}
+                    className="hero-photo object-cover object-[50%_30%]"
                   />
                 </OutfitPhoto>
                 <span className="hero-tag">
@@ -53,18 +47,12 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-        <div className="hero-seam" aria-hidden>
-          <div className="seam-x text-white/45 lg:hidden" />
-          <div className="hero-sewn seam-x text-white lg:hidden" />
-          <div className="seam-y hidden text-white lg:block" />
-        </div>
-
         <h1 className="hero-title font-display">{SITE_CONFIG.heroHeading}</h1>
         <div className="hero-actions">
-          <p className="text-[1.0625rem] leading-snug lg:max-w-[22ch] lg:text-xl">
+          <p className="text-[1.0625rem] leading-snug lg:max-w-[24ch] lg:text-2xl lg:leading-snug">
             {SITE_CONFIG.heroSubheading}
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3 lg:mt-7">
+          <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3 lg:mt-9">
             <Link href="/shop" className="btn btn-dark max-sm:flex-1">
               Shop outfits
             </Link>
@@ -82,7 +70,7 @@ export default function HomePage() {
         <section aria-labelledby="rail-heading" className="bg-peach-soft">
           <h2
             id="rail-heading"
-            className="heading gutter pt-11 pb-7 text-center lg:pt-24 lg:pb-14"
+            className="heading gutter pt-12 pb-8 text-center lg:pt-16 lg:pb-9"
           >
             Pick one off the rail
           </h2>
@@ -90,8 +78,8 @@ export default function HomePage() {
         </section>
       )}
 
-      <section aria-labelledby="featured-heading">
-        <div className="gutter flex items-end justify-between gap-6 pt-14 pb-6 lg:pt-28 lg:pb-12">
+      <section aria-labelledby="featured-heading" className="gutter py-20 lg:pt-40 lg:pb-44">
+        <div data-reveal="rise" className="flex items-end justify-between gap-6 pb-8 lg:pb-16">
           <h2 id="featured-heading" className="heading">
             Our outfits
           </h2>
@@ -100,28 +88,27 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="lookbook grid grid-cols-2 gap-0.5 sm:gap-1 lg:grid-cols-4">
+        <div className="lookbook">
           <ProductTile
             product={leadProduct}
             scale="lead"
             actions={false}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="col-span-2 row-span-2"
+            sizes="(min-width: 1024px) 52vw, 92vw"
           />
           {featured.map((product) => (
             <ProductTile
               key={product.id}
               product={product}
               actions={false}
-              sizes="(min-width: 1024px) 25vw, 50vw"
+              sizes="(min-width: 1024px) 32vw, 46vw"
             />
           ))}
         </div>
       </section>
 
-      <CollectionStrip collections={collections} />
+      <CollectionCircle collections={collections} />
 
-      <section className="gutter py-20 text-center sm:py-28 lg:py-44">
+      <section className="gutter py-24 text-center sm:py-32 lg:py-52">
         <SewnTagline text={SITE_CONFIG.tagline} />
         <Link href="/craftsmanship" className="text-link mt-7 inline-block lg:mt-10 lg:text-lg">
           How we make them
@@ -130,10 +117,8 @@ export default function HomePage() {
 
       <section className="on-brand grid bg-yellow text-ink md:grid-cols-2 lg:grid-cols-[5fr_7fr]">
         <MeasureGuide sizes="(min-width: 1024px) 42vw, (min-width: 768px) 50vw, 100vw" sew />
-        <div className="relative flex flex-col justify-center px-4 pt-14 pb-16 sm:px-6 lg:px-14 xl:px-20">
-          <div className="seam-x absolute inset-x-0 top-2.5 text-orange-deep md:hidden" aria-hidden />
-          <div className="seam-y absolute inset-y-0 left-2.5 hidden text-orange-deep md:block" aria-hidden />
-          <h2 className="max-w-[11ch] font-display text-[min(11.5vw,3.25rem)] leading-[1.02] tracking-[-0.01em] md:text-[5.8vw] lg:text-[min(6.2vw,6rem)]">
+        <div className="flex flex-col justify-center px-5 pt-14 pb-20 sm:px-8 lg:px-20 xl:px-28">
+          <h2 className="max-w-[11ch] font-display text-[min(11.5vw,3.25rem)] leading-[1.02] tracking-[-0.01em] md:text-[5.4vw] lg:text-[min(5.4vw,5.5rem)]">
             Stitched to her measurements
           </h2>
           <div className="mt-8 lg:mt-11">

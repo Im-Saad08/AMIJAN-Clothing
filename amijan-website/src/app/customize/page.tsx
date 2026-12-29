@@ -230,7 +230,7 @@ export default function CustomizePage() {
                 onChange={setSleevesLen}
               />
             </div>
-            <details className="group thread-t">
+            <details className="group rule-t">
               <summary className="flex min-h-12 list-none items-center justify-between gap-4 font-semibold transition-colors hover:text-orange-deep [&::-webkit-details-marker]:hidden">
                 Size chart
                 <ChevronDown
@@ -263,7 +263,7 @@ export default function CustomizePage() {
 
             <div>
               <p className="mb-2 font-semibold">Photos (optional, up to 4)</p>
-              <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-edge p-6 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-orange-deep hover:bg-peach-soft">
+              <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-edge bg-peach-soft/60 p-6 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-orange-deep hover:bg-peach-soft">
                 <Upload className="size-5 text-orange-deep" aria-hidden />
                 <span className="font-medium">Choose photos</span>
                 <input

@@ -48,8 +48,8 @@ function Sewn({ lines, className }: { lines: string[]; className: string }) {
 }
 
 /**
- * The tagline, stitched as it is reached: tacked out in dashes first, the way unfinished work
- * is marked everywhere else on the site, then filled in from left to right by the scroll.
+ * The tagline, stitched as it is reached: tacked out in dashes first, the way a seam is
+ * marked before it is sewn, then filled in from left to right by the scroll.
  * It is simply finished in browsers without scroll-driven animation, and with reduced motion.
  */
 export function SewnTagline({ text }: { text: string }) {

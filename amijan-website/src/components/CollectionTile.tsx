@@ -5,52 +5,41 @@ import { getCollectionProducts } from "@/data/products";
 
 interface CollectionTileProps {
   collection: CollectionInfo;
-  sizes: string;
-  headingAs?: "h2" | "h3";
-  tabIndex?: number;
-  loading?: "lazy" | "eager";
-  /** Bigger type for a tile that spans two columns. */
-  large?: boolean;
+  /** The colour she stands on. */
   className?: string;
 }
 
-export function CollectionTile({
-  collection,
-  sizes,
-  headingAs: Heading = "h2",
-  tabIndex,
-  loading = "lazy",
-  large = false,
-  className = "",
-}: CollectionTileProps) {
-  const isEmpty = getCollectionProducts(collection.slug).length === 0;
+/** A collection as one girl standing on a plain colour, with its name underneath. */
+export function CollectionTile({ collection, className = "bg-peach" }: CollectionTileProps) {
+  const count = getCollectionProducts(collection.slug).length;
+  const { image, width, height, tall } = collection.girl;
 
   return (
     <Link
       href={`/collections/${collection.slug}`}
-      tabIndex={tabIndex}
-      draggable={false}
-      className={`photo-link group relative block overflow-hidden bg-peach ${className}`}
+      data-reveal
+      className="collection-tile group block outline-offset-8"
     >
-      <Image
-        src={collection.coverImage}
-        alt=""
-        fill
-        sizes={sizes}
-        loading={loading}
-        draggable={false}
-        className="object-cover object-top transition-[scale] duration-700 ease-soft group-hover:scale-[1.03] group-active:scale-[1.03]"
-      />
-      <div className="photo-caption">
-        <Heading
-          className={`font-display leading-[1.1] ${
-            large ? "text-4xl sm:text-5xl lg:text-7xl" : "text-xl sm:text-3xl lg:text-4xl"
-          }`}
-        >
+      <span className={`collection-panel ${className}`}>
+        <Image
+          src={image}
+          alt=""
+          width={width}
+          height={height}
+          unoptimized
+          loading="eager"
+          style={{ height: `${tall * 104}%` }}
+          className="collection-girl"
+        />
+      </span>
+      <span className="tile-words mt-4 block lg:mt-6">
+        <h2 className="font-display text-xl leading-tight text-balance text-orange-deep sm:text-3xl lg:text-4xl">
           {collection.name}
-        </Heading>
-        {isEmpty && <p className="mt-1 text-sm font-medium lg:text-base">Coming soon</p>}
-      </div>
+        </h2>
+        <span className="mt-1 block text-sm text-muted sm:text-base lg:mt-2 lg:text-lg">
+          {count > 0 ? collection.description : "Coming soon"}
+        </span>
+      </span>
     </Link>
   );
 }

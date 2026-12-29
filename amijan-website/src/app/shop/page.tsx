@@ -5,6 +5,7 @@ import Link from "next/link";
 import { SlidersHorizontal, X } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { ALL_STANDARD_SIZES } from "@/data/site-config";
+import { searchOutfits } from "@/lib/search";
 import { EmptyState } from "@/components/EmptyState";
 import { Overlay } from "@/components/Overlay";
 import { PageHeader } from "@/components/PageHeader";
@@ -82,7 +83,7 @@ function ChoiceGroup({
 /** A titled group inside the phone's filter sheet. */
 function SheetGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="thread-b py-5 last:bg-none">
+    <section className="rule-b py-5 last:border-b-0">
       <h3 className="mb-3 font-semibold">{title}</h3>
       {children}
     </section>
@@ -114,18 +115,15 @@ export default function ShopPage() {
   };
 
   const filtered = useMemo(() => {
-    const q = filters.query.trim().toLowerCase();
-    const list = PRODUCTS.filter(
+    const list = searchOutfits(filters.query).products.filter(
       (p) =>
         (filters.occasion === "all" || p.occasion === filters.occasion) &&
         (filters.season === "all" || p.season === filters.season) &&
         (filters.craft === "all" || p.craft === filters.craft) &&
-        (filters.size === "all" || p.availableSizes.includes(filters.size)) &&
-        (!q ||
-          p.name.toLowerCase().includes(q) ||
-          p.colorDetails.toLowerCase().includes(q) ||
-          p.tagline.toLowerCase().includes(q))
+        (filters.size === "all" || p.availableSizes.includes(filters.size))
     );
+    // With nothing typed, keep the shop's own order.
+    if (!filters.query.trim()) list.sort((a, b) => PRODUCTS.indexOf(a) - PRODUCTS.indexOf(b));
 
     if (sortBy === "price-asc") list.sort((a, b) => a.pricePkr - b.pricePkr);
     if (sortBy === "price-desc") list.sort((a, b) => b.pricePkr - a.pricePkr);
@@ -147,7 +145,7 @@ export default function ShopPage() {
 
       {/* Phones and tablets: one row that stays in reach, with the rest in a sheet. */}
       <div className="under-header sticky top-(--header) z-30 bg-white lg:hidden">
-        <div className="swipe-row gap-1.5 px-4 pt-1.5 pb-2.5 sm:px-6">
+        <div className="swipe-row gap-1.5 px-5 pt-2 pb-4 sm:px-8">
           <button
             type="button"
             onClick={() => setSheetOpen(true)}
@@ -157,7 +155,6 @@ export default function ShopPage() {
             <SlidersHorizontal className="size-4" aria-hidden />
             Filter{sheetCount > 0 && ` (${sheetCount})`}
           </button>
-          <span className="my-2 seam-y shrink-0 text-peach" aria-hidden />
           <ChoiceGroup
             label="Occasion"
             options={OCCASIONS}
@@ -176,7 +173,7 @@ export default function ShopPage() {
       >
         <div
           data-sheet-drag
-          className="flex h-16 shrink-0 items-center justify-between thread-b px-5 max-md:h-13"
+          className="flex h-16 shrink-0 items-center justify-between rule-b px-5 max-md:h-13"
         >
           <h2 className="font-display text-2xl text-orange-deep">Filter</h2>
           <button
@@ -224,7 +221,6 @@ export default function ShopPage() {
           </SheetGroup>
         </div>
         <div className="relative flex shrink-0 gap-2 bg-peach-soft px-5 pt-5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <div className="seam-x absolute inset-x-0 top-1 text-orange" aria-hidden />
           <button type="button" onClick={clearAll} className="btn btn-outline">
             Clear
           </button>
@@ -238,7 +234,7 @@ export default function ShopPage() {
         </div>
       </Overlay>
 
-      <div className="gutter space-y-4 pb-5 max-lg:hidden">
+      <div className="gutter space-y-5 pb-12 max-lg:hidden">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <ChoiceGroup
             label="Occasion"

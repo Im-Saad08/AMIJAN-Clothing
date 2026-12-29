@@ -49,7 +49,7 @@ export const SITE_CONFIG = {
  * visitors see first. Sold-out outfits are skipped and replaced automatically.
  */
 export const HOMEPAGE = {
-  /** Opening photographs. Phones swipe through all of them; wide screens show the first two. */
+  /** Opening photographs. Phones swipe through all of them; wide screens show the first. */
   heroProductIds: ["amj-001", "amj-010", "amj-014", "amj-017"],
   /**
    * The order outfits hang on the rail, left to right, running from dark to warm to green.
@@ -74,9 +74,9 @@ export const HOMEPAGE = {
     "amj-017",
     "amj-009",
   ],
-  /** The first id gets the large tile, the other four sit beside it. */
-  featuredProductIds: ["amj-002", "amj-013", "amj-005", "amj-009", "amj-015"],
-  /** Collections in the moving strip, in order. Any without outfits yet are left out. */
+  /** Three outfits, so each has room. The first one is large and stays while the others pass. */
+  featuredProductIds: ["amj-002", "amj-013", "amj-005"],
+  /** The circle of girls, in the order they come round. Any without outfits yet are left out. */
   collectionSlugs: ["casual", "hand-embroidered", "printed", "formal", "winter", "summer"],
   /** Photograph beside the custom-stitching invitations in the shop and on Customize. */
   customizeImage: "/images/size 26.2.0.jpeg",
@@ -112,6 +112,15 @@ export interface CollectionInfo {
   name: string;
   description: string;
   coverImage: string;
+  /** A girl cut out of her photo, standing, for the homepage circle and the Collections page. */
+  girl: {
+    image: string;
+    /** Size of the picture in pixels, trimmed to her outline */
+    width: number;
+    height: number;
+    /** Her height beside the others, where 1 is the tallest */
+    tall: number;
+  };
 }
 
 export const COLLECTIONS: CollectionInfo[] = [
@@ -120,36 +129,42 @@ export const COLLECTIONS: CollectionInfo[] = [
     name: "Casual",
     description: "For every day",
     coverImage: "/images/WhatsApp Image 2026-11-24 at 19.23.49.1.jpeg",
+    girl: { image: "/images/girls/turquoise-koti.webp", width: 558, height: 1200, tall: 1 },
   },
   {
     slug: "formal",
     name: "Formal",
     description: "For Eid and birthdays",
     coverImage: "/images/size 18.jpeg",
+    girl: { image: "/images/girls/olive-jacket.webp", width: 641, height: 1200, tall: 0.94 },
   },
   {
     slug: "winter",
     name: "Winter",
     description: "Warm Khaddar",
     coverImage: "/images/WhatsApp Image 2026-11-24 at 19.23.49.2.jpeg",
+    girl: { image: "/images/girls/mint-jacket.webp", width: 574, height: 1200, tall: 0.99 },
   },
   {
     slug: "summer",
     name: "Summer",
     description: "Lawn and cotton",
     coverImage: "/images/22-1.jpeg",
+    girl: { image: "/images/girls/emerald-vine.webp", width: 605, height: 1200, tall: 0.82 },
   },
   {
     slug: "printed",
     name: "Printed",
     description: "With lace and piping",
     coverImage: "/images/30_1.jpeg",
+    girl: { image: "/images/girls/emerald-peplum.webp", width: 557, height: 1200, tall: 1 },
   },
   {
     slug: "hand-embroidered",
     name: "Hand-embroidered",
     description: "Appliqué and mirror-work",
     coverImage: "/images/size 26.jpeg",
+    girl: { image: "/images/girls/midnight-gold.webp", width: 393, height: 1200, tall: 0.82 },
   },
 ];
 
